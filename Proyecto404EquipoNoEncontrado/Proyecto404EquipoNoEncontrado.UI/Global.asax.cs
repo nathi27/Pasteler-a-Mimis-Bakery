@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -7,7 +7,7 @@ using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 
-namespace Proyecto404EquipoNoEncontrado
+namespace Proyecto404EquipoNoEncontrado.UI
 {
     public class MvcApplication : System.Web.HttpApplication
     {

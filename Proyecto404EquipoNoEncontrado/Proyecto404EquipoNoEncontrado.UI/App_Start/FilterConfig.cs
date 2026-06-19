@@ -1,7 +1,7 @@
 ﻿using System.Web;
 using System.Web.Mvc;
 
-namespace Proyecto404EquipoNoEncontrado
+namespace Proyecto404EquipoNoEncontrado.UI
 {
     public class FilterConfig
     {
