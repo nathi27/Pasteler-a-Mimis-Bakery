@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="Proyecto404EquipoNoEncontrado/Proyecto404EquipoNoEncontrado.csproj" />
+  <Project Path="Proyecto404EquipoNoEncontrado.Abstracciones/Proyecto404EquipoNoEncontrado.Abstracciones.csproj" Id="9c72d5da-a0e3-4db2-bde2-a86a0b2c5383" />
+  <Project Path="Proyecto404EquipoNoEncontrado.AccesoADatos/Proyecto404EquipoNoEncontrado.AccesoADatos.csproj" Id="37032b4c-a9e9-4ed2-a200-026aa9be617b" />
+  <Project Path="Proyecto404EquipoNoEncontrado.LogicaDeNegocio/Proyecto404EquipoNoEncontrado.LogicaDeNegocio.csproj" Id="31e92bdb-b62d-4eb7-b136-06cad601fc8e" />
+  <Project Path="Proyecto404EquipoNoEncontrado.UI/Proyecto404EquipoNoEncontrado.UI.csproj" Id="63583017-924b-4965-bcfa-1cbf59500b2d" />
 </Solution>
