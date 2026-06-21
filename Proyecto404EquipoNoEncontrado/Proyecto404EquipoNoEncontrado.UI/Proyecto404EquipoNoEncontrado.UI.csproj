@@ -231,6 +231,20 @@
     <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
     <Content Include="Scripts\jquery-3.7.0.min.map" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.Abstracciones\Proyecto404EquipoNoEncontrado.Abstracciones.csproj">
+      <Project>{9c72d5da-a0e3-4db2-bde2-a86a0b2c5383}</Project>
+      <Name>Proyecto404EquipoNoEncontrado.Abstracciones</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.AccesoADatos\Proyecto404EquipoNoEncontrado.AccesoADatos.csproj">
+      <Project>{37032b4c-a9e9-4ed2-a200-026aa9be617b}</Project>
+      <Name>Proyecto404EquipoNoEncontrado.AccesoADatos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.LogicaDeNegocio\Proyecto404EquipoNoEncontrado.LogicaDeNegocio.csproj">
+      <Project>{31e92bdb-b62d-4eb7-b136-06cad601fc8e}</Project>
+      <Name>Proyecto404EquipoNoEncontrado.LogicaDeNegocio</Name>
+    </ProjectReference>
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
