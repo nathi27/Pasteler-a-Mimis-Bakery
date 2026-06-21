@@ -41,7 +41,19 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="LogicaDeNegocio\General\Fechas\IFecha.cs" />
+    <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="AccesoADatos\Comercios\AgregarComercios\" />
+    <Folder Include="AccesoADatos\Comercios\EditarComercios\" />
+    <Folder Include="AccesoADatos\Comercios\ObtenerComerciosPorId\" />
+    <Folder Include="AccesoADatos\Comercios\ObtenerComercios\" />
+    <Folder Include="LogicaDeNegocio\Comercios\AgregarComercios\" />
+    <Folder Include="LogicaDeNegocio\Comercios\EditarComercios\" />
+    <Folder Include="LogicaDeNegocio\Comercios\ObtenerComerciosPorId\" />
+    <Folder Include="LogicaDeNegocio\Comercios\ObtenerComercios\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
