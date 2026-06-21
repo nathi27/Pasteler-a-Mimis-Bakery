@@ -41,7 +41,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Comercios\AgregarComercios\" />
+    <Folder Include="Comercios\EditarComercios\" />
+    <Folder Include="Comercios\ObtenerComerciosPorId\" />
+    <Folder Include="Comercios\ObtenerComercios\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
