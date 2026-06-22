@@ -1,12 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades
 {
-    public class Contexto
+    public class Contexto: DbContext
     {
+        public Contexto() { }
+
+        public DbSet<ComercioEntidad> Comercios { get; set; }
+        public DbSet<CajasEntidad> Cajas { get; set; }
+        public DbSet<SinpeEntidad> Sinpe { get; set; }
+        public DbSet<BitacoraEntidad> Bitacora { get; set; }
     }
 }

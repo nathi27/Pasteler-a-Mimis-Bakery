@@ -41,14 +41,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
+    <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Comercios\AgregarComercios\" />
     <Folder Include="Comercios\EditarComercios\" />
     <Folder Include="Comercios\ObtenerComerciosPorId\" />
-    <Folder Include="Comercios\ObtenerComercios\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.Abstracciones\Proyecto404EquipoNoEncontrado.Abstracciones.csproj">
+      <Project>{9C72D5DA-A0E3-4DB2-BDE2-A86A0B2C5383}</Project>
+      <Name>Proyecto404EquipoNoEncontrado.Abstracciones</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.AccesoADatos\Proyecto404EquipoNoEncontrado.AccesoADatos.csproj">
+      <Project>{37032b4c-a9e9-4ed2-a200-026aa9be617b}</Project>
+      <Name>Proyecto404EquipoNoEncontrado.AccesoADatos</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

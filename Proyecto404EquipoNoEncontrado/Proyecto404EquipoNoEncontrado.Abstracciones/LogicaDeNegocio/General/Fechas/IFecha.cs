@@ -8,5 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fe
 {
     public interface IFecha
     {
+        DateTime ObtenerFechaActual();
     }
 }
