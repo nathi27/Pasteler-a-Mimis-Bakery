@@ -12,7 +12,7 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios
 {
     public class ComercioDto
     {
-        public int id { get; set; }
+        public int IdComercio { get; set; }
 
         [Required(ErrorMessage = "La identificación es obligatoria")]
         [Display(Name = "Identificación")]

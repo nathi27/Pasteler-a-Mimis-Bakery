@@ -51,8 +51,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Entidades\BitacoraEntidad.cs" />
+    <Compile Include="Entidades\CajasEntidad.cs" />
     <Compile Include="Entidades\ComercioEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />
+    <Compile Include="Entidades\SinpeEntidad.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
