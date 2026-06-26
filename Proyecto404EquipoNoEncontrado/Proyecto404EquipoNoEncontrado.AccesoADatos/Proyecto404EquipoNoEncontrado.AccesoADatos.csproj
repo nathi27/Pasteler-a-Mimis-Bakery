@@ -51,6 +51,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Configuracion\ConfiguracionDB.cs" />
     <Compile Include="Entidades\BitacoraEntidad.cs" />
     <Compile Include="Entidades\CajasEntidad.cs" />
     <Compile Include="Entidades\ComercioEntidad.cs" />
