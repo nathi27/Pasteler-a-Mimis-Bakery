@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -10,16 +11,23 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades
     [Table("BITACORA")]
     public class BitacoraEntidad
     {
-        /*
-            Valores de la tabla BITACORA en la BD, hay que agregar el código:
-            IdEvento INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-            TablaDeEvento VARCHAR(20) NOT NULL,
-            TipoDeEvento VARCHAR(20) NOT NULL,
-            FechaDeEvento DATETIME NOT NULL,
-            DescripcionDeEvento VARCHAR(MAX) NOT NULL,
-            StackTrace VARCHAR(MAX) NOT NULL,
-            DatosAnteriores VARCHAR(MAX) NULL,
-            DatosPosteriores VARCHAR(MAX) NULL
-         */
+        [Column("IdEvento")]
+        [Key]
+        public int IdEvento { get; set; }
+        [Column("TablaDeEvento")]
+        public string TablaDeEvento { get; set; }
+        [Column("TipoDeEvento")]
+        public string TipoDeEvento { get; set; }
+        [Column("FechaDeEvento")]
+        public DateTime FechaDeEvento { get; set; }
+        [Column("DescripcionDeEvento")]
+        public string DescripcionDeEvento { get; set; }
+        [Column("StackTrace")]
+        public string StackTrace { get; set; }
+        [Column("DatosAnteriores")]
+        public string DatosAnteriores { get; set; }
+        [Column("DatosPosteriores")]
+        public string DatosPosteriores { get; set; }
+
     }
 }

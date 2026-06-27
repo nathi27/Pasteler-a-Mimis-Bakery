@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -10,17 +11,24 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades
     [Table("SINPE")]
     public class SinpeEntidad
     {
-        /*
-            Valores de la tabla SINPE en la BD, hay que agregar el código:
-            IdSinpe INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-            TelefonoOrigen VARCHAR(10) NOT NULL,
-            NombreOrigen VARCHAR(200) NOT NULL,
-            TelefonoDestinatario VARCHAR(10) NOT NULL,
-            NombreDestinatario VARCHAR(200) NOT NULL,
-            Monto DECIMAL(18,2) NOT NULL,
-            Descripcion VARCHAR(50) NULL,
-            FechaDeRegistro DATETIME NOT NULL,
-            Estado BIT NOT NULL DEFAULT 0
-         */
+        [Column("IdSinpe")]
+        [Key]
+        public int IdSinpe { get; set; }
+        [Column("TelefonoOrigen")]
+        public string TelefonoOrigen { get; set; }
+        [Column("NombreOrigen")]
+        public string NombreOrigen { get; set; }
+        [Column("TelefonoDestinatario")]
+        public string TelefonoDestinatario { get; set; }
+        [Column("NombreDestinatario")]
+        public string NombreDestinatario { get; set; }
+        [Column("Monto")]
+        public decimal Monto { get; set; }
+        [Column("Descripcion")]
+        public string Descripcion { get; set; }
+        [Column("FechaDeRegistro")]
+        public DateTime FechaDeRegistro { get; set; }
+        [Column("Estado")]
+        public bool Estado { get; set; }
     }
 }
