@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto404EquipoNoEncontrado.AccesoADatos.Configuracion;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -7,9 +8,13 @@ using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades
 {
-    public class Contexto: DbContext
+    public class Contexto : DbContext
     {
-        public Contexto() { }
+        public Contexto()
+            : base(ConfiguracionDB.ObtenerConexion())
+        {
+            Database.SetInitializer<Contexto>(null);
+        }
 
         public DbSet<ComercioEntidad> Comercios { get; set; }
         public DbSet<CajasEntidad> Cajas { get; set; }

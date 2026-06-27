@@ -1,8 +1,8 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
+//using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
+//using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,8 +18,8 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
         public ComerciosController()
         {
-            _obtenerComerciosLN = new ObtenerComerciosLN();
-            _agregarComerciosLN = new AgregarComerciosLN();
+            //_obtenerComerciosLN = new ObtenerComerciosLN();
+            //_agregarComerciosLN = new AgregarComerciosLN();
         }
 
         // GET: Comercios
