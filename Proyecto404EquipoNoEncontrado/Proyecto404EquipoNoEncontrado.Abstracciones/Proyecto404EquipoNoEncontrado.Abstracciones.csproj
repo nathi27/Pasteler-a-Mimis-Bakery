@@ -32,6 +32,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -41,7 +42,22 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccesoADatos\Bitacora\ListarBitacora\IListarBitacoraAD.cs" />
+    <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\AgregarComercios\IAgregarComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercios\IObtenerComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\General\Fechas\IFecha.cs" />
+    <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
+    <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="AccesoADatos\Comercios\AgregarComercios\" />
+    <Folder Include="AccesoADatos\Comercios\EditarComercios\" />
+    <Folder Include="AccesoADatos\Comercios\ObtenerComerciosPorId\" />
+    <Folder Include="AccesoADatos\Comercios\ObtenerComercios\" />
+    <Folder Include="LogicaDeNegocio\Comercios\EditarComercios\" />
+    <Folder Include="LogicaDeNegocio\Comercios\ObtenerComerciosPorId\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
