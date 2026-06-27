@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>98426287-6d84-4c5a-9574-73a7773bd1df</ProjectGuid>
+    <ProjectGuid>{31E92BDB-B62D-4EB7-B136-06CAD601FC8E}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Proyecto404EquipoNoEncontrado.LogicaDeNegocio</RootNamespace>
@@ -31,24 +31,35 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System"/>
-    
-    <Reference Include="System.Core"/>
-    <Reference Include="System.Xml.Linq"/>
-    <Reference Include="System.Data.DataSetExtensions"/>
-    
-    
-    <Reference Include="Microsoft.CSharp"/>
-    
-    <Reference Include="System.Data"/>
-    
-    <Reference Include="System.Net.Http"/>
-    
-    <Reference Include="System.Xml"/>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
+    <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
+    <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
+    <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
+    <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Comercios\EditarComercios\" />
+    <Folder Include="Comercios\ObtenerComerciosPorId\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.Abstracciones\Proyecto404EquipoNoEncontrado.Abstracciones.csproj">
+      <Project>{9C72D5DA-A0E3-4DB2-BDE2-A86A0B2C5383}</Project>
+      <Name>Proyecto404EquipoNoEncontrado.Abstracciones</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.AccesoADatos\Proyecto404EquipoNoEncontrado.AccesoADatos.csproj">
+      <Project>{37032b4c-a9e9-4ed2-a200-026aa9be617b}</Project>
+      <Name>Proyecto404EquipoNoEncontrado.AccesoADatos</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
- </Project>
+</Project>
