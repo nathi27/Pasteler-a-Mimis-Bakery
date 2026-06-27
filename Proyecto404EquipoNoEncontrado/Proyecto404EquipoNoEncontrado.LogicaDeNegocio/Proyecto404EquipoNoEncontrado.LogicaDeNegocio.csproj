@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="General\Fechas\Fechas.cs" />
