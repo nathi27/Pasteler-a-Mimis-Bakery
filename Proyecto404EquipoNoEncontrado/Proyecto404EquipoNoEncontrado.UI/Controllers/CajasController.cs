@@ -1,4 +1,5 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.VerCajasPorComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas;
 using System;
 using System.Collections.Generic;
@@ -9,10 +10,12 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     public class CajasController : Controller
     {
         private readonly CajasLN laCapaDeLogicaDeNegocio;
+        //private readonly IVerCajasPorComercioLN laCapaDeLogicaDeNegocioParaVerCajas;
 
         public CajasController()
         {
             laCapaDeLogicaDeNegocio = new CajasLN();
+            //laCapaDeLogicaDeNegocioParaVerCajas = new CajasLN();
         }
 
         public ActionResult VerCajasPorComercio(int idComercio)

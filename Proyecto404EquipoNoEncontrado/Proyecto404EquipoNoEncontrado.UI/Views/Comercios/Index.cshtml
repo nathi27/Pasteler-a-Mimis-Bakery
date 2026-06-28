@@ -9,6 +9,7 @@
 <p>
     @Html.ActionLink("Create New", "Create")
 </p>
+
 <table class="table">
     <tr>
         <th>
@@ -47,47 +48,88 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.IdComercio)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Identificacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.TipoIdentificacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Nombre)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.TipoDeComercio)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Telefono)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.CorreoElectronico)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Direccion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaDeModificacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Estado)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdComercio)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Identificacion)
+            </td>
+
+            <td>
+                @if (item.TipoIdentificacion == 1)
+                {
+                    <span>Física</span>
+                }
+                else
+                {
+                    <span>Jurídica</span>
+                }
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+
+            <td>
+                @if (item.TipoDeComercio == 1)
+                {
+                    <span>Restaurantes</span>
+                }
+                else if (item.TipoDeComercio == 2)
+                {
+                    <span>Supermercados</span>
+                }
+                else if (item.TipoDeComercio == 3)
+                {
+                    <span>Ferreterías</span>
+                }
+                else
+                {
+                    <span>Otros</span>
+                }
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Telefono)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.CorreoElectronico)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Direccion)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeModificacion)
+            </td>
+
+            <td>
+                @if (item.Estado)
+                {
+                    <span>Activo</span>
+                }
+                else
+                {
+                    <span>Inactivo</span>
+                }
+            </td>
+
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = item.IdComercio }) |
+                @Html.ActionLink("Detalles", "Details", new { id = item.IdComercio }) |
+                @Html.ActionLink("Ver Cajas", "VerCajas", new { id = item.IdComercio })
+            </td>
+        </tr>
+    }
 
 </table>

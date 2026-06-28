@@ -1,5 +1,7 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ObtenerComercios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ObtenerComercios;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,7 +27,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComerci
 
         private void Log(string mensaje)
         {
-            Console.WriteLine($"[{nombre}] {mensaje}");
+            Console.WriteLine($"[{nameof(ObtenerComerciosLN)}] {mensaje}");
 
         }
     }
