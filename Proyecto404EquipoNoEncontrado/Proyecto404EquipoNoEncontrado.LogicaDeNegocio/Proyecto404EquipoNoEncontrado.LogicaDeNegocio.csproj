@@ -32,6 +32,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -48,10 +49,7 @@
     <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Comercios\EditarComercios\" />
-    <Folder Include="Comercios\ObtenerComerciosPorId\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.Abstracciones\Proyecto404EquipoNoEncontrado.Abstracciones.csproj">
       <Project>{9C72D5DA-A0E3-4DB2-BDE2-A86A0B2C5383}</Project>

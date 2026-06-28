@@ -1,5 +1,7 @@
-﻿/*using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ObtenerComercios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ObtenerComercios;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +13,6 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComerci
     public class ObtenerComerciosLN: IObtenerComerciosLN
     {
         private readonly IObtenerComerciosAD _obtenerElComercioAD; //dependencia
-        string nombre = "ObtenerComerciosLN"; //variable
         public ObtenerComerciosLN() //costructor
         {
             _obtenerElComercioAD = new ObtenerComerciosAD(); //instancia de la dependencia
@@ -26,9 +27,8 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComerci
 
         private void Log(string mensaje)
         {
-            Console.WriteLine($"[{nombre}] {mensaje}");
+            Console.WriteLine($"[{nameof(ObtenerComerciosLN)}] {mensaje}");
 
         }
     }
 }
-*/

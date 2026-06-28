@@ -1,4 +1,4 @@
-﻿/*using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -20,4 +20,3 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.General.Fechas
         } 
     } 
 }
-*/

@@ -44,6 +44,8 @@
   <ItemGroup>
     <Compile Include="AccesoADatos\Bitacora\ListarBitacora\IListarBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Cajas\VerCajasPorComercio\IVerCajasPorComercioAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\Cajas\VerCajasPorComercio\IVerCajasPorComercioLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\AgregarComercios\IAgregarComerciosLN.cs" />
@@ -54,13 +56,6 @@
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="AccesoADatos\Comercios\AgregarComercios\" />
-    <Folder Include="AccesoADatos\Comercios\EditarComercios\" />
-    <Folder Include="AccesoADatos\Comercios\ObtenerComerciosPorId\" />
-    <Folder Include="AccesoADatos\Comercios\ObtenerComercios\" />
-    <Folder Include="LogicaDeNegocio\Comercios\EditarComercios\" />
-    <Folder Include="LogicaDeNegocio\Comercios\ObtenerComerciosPorId\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
