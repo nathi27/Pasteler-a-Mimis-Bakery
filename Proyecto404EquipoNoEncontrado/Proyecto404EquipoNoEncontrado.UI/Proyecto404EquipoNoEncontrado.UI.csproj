@@ -198,6 +198,7 @@
     <Content Include="Views\Cajas\Edit.cshtml" />
     <Content Include="Views\Comercios\Index.cshtml" />
     <Content Include="Views\Comercios\Create.cshtml" />
+    <Content Include="Views\Comercios\VerCajas.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

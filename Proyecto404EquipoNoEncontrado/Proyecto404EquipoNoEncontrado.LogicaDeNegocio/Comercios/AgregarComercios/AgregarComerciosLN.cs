@@ -27,9 +27,9 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
         public int Agregar(ComercioDto elComercioParaGuardar)
         {
             // Aquí iría la lógica para agregar el repuesto al inventario, como validaciones y acceso a datos.
-            elComercioParaGuardar.fechaDeRegistro = _fechas.ObtenerFechaActual();
-            elComercioParaGuardar.estado = ObtenerElEstado();
-            elComercioParaGuardar.fechaDeModificacion = null;
+            elComercioParaGuardar.FechaDeRegistro = _fechas.ObtenerFechaActual();
+            elComercioParaGuardar.Estado = ObtenerElEstado();
+            elComercioParaGuardar.FechaDeModificacion = null;
             int cantidadDeDatosAfectados = _agregarComerciosAD.Agregar(elComercioParaGuardar);
             return cantidadDeDatosAfectados;
         }

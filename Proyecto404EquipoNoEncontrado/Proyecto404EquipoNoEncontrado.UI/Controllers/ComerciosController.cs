@@ -1,6 +1,9 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.VerCajasPorComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
 using System;
@@ -15,11 +18,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     {
         private readonly IObtenerComerciosLN _obtenerComerciosLN;
         private readonly IAgregarComerciosLN _agregarComerciosLN;
+        private readonly IVerCajasPorComercioLN _verCajasPorComerciosLN;
 
         public ComerciosController()
         {
             _obtenerComerciosLN = new ObtenerComerciosLN();
             _agregarComerciosLN = new AgregarComerciosLN();
+            _verCajasPorComerciosLN = new CajasLN();
         }
 //-----------------------------------------------------------------------------------------------------------------//
         // GET: Comercios
@@ -36,6 +41,12 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
         // GET: Comercios/Details/5
         public ActionResult Details(int id)
+        {
+            return View();
+        }
+
+        // GET: Comercios/VerCajas
+        public ActionResult VerCajas(int id)
         {
             return View();
         }
