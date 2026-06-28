@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Configuracion
 {
-    internal static class ConfiguracionDB
+    public static class ConfiguracionDB
     {
         public static string ObtenerConexion()
         {

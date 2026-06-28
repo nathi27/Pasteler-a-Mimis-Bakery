@@ -9,6 +9,7 @@
 <p>
     @Html.ActionLink("Create New", "Create")
 </p>
+
 <table class="table">
     <tr>
         <th>
@@ -49,14 +50,16 @@
 
     @foreach (var item in Model)
     {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.IdComercio)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Identificacion)
-        </td>
-        <td>
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdComercio)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Identificacion)
+            </td>
+
+            <td>
                 @if (item.TipoIdentificacion == 1)
                 {
                     <span>Física</span>
@@ -65,11 +68,13 @@
                 {
                     <span>Jurídica</span>
                 }
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Nombre)
-        </td>
-        <td>
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+
+            <td>
                 @if (item.TipoDeComercio == 1)
                 {
                     <span>Restaurantes</span>
@@ -86,23 +91,29 @@
                 {
                     <span>Otros</span>
                 }
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Telefono)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.CorreoElectronico)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Direccion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaDeModificacion)
-        </td>
-        <td>
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Telefono)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.CorreoElectronico)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Direccion)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeModificacion)
+            </td>
+
+            <td>
                 @if (item.Estado)
                 {
                     <span>Activo</span>
@@ -111,13 +122,14 @@
                 {
                     <span>Inactivo</span>
                 }
-        </td>
-        <td>
+            </td>
+
+            <td>
                 @Html.ActionLink("Editar", "Edit", new { id = item.IdComercio }) |
                 @Html.ActionLink("Detalles", "Details", new { id = item.IdComercio }) |
                 @Html.ActionLink("Ver Cajas", "VerCajas", new { id = item.IdComercio })
-        </td>
-    </tr>
-}
+            </td>
+        </tr>
+    }
 
 </table>
