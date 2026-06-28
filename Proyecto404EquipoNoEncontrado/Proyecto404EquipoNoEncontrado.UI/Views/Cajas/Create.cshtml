@@ -1,0 +1,60 @@
+﻿@model Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas.CajaDto
+
+@{
+    ViewBag.Title = "Registrar Caja";
+}
+
+<h2>Registrar Nueva Caja</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.IdComercio)
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Nombre de la Caja</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Descripción</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Teléfono SINPE</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TelefonoSINPE, new { htmlAttributes = new { @class = "form-control", required = "required", maxlength = "10" } })
+                @Html.ValidationMessageFor(model => model.TelefonoSINPE, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar Caja" class="btn btn-success" />
+                @Html.ActionLink("Regresar al Listado", "VerCajasPorComercio", new { idComercio = Model.IdComercio }, new { @class = "btn btn-default" })
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
