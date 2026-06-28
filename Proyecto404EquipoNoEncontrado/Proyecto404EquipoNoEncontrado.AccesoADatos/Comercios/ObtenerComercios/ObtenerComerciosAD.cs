@@ -8,5 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ObtenerComercios
 {
     public class ObtenerComerciosAD
     {
+
     }
 }
