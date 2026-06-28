@@ -1,8 +1,8 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
-//using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
-//using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,17 +18,16 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
         public ComerciosController()
         {
-            //_obtenerComerciosLN = new ObtenerComerciosLN();
-            //_agregarComerciosLN = new AgregarComerciosLN();
+            _obtenerComerciosLN = new ObtenerComerciosLN();
+            _agregarComerciosLN = new AgregarComerciosLN();
         }
-
+//-----------------------------------------------------------------------------------------------------------------//
         // GET: Comercios
         public ActionResult Index()
         {
             List<ComercioDto> comercios = _obtenerComerciosLN.Obtener();
             return View(comercios);
         }
-
         public JsonResult ObtenerElComercio()
         {
             List<ComercioDto> comercios = _obtenerComerciosLN.Obtener();
@@ -54,6 +53,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             try
             {
                 // TODO: Add insert logic here
+
                 int cantidadDeDatosModificados = _agregarComerciosLN.Agregar(elComercioParaGuardar);
                 if (cantidadDeDatosModificados > 0)
                 {
@@ -89,5 +89,26 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             }
         }
 
+        // GET: Comercios/Delete/5
+        public ActionResult Delete(int id)
+        {
+            return View();
+        }
+
+        // POST: Comercios/Delete/5
+        [HttpPost]
+        public ActionResult Delete(int id, FormCollection collection)
+        {
+            try
+            {
+                // TODO: Add delete logic here
+
+                return RedirectToAction("Index");
+            }
+            catch
+            {
+                return View();
+            }
+        }
     }
 }

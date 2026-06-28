@@ -30,15 +30,15 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios
         [Display(Name = "Tipo de comercio")]
         public int TipoDeComercio { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "El teléfono es obligatorio")]
         [Display(Name = "Teléfono")]
         public string Telefono { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "El correo electrónico es obligatorio")]
         [Display(Name = "Correo electrónico")]
         public string CorreoElectronico { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "La dirección es obligatoria")]
         [Display(Name = "Dirección")]
         public string Direccion { get; set; }
 
