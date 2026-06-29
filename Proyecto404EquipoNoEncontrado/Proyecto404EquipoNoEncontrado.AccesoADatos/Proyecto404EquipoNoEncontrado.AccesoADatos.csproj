@@ -68,6 +68,7 @@
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\SinpeEntidad.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaAD.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
