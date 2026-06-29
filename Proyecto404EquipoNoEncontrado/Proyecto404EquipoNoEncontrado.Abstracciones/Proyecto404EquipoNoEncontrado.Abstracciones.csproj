@@ -43,11 +43,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccesoADatos\Bitacora\ListarBitacora\IListarBitacoraAD.cs" />
-    <Compile Include="AccesoADatos\Cajas\VerCajasPorComercio\IVerCajasPorComercioAD.cs" />
+    <Compile Include="AccesoADatos\Cajas\ObtenerCajasPorComercio\IObtenerCajasPorComercioAD.cs" />
     <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
-    <Compile Include="LogicaDeNegocio\Cajas\VerCajasPorComercio\IVerCajasPorComercioLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cajas\ObtenerCajasPorComercio\IObtenerCajasPorComercioLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\AgregarComercios\IAgregarComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercios\IObtenerComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\General\Fechas\IFecha.cs" />

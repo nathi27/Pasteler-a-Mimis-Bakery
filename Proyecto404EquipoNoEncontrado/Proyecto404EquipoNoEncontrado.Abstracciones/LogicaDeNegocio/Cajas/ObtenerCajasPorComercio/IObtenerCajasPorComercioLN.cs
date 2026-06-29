@@ -7,11 +7,9 @@ using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.VerCajasPorComercio
 {
-    public interface IVerCajasPorComercioLN
+    public interface IObtenerCajasPorComercioLN
     {
         List<CajaDto> ObtenerLasCajasPorComercio(int idComercio);
-        int Agregar(CajaDto elInventarioParaGuardar);
-        CajaDto ObtenerCajaPorId(int idCaja);
-        void Editar(CajaDto laCajaParaModificar);
+        
     }
 }

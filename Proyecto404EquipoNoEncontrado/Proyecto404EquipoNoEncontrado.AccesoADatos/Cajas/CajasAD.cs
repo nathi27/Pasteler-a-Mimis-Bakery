@@ -1,12 +1,11 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.VerCajasPorComercio;
-using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
+﻿/*using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas
 {
-    public class CajasAD : IVerCajasPorComercioAD
+    public class CajasAD : IObtenerCajasPorComercioAD
     {
         private readonly Contexto elContexto;
 
@@ -15,24 +14,6 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas
             elContexto = new Contexto();
         }
 
-        public List<CajaDto> ObtenerLasCajasPorComercio(int idComercio)
-        {
-            List<CajaDto> elResultadoCajas = (from laCaja in elContexto.Cajas
-                                              where laCaja.IdComercio == idComercio
-                                              select new CajaDto
-                                              {
-                                                  IdCaja = laCaja.IdCaja,
-                                                  IdComercio = laCaja.IdComercio,
-                                                  Nombre = laCaja.Nombre,
-                                                  Descripcion = laCaja.Descripcion,
-                                                  TelefonoSINPE = laCaja.TelefonoSINPE,
-                                                  FechaDeRegistro = laCaja.FechaDeRegistro,
-                                                  FechaDeModificacion = laCaja.FechaDeModificacion,
-                                                  Estado = laCaja.Estado
-                                              }).ToList();
-
-            return elResultadoCajas;
-        }
 
         public CajaDto ObtenerCajaPorId(int idCaja)
         {
@@ -110,4 +91,4 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas
             return elResultado;
         }
     }
-}
+}*/

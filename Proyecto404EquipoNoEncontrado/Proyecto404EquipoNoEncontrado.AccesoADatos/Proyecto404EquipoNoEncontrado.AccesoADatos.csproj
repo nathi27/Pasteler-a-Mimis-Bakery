@@ -53,6 +53,7 @@
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraAD.cs" />
     <Compile Include="Cajas\CajasAD.cs" />
+    <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioAD.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosAD.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosAD.cs" />
     <Compile Include="Configuracion\ConfiguracionDB.cs" />
@@ -67,7 +68,10 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Cajas\EditarCajas\" />
+    <Folder Include="Cajas\RegistrarCajas\" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.Abstracciones\Proyecto404EquipoNoEncontrado.Abstracciones.csproj">
       <Project>{9c72d5da-a0e3-4db2-bde2-a86a0b2c5383}</Project>

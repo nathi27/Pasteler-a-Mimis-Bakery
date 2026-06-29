@@ -11,6 +11,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ObtenerCajasPorComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 {
@@ -18,13 +20,14 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     {
         private readonly IObtenerComerciosLN _obtenerComerciosLN;
         private readonly IAgregarComerciosLN _agregarComerciosLN;
-        private readonly IVerCajasPorComercioLN _verCajasPorComerciosLN;
+        private readonly IObtenerCajasPorComercioLN _obtenerCajasPorComerciosLN;
+        
 
         public ComerciosController()
         {
             _obtenerComerciosLN = new ObtenerComerciosLN();
             _agregarComerciosLN = new AgregarComerciosLN();
-            _verCajasPorComerciosLN = new CajasLN();
+            _obtenerCajasPorComerciosLN = new ObtenerCajasPorComercioLN();
         }
 //-----------------------------------------------------------------------------------------------------------------//
         // GET: Comercios
@@ -48,7 +51,8 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         // GET: Comercios/VerCajas
         public ActionResult VerCajas(int id)
         {
-            return View();
+            List<CajaDto> cajas = _obtenerCajasPorComerciosLN.ObtenerLasCajasPorComercio(id);
+            return View(cajas);
         }
 
         // GET: Comercios/Create
