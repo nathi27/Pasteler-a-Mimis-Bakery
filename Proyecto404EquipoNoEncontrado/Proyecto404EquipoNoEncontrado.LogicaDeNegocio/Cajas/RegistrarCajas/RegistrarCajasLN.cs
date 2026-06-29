@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
 {
     public class RegistrarCajasLN : IRegistrarCajasLN
@@ -16,26 +17,39 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
 
         public RegistrarCajasLN()
         {
-            
             _registrarCajasAD = new RegistrarCajasAD();
         }
 
-        public int Agregar(CajaDto elInventarioParaGuardar)
+        public int Agregar(CajaDto laCajaParaGuardar)
         {
             try
             {
-                elInventarioParaGuardar.FechaDeRegistro = DateTime.Now;
-                elInventarioParaGuardar.Estado = true;
-                int idCajaRegistrada = _registrarCajasAD.Agregar(elInventarioParaGuardar);
+
+                if (_registrarCajasAD.ExisteNombreEnComercio(
+                    laCajaParaGuardar.Nombre,
+                    laCajaParaGuardar.IdComercio))
+                {
+                    throw new Exception("El nombre de la caja ya está en uso en este comercio.");
+                }
+
+                if (_registrarCajasAD.ExisteTelefonoActivo(
+                    laCajaParaGuardar.TelefonoSINPE))
+                {
+                    throw new Exception("El teléfono SINPE ya está en uso por otra caja activa.");
+                }
+
+                laCajaParaGuardar.FechaDeRegistro = DateTime.Now;
+                laCajaParaGuardar.FechaDeModificacion = null;
+                laCajaParaGuardar.Estado = true;
+
+                int idCajaRegistrada = _registrarCajasAD.Agregar(laCajaParaGuardar);
 
                 return idCajaRegistrada;
             }
             catch (Exception ex)
             {
-                // Manejar la excepción según sea necesario, por ejemplo, registrarla o lanzarla nuevamente
                 throw new Exception("Error al agregar la caja: " + ex.Message);
             }
         }
-
     }
 }
