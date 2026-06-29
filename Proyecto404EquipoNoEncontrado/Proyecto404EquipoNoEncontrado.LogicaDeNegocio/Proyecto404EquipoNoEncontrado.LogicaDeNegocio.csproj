@@ -45,6 +45,8 @@
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
     <Compile Include="Cajas\CajasLN.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
+    <Compile Include="Comercios\DetallesComercios\IDetallesComerciosLN.cs" />
+    <Compile Include="Comercios\EditarComercios\IEditarComerciosLN.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
