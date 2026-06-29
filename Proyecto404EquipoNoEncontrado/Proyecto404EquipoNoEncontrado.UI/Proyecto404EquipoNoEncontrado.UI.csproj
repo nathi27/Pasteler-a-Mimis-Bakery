@@ -135,6 +135,7 @@
     <Compile Include="Controllers\CajasController.cs" />
     <Compile Include="Controllers\ComerciosController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\SinpesController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -199,6 +200,7 @@
     <Content Include="Views\Comercios\Edit.cshtml" />
     <Content Include="Views\Comercios\Details.cshtml" />
     <Content Include="Views\Cajas\Index.cshtml" />
+    <Content Include="Views\Sinpes\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

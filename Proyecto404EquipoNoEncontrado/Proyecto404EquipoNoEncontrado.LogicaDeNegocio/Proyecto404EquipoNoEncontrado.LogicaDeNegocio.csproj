@@ -54,6 +54,8 @@
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sinpes\ObtenerEstadoEnProsa\ObtenerEstadoEnProsaLN.cs" />
+    <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaLN.cs" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
