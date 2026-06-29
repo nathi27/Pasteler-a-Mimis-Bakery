@@ -54,6 +54,8 @@
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraAD.cs" />
     <Compile Include="Cajas\CajasAD.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosAD.cs" />
+    <Compile Include="Comercios\DetallesComercios\DetallesComerciosAD.cs" />
+    <Compile Include="Comercios\EditarComercios\EditarComerciosAD.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosAD.cs" />
     <Compile Include="Configuracion\ConfiguracionDB.cs" />
     <Compile Include="Entidades\BitacoraEntidad.cs" />
