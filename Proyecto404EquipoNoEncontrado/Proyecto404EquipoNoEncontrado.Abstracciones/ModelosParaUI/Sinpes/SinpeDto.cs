@@ -20,20 +20,16 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Sinpes
         [Required]
         [Display(Name = "Teléfono destinatario")]
         public string TelefonoDestinatario { get; set; }
-        [Required]
         [Display(Name = "Nombre destinatario")]
         public string NombreDestinatario { get; set; }
         [Required]
         [Display(Name = "Monto")]
         public decimal Monto { get; set; }
-        [Required]
         public DateTime FechaDeRegistro { get; set; }
         [Required]
         [Display(Name = "Descripción")]
         public string Descripcion { get; set; }
-        [Required]
         public bool Estado { get; set; }
-        [Required]
         [Display(Name = "Estado")]
         public string EstadoEnProsa { get; set; }
 
