@@ -1,6 +1,10 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Sinpes.ObtenerSinpesPorCaja;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Sinpes.RegistrarSinpe;
+using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Sinpes;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.ObtenerCajaConTelefono;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.ObtenerSinpesPorCaja;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.RegistrarSinpe;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,10 +16,12 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     public class SinpesController : Controller
     {
         private readonly IObtenerSinpesPorCajaLN _obtenerSinpesPorCajaLN;
+        private readonly IRegistrarSinpeLN _registrarSinpeLN;
 
         public SinpesController()
         {
             _obtenerSinpesPorCajaLN = new ObtenerSinpesPorCajaLN();
+            _registrarSinpeLN = new RegistrarSinpeLN();
         }
         // GET: Sinpes
         public ActionResult Index(string telefonoComercio, int idComercio)
@@ -23,12 +29,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             ViewBag.idComercio = idComercio;
             List<SinpeDto> sinpesPorComercio = _obtenerSinpesPorCajaLN.ObtenerSinpesPorCaja(telefonoComercio); 
             return View(sinpesPorComercio);
-        }
-
-        // GET: Sinpes/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
         }
 
         // GET: Sinpes/Create
@@ -39,62 +39,35 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
         // POST: Sinpes/Create
         [HttpPost]
-        public ActionResult Create(FormCollection collection)
+        public ActionResult Create(SinpeDto sinpeParaGuardar)
         {
             try
             {
-                // TODO: Add insert logic here
-
-                return RedirectToAction("Index");
+                if (ModelState.IsValid)
+                {
+                    _registrarSinpeLN.RegistrarSinpe(sinpeParaGuardar);
+                    return RedirectToAction("Create");
+                }
+                return View(sinpeParaGuardar);
             }
-            catch
+            catch (Exception elError)
             {
-                return View();
+                ViewBag.Error = elError.Message;
+                return View(sinpeParaGuardar);
             }
         }
 
-        // GET: Sinpes/Edit/5
-        public ActionResult Edit(int id)
+        public JsonResult ObtenerPorTelefono(string telefono)
         {
-            return View();
+            var caja = new ObtenerCajaConTelefonoAD().Obtener(telefono);
+
+            if (caja == null)
+            {
+                return Json(null, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(new { nombre = caja.Nombre }, JsonRequestBehavior.AllowGet);
         }
 
-        // POST: Sinpes/Edit/5
-        [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add update logic here
-
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: Sinpes/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: Sinpes/Delete/5
-        [HttpPost]
-        public ActionResult Delete(int id, FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add delete logic here
-
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
-            }
-        }
     }
 }
