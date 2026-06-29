@@ -45,15 +45,20 @@
     <Compile Include="AccesoADatos\Bitacora\ListarBitacora\IListarBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Cajas\VerCajasPorComercio\IVerCajasPorComercioAD.cs" />
     <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\DetallesComercio\IDetallesComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\Cajas\VerCajasPorComercio\IVerCajasPorComercioLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\AgregarComercios\IAgregarComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\DetallesComercio\IDetallesComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\EditarComercios\IEditarComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercios\IObtenerComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\General\Fechas\IFecha.cs" />
     <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
+    <Compile Include="ModelosParaUI\Comercios\EditarComercios\ComercioEditDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
