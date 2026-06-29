@@ -43,21 +43,28 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccesoADatos\Bitacora\ListarBitacora\IListarBitacoraAD.cs" />
+    <Compile Include="AccesoADatos\Cajas\EditarCajas\IEditarCajasAD.cs" />
+    <Compile Include="AccesoADatos\Cajas\ObtenerCajasPorComercio\IObtenerCajasPorComercioAD.cs" />
+    <Compile Include="AccesoADatos\Cajas\RegistrarCajas\IRegistrarCajasAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\DetallesComercio\IDetallesComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cajas\EditarCajas\IEditarCajasLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cajas\ObtenerCajasPorComercio\IObtenerCajasPorComercioLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cajas\RegistrarCajas\IRegistrarCajasLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\AgregarComercios\IAgregarComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\DetallesComercio\IDetallesComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\EditarComercios\IEditarComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercios\IObtenerComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\General\Fechas\IFecha.cs" />
     <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
+    <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
+    <Compile Include="ModelosParaUI\Comercios\EditarComercios\ComercioEditDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="AccesoADatos\Comercios\AgregarComercios\" />
-    <Folder Include="AccesoADatos\Comercios\EditarComercios\" />
-    <Folder Include="AccesoADatos\Comercios\ObtenerComerciosPorId\" />
-    <Folder Include="AccesoADatos\Comercios\ObtenerComercios\" />
-    <Folder Include="LogicaDeNegocio\Comercios\EditarComercios\" />
-    <Folder Include="LogicaDeNegocio\Comercios\ObtenerComerciosPorId\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

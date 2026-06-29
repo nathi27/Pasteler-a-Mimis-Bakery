@@ -1,4 +1,4 @@
-﻿/*using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.AgregarComercios;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
@@ -14,22 +14,22 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
 {
     public class AgregarComerciosLN: IAgregarComerciosLN
     {
-        //private readonly IAgregarComerciosAD _agregarComerciosAD;
+        private readonly IAgregarComerciosAD _agregarComerciosAD;
         private readonly IFecha _fechas;
 
         public AgregarComerciosLN() //costructor
         {
-            // _agregarComerciosAD = new AgregarComerciosAD();
-            //_fechas = new Fechas();
+            _agregarComerciosAD = new AgregarComerciosAD();
+            _fechas = new Fechas();
         }
 
         //Agregar metodo para agregar un nuevo repuesto al inventario
         public int Agregar(ComercioDto elComercioParaGuardar)
         {
             // Aquí iría la lógica para agregar el repuesto al inventario, como validaciones y acceso a datos.
-            elComercioParaGuardar.fechaDeRegistro = _fechas.ObtenerFechaActual();
-            elComercioParaGuardar.estado = ObtenerElEstado();
-            elComercioParaGuardar.fechaDeModificacion = null;
+            elComercioParaGuardar.FechaDeRegistro = _fechas.ObtenerFechaActual();
+            elComercioParaGuardar.Estado = ObtenerElEstado();
+            elComercioParaGuardar.FechaDeModificacion = null;
             int cantidadDeDatosAfectados = _agregarComerciosAD.Agregar(elComercioParaGuardar);
             return cantidadDeDatosAfectados;
         }
@@ -41,4 +41,3 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
 
     }
 }
-*/
