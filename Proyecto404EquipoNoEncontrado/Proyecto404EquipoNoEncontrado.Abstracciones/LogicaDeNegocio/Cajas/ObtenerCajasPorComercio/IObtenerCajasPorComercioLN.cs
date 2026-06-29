@@ -1,4 +1,4 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
+﻿ using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using System;
 using System.Collections.Generic;
 using System.Linq;

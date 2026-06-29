@@ -49,9 +49,10 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         }
 
         // GET: Comercios/VerCajas
-        public ActionResult VerCajas(int id)
+        public ActionResult VerCajas(int idComercio)
         {
-            List<CajaDto> cajas = _obtenerCajasPorComerciosLN.ObtenerLasCajasPorComercio(id);
+            ViewBag.IdComercio = idComercio;
+            List<CajaDto> cajas = _obtenerCajasPorComerciosLN.ObtenerLasCajasPorComercio(idComercio);
             return View(cajas);
         }
 
