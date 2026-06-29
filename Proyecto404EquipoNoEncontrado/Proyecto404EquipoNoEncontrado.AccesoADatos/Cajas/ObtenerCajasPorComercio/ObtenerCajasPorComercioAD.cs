@@ -23,7 +23,10 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.ObtenerCajasPorComerc
             List<CajaDto> elResultadoCajas = (from laCaja in elContexto.Cajas
                                               where laCaja.IdComercio == idComercio
                                               select new CajaDto
-                                              {   Nombre = laCaja.Nombre,
+                                              {
+                                                  IdCaja = laCaja.IdCaja,
+                                                  IdComercio = laCaja.IdComercio,
+                                                  Nombre = laCaja.Nombre,
                                                   Descripcion = laCaja.Descripcion,
                                                   TelefonoSINPE = laCaja.TelefonoSINPE,
                                                   FechaDeRegistro = laCaja.FechaDeRegistro,

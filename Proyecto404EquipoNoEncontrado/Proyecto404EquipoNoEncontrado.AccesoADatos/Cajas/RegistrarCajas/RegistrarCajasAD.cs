@@ -18,32 +18,21 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.RegistrarCajas
             elContexto = new Contexto();
         }
 
-        public int Agregar(CajaDto elInventarioParaGuardar)
+        public int Agregar(CajaDto laCajaParaGuardar)
         {
-            if (ExisteTelefonoActivo(elInventarioParaGuardar.TelefonoSINPE))
-            {
-                throw new Exception("El teléfono SINPE ya está en uso por otra caja activa.");
-            }
-            else if (ExisteNombreEnComercio(elInventarioParaGuardar.Nombre, elInventarioParaGuardar.IdComercio))
-            {
-                throw new Exception("El nombre de la caja ya está en uso en este comercio.");
-            }
-            else
-            {
-                CajasEntidad laCajaEntidad = ConvertirADominio(elInventarioParaGuardar);
-                elContexto.Cajas.Add(laCajaEntidad);
-                elContexto.SaveChanges();
-                return laCajaEntidad.IdCaja;
-            }
+            CajasEntidad laCajaEntidad = ConvertirADominio(laCajaParaGuardar);
+            elContexto.Cajas.Add(laCajaEntidad);
+            elContexto.SaveChanges();
+            return laCajaEntidad.IdCaja;
         }
 
-        private bool ExisteNombreEnComercio(string nombre, int idComercio)
+        public bool ExisteNombreEnComercio(string nombre, int idComercio)
         {
             bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.Nombre.ToLower() == nombre.ToLower() && laCaja.IdComercio == idComercio);
             return elResultado;
         }
 
-        private bool ExisteTelefonoActivo(string telefono)
+        public bool ExisteTelefonoActivo(string telefono)
         {
             bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.TelefonoSINPE == telefono && laCaja.Estado == true);
             return elResultado;

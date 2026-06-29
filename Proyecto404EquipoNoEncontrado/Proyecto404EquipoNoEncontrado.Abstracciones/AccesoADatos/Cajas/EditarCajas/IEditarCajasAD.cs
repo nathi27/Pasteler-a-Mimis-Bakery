@@ -9,7 +9,8 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.EditarC
 {
     public interface IEditarCajasAD
     {
-        bool ExisteTelefonoActivoEnOtraCaja(string telefonoSINPE, int idCaja);
-        CajaDto ObtenerCajaPorId(int idCaja);
+        int Editar(CajaDto cajaParaEditar);
+        bool ExisteTelefonoActivoEnOtraCaja(string telefono, int idCaja);
+        bool ExisteNombreEnComercio(string nombre, int idComercio, int idCaja);
     }
 }

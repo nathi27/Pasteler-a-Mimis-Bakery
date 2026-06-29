@@ -1,11 +1,13 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.RegistrarCajas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.EditarCajas;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ObtenerCajaPorId;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.RegistrarCajas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.VerCajasPorComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.EditarCajas;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.RegistrarCajas;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ObtenerCajaPorId;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ObtenerCajasPorComercio;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas;
 using System;
@@ -20,17 +22,19 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         private readonly IObtenerCajasPorComercioLN _obtenerCajasPorComercioLN;
         private readonly IRegistrarCajasLN _registrarCajasLN;
         private readonly IEditarCajasLN _editarCajasLN;
+        private readonly IObtenerCajaPorIdLN _obtenerCajaPorId;
 
         public CajasController()
         {
             _obtenerCajasPorComercioLN = new ObtenerCajasPorComercioLN();
             _registrarCajasLN = new RegistrarCajasLN();
             _editarCajasLN = new EditarCajasLN();
-
+            _obtenerCajaPorId = new ObtenerCajaPorIdLN();
         }
 
-        public ActionResult VerCajasPorComercio(int idComercio)
+        public ActionResult Index(int idComercio)
         {
+            ViewBag.idComercio = idComercio;
             List<CajaDto> elResultadoDeCajas = _obtenerCajasPorComercioLN.ObtenerLasCajasPorComercio(idComercio);
             return View(elResultadoDeCajas);
         }
@@ -52,7 +56,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                 if (ModelState.IsValid)
                 {
                     _registrarCajasLN.Agregar(laCajaParaRegistrar);
-                    return RedirectToAction("VerCajasPorComercio", new { idComercio = laCajaParaRegistrar.IdComercio });
+                    return RedirectToAction("Index", new { idComercio = laCajaParaRegistrar.IdComercio });
                 }
                 return View(laCajaParaRegistrar);
             }
@@ -65,7 +69,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
         public ActionResult Edit(int id)
         {
-            CajaDto laCajaExistente = _editarCajasLN.ObtenerCajaPorId(id);
+            CajaDto laCajaExistente = _obtenerCajaPorId.ObtenerCajaPorId(id);
             return View(laCajaExistente);
         }
 
@@ -76,8 +80,8 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _editarCajasLN.ObtenerCajaPorId(laCajaParaEditar.IdCaja);
-                    return RedirectToAction("VerCajasPorComercio", new { idComercio = laCajaParaEditar.IdComercio });
+                    _editarCajasLN.Editar(laCajaParaEditar);
+                    return RedirectToAction("Index", new { idComercio = laCajaParaEditar.IdComercio });
                 }
                 return View(laCajaParaEditar);
             }
