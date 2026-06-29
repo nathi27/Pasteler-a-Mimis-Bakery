@@ -1,0 +1,90 @@
+﻿@model Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios.ComercioDto
+
+@{
+    ViewBag.Title = "Detalles del comercio";
+}
+
+<h2>Detalles del comercio</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.Identificacion)</dt>
+        <dd>@Html.DisplayFor(model => model.Identificacion)</dd>
+
+        <dt>Tipo de identificación</dt>
+        <dd>
+            @if (Model.TipoIdentificacion == 1)
+            {
+                <span>Física</span>
+            }
+            else
+            {
+                <span>Jurídica</span>
+            }
+        </dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Nombre)</dt>
+        <dd>@Html.DisplayFor(model => model.Nombre)</dd>
+
+        <dt>Tipo de Comercio</dt>
+        <dd>
+            @switch (Model.TipoDeComercio)
+            {
+                case 1:
+                    <span>Restaurantes</span>
+                    break;
+                case 2:
+                    <span>Supermercados</span>
+                    break;
+                case 3:
+                    <span>Ferreterías</span>
+                    break;
+                default:
+                    <span>Otros</span>
+                    break;
+            }
+        </dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Telefono)</dt>
+        <dd>@Html.DisplayFor(model => model.Telefono)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.CorreoElectronico)</dt>
+        <dd>@Html.DisplayFor(model => model.CorreoElectronico)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Direccion)</dt>
+        <dd>@Html.DisplayFor(model => model.Direccion)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.FechaDeRegistro)</dt>
+        <dd>@Html.DisplayFor(model => model.FechaDeRegistro)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.FechaDeModificacion)</dt>
+        <dd>
+            @if (Model.FechaDeModificacion.HasValue)
+            {
+                @Model.FechaDeModificacion.Value.ToString("dd/MM/yyyy HH:mm")
+            }
+            else
+            {
+                <span>Sin modificaciones</span>
+            }
+        </dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Estado)</dt>
+        <dd>
+            @if (Model.Estado)
+            {
+                <span class="label label-success">Activo</span>
+            }
+            else
+            {
+                <span class="label label-danger">Inactivo</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Editar", "Edit", new { id = Model.IdComercio }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Volver al listado", "Index", null, new { @class = "btn btn-default" })
+</p>

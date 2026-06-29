@@ -54,5 +54,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios
         [DisplayName("Estado")]
         public bool Estado { get; set; }
 
+
     }
 }
