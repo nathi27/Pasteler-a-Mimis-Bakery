@@ -53,6 +53,9 @@
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraAD.cs" />
     <Compile Include="Cajas\CajasAD.cs" />
+    <Compile Include="Cajas\EditarCajas\EditarCajasAD.cs" />
+    <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioAD.cs" />
+    <Compile Include="Cajas\RegistrarCajas\RegistrarCajasAD.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosAD.cs" />
     <Compile Include="Comercios\DetallesComercios\DetallesComerciosAD.cs" />
     <Compile Include="Comercios\EditarComercios\EditarComerciosAD.cs" />

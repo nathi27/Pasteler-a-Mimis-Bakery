@@ -7,16 +7,11 @@
 <h2>VerCajas</h2>
 
 <p>
-    @Html.ActionLink("Create New", "Create")
+    @Html.ActionLink("Create New", "Create", "Cajas", new { idComercio = ViewBag.IdComercio })
 </p>
 <table class="table">
     <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.IdCaja)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.IdComercio)
-        </th>
+       
         <th>
             @Html.DisplayNameFor(model => model.Nombre)
         </th>
@@ -29,9 +24,7 @@
         <th>
             @Html.DisplayNameFor(model => model.FechaDeRegistro)
         </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaDeModificacion)
-        </th>
+       
         <th>
             @Html.DisplayNameFor(model => model.Estado)
         </th>
@@ -40,12 +33,7 @@
 
 @foreach (var item in Model) {
     <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.IdCaja)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.IdComercio)
-        </td>
+        
         <td>
             @Html.DisplayFor(modelItem => item.Nombre)
         </td>
@@ -58,16 +46,13 @@
         <td>
             @Html.DisplayFor(modelItem => item.FechaDeRegistro)
         </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaDeModificacion)
-        </td>
+       
         <td>
             @Html.DisplayFor(modelItem => item.Estado)
         </td>
         <td>
-            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            @Html.ActionLink("Edit", "Edit","Cajas", new {  id=item.IdCaja  }) |
+            @Html.ActionLink("Ver SINPE", "VerSINPE", "SINPE", new { id=item.IdCaja })
         </td>
     </tr>
 }
