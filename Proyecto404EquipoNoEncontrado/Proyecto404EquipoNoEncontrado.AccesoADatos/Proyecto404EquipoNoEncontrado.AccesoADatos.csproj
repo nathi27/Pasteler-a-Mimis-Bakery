@@ -52,6 +52,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraAD.cs" />
+    <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraAD.cs" />
     <Compile Include="Cajas\CajasAD.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasAD.cs" />
     <Compile Include="Cajas\ObtenerCajaConTelefono\ObtenerCajaConTelefonoAD.cs" />
