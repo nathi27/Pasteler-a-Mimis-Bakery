@@ -1,4 +1,4 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.VerCajasPorComercio;
+﻿/*using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.VerCajasPorComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas;
 using System;
@@ -6,9 +6,9 @@ using System.Collections.Generic;
 
 namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas
 {
-    public class CajasLN : IVerCajasPorComercioLN
+    public class CajasLN : IObtenerCajasPorComercioLN
     {
-        private readonly CajasAD laCapaDeAccesoADatos;
+        private readonly CaAD laCapaDeAccesoADatos;
 
         public CajasLN()
         {
@@ -59,4 +59,4 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas
             laCapaDeAccesoADatos.Editar(laCajaParaModificar);
         }
     }
-}
+}*/

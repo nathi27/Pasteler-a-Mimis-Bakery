@@ -127,7 +127,7 @@
             <td>
                 @Html.ActionLink("Editar", "Edit", new { id = item.IdComercio }) |
                 @Html.ActionLink("Detalles", "Details", new { id = item.IdComercio }) |
-                @Html.ActionLink("Ver Cajas", "VerCajas", new { id = item.IdComercio })
+                @Html.ActionLink("Ver Cajas", "Index", "Cajas", new { idComercio = item.IdComercio }, null)
             </td>
         </tr>
     }
