@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.Edit
 {
     public interface IEditarCajasLN
     {
-        CajaDto ObtenerCajaPorId(int idCaja);
+        int Editar(CajaDto laCajaParaModificar);
     }
 }

@@ -31,6 +31,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
@@ -43,8 +46,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
+    <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraLN.cs" />
     <Compile Include="Cajas\CajasLN.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasLN.cs" />
+    <Compile Include="Cajas\ObtenerCajaPorId\ObtenerCajaPorIdLN.cs" />
     <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioLN.cs" />
     <Compile Include="Cajas\RegistrarCajas\RegistrarCajasLN.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
@@ -53,8 +58,13 @@
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sinpes\ObtenerEstadoEnProsa\ObtenerEstadoEnProsaLN.cs" />
+    <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaLN.cs" />
+    <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeLN.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Proyecto404EquipoNoEncontrado.Abstracciones\Proyecto404EquipoNoEncontrado.Abstracciones.csproj">
       <Project>{9C72D5DA-A0E3-4DB2-BDE2-A86A0B2C5383}</Project>

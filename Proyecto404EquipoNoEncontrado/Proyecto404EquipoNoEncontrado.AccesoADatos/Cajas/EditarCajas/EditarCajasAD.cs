@@ -18,44 +18,33 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.EditarCajas
             elContexto = new Contexto();
         }
 
-        public CajaDto ObtenerCajaPorId(int idCaja)
+        public int Editar(CajaDto cajaParaEditar)
         {
-            CajaDto elResultadoCaja = (from laCaja in elContexto.Cajas
-                                       where laCaja.IdCaja == idCaja
-                                       select new CajaDto
-                                       {
-                                           IdCaja = laCaja.IdCaja,
-                                           IdComercio = laCaja.IdComercio,
-                                           Nombre = laCaja.Nombre,
-                                           Descripcion = laCaja.Descripcion,
-                                           TelefonoSINPE = laCaja.TelefonoSINPE,
-                                           FechaDeRegistro = laCaja.FechaDeRegistro,
-                                           FechaDeModificacion = laCaja.FechaDeModificacion,
-                                           Estado = laCaja.Estado
-                                       }).FirstOrDefault();
+            CajasEntidad cajaExistente = elContexto.Cajas.Where(cajaEnBd => cajaEnBd.IdCaja == cajaParaEditar.IdCaja).FirstOrDefault();
 
-            return elResultadoCaja;
-        }
-
-        public void Editar(CajaDto laCajaParaModificar)
-        {
-            CajasEntidad laCajaEnBaseDeDatos = elContexto.Cajas.Find(laCajaParaModificar.IdCaja);
-
-            if (laCajaEnBaseDeDatos != null)
+            if (cajaExistente != null)
             {
-                laCajaEnBaseDeDatos.Nombre = laCajaParaModificar.Nombre;
-                laCajaEnBaseDeDatos.Descripcion = laCajaParaModificar.Descripcion;
-                laCajaEnBaseDeDatos.TelefonoSINPE = laCajaParaModificar.TelefonoSINPE;
-                laCajaEnBaseDeDatos.FechaDeModificacion = laCajaParaModificar.FechaDeModificacion;
-                laCajaEnBaseDeDatos.Estado = laCajaParaModificar.Estado;
-
-                elContexto.SaveChanges();
+                cajaExistente.IdComercio = cajaParaEditar.IdComercio;
+                cajaExistente.Nombre = cajaParaEditar.Nombre;
+                cajaExistente.Descripcion = cajaParaEditar.Descripcion;
+                cajaExistente.TelefonoSINPE = cajaParaEditar.TelefonoSINPE;
+                cajaExistente.FechaDeModificacion = cajaParaEditar.FechaDeModificacion;
+                cajaExistente.Estado = cajaParaEditar.Estado;
+                int cantidadRegistrosAfectados = elContexto.SaveChanges();
+                return cantidadRegistrosAfectados;
             }
+            return 0;
         }
 
         public bool ExisteTelefonoActivoEnOtraCaja(string telefono, int idCaja)
         {
             bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.TelefonoSINPE == telefono && laCaja.Estado == true && laCaja.IdCaja != idCaja);
+            return elResultado;
+        }
+
+        public bool ExisteNombreEnComercio(string nombre, int idComercio, int idCaja)
+        {
+            bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.Nombre.ToLower() == nombre.ToLower() && laCaja.IdComercio == idComercio && laCaja.IdCaja != idCaja);
             return elResultado;
         }
     }

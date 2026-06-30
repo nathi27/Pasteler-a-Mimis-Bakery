@@ -52,8 +52,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraAD.cs" />
+    <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraAD.cs" />
     <Compile Include="Cajas\CajasAD.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasAD.cs" />
+    <Compile Include="Cajas\ObtenerCajaConTelefono\ObtenerCajaConTelefonoAD.cs" />
+    <Compile Include="Cajas\ObtenerCajaPorId\ObtenerCajaPorIdAD.cs" />
     <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioAD.cs" />
     <Compile Include="Cajas\RegistrarCajas\RegistrarCajasAD.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosAD.cs" />
@@ -67,6 +70,8 @@
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\SinpeEntidad.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaAD.cs" />
+    <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeAD.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

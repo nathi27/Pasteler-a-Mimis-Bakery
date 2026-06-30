@@ -1,14 +1,11 @@
 ﻿@model IEnumerable<Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora.BitacoraDto>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Bitacora";
 }
 
-<h2>Index</h2>
+<h2>Bitacora de eventos</h2>
 
-<p>
-    @Html.ActionLink("Create New", "Create")
-</p>
 <table class="table">
     <tr>
         <th>
@@ -59,15 +56,18 @@
             @Html.DisplayFor(modelItem => item.StackTrace)
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.DatosAnteriores)
+            @(item.DatosAnteriores != null
+                ? (item.DatosAnteriores.Length > 30
+                ? item.DatosAnteriores.Substring(0, 30) + "..."
+                : item.DatosAnteriores)
+                : "")
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.DatosPosteriores)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            @(item.DatosPosteriores != null
+                ? (item.DatosPosteriores.Length > 30
+                ? item.DatosPosteriores.Substring(0, 30) + "..."
+                : item.DatosPosteriores)
+                : "")
         </td>
     </tr>
 }

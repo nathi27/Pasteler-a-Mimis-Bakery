@@ -135,6 +135,7 @@
     <Compile Include="Controllers\CajasController.cs" />
     <Compile Include="Controllers\ComerciosController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\SinpesController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -177,6 +178,7 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\Sinpes\sinpes.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -192,15 +194,15 @@
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Bitacora\Index.cshtml" />
-    <Content Include="Views\Cajas\index.cshtml" />
-    <Content Include="Views\Cajas\Details.cshtml" />
     <Content Include="Views\Cajas\Create.cshtml" />
     <Content Include="Views\Cajas\Edit.cshtml" />
     <Content Include="Views\Comercios\Index.cshtml" />
     <Content Include="Views\Comercios\Create.cshtml" />
-    <Content Include="Views\Comercios\VerCajas.cshtml" />
     <Content Include="Views\Comercios\Edit.cshtml" />
     <Content Include="Views\Comercios\Details.cshtml" />
+    <Content Include="Views\Cajas\Index.cshtml" />
+    <Content Include="Views\Sinpes\Index.cshtml" />
+    <Content Include="Views\Sinpes\Create.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
