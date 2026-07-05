@@ -10,9 +10,5 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.Registr
     public interface IRegistrarCajasAD
     {
         int Agregar(CajaDto laCajadaParaGuardar);
-
-        bool ExisteNombreEnComercio(string nombre, int idComercio);
-
-        bool ExisteTelefonoActivo(string telefono);
     }
 }

@@ -26,18 +26,6 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.RegistrarCajas
             return laCajaEntidad.IdCaja;
         }
 
-        public bool ExisteNombreEnComercio(string nombre, int idComercio)
-        {
-            bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.Nombre.ToLower() == nombre.ToLower() && laCaja.IdComercio == idComercio);
-            return elResultado;
-        }
-
-        public bool ExisteTelefonoActivo(string telefono)
-        {
-            bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.TelefonoSINPE == telefono && laCaja.Estado == true);
-            return elResultado;
-        }
-
         private CajasEntidad ConvertirADominio(CajaDto inventarioDto)
         {
             return new CajasEntidad
