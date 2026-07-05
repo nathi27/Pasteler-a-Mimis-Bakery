@@ -45,6 +45,8 @@
     <Compile Include="AccesoADatos\Bitacora\ListarBitacora\IListarBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Bitacora\RegistrarBitacora\IRegistrarBitacoraAD.cs" />
     <Compile Include="AccesoADatos\Cajas\EditarCajas\IEditarCajasAD.cs" />
+    <Compile Include="AccesoADatos\Cajas\ExisteNombreEnComercio\IExisteNombreEnComercioAD.cs" />
+    <Compile Include="AccesoADatos\Cajas\ExisteTelefonoActivo\IExisteTelefonoActivoAD.cs" />
     <Compile Include="AccesoADatos\Cajas\ObtenerCajaConTelefono\IObtenerCajaConTelefonoAD.cs" />
     <Compile Include="AccesoADatos\Cajas\ObtenerCajaPorId\IObtenerCajaPorIdAD.cs" />
     <Compile Include="AccesoADatos\Cajas\ObtenerCajasPorComercio\IObtenerCajasPorComercioAD.cs" />
@@ -58,6 +60,8 @@
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\RegistrarBitacora\IRegistrarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\Cajas\EditarCajas\IEditarCajasLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cajas\ExisteNombreEnComercio\IExisteNombreEnComercioLN.cs" />
+    <Compile Include="LogicaDeNegocio\Cajas\ExisteTelefonoActivo\IExisteTelefonoActivoLN.cs" />
     <Compile Include="LogicaDeNegocio\Cajas\ObtenerCajaPorId\IObtenerCajaPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\Cajas\ObtenerCajasPorComercio\IObtenerCajasPorComercioLN.cs" />
     <Compile Include="LogicaDeNegocio\Cajas\RegistrarCajas\IRegistrarCajasLN.cs" />
