@@ -63,7 +63,6 @@
     <Compile Include="Comercios\DetallesComercios\DetallesComerciosAD.cs" />
     <Compile Include="Comercios\EditarComercios\EditarComerciosAD.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosAD.cs" />
-    <Compile Include="Configuracion\ConfiguracionDB.cs" />
     <Compile Include="Entidades\BitacoraEntidad.cs" />
     <Compile Include="Entidades\CajasEntidad.cs" />
     <Compile Include="Entidades\ComercioEntidad.cs" />
