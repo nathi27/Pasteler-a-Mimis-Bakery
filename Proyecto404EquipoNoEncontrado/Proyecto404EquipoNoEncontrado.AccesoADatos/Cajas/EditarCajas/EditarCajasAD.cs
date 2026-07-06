@@ -35,17 +35,5 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.EditarCajas
             }
             return 0;
         }
-
-        public bool ExisteTelefonoActivoEnOtraCaja(string telefono, int idCaja)
-        {
-            bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.TelefonoSINPE == telefono && laCaja.Estado == true && laCaja.IdCaja != idCaja);
-            return elResultado;
-        }
-
-        public bool ExisteNombreEnComercio(string nombre, int idComercio, int idCaja)
-        {
-            bool elResultado = elContexto.Cajas.Any(laCaja => laCaja.Nombre.ToLower() == nombre.ToLower() && laCaja.IdComercio == idComercio && laCaja.IdCaja != idCaja);
-            return elResultado;
-        }
     }
 }
