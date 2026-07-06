@@ -18,20 +18,6 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ExisteNombreEnCome
             _existeNombreEnComercioAD = new ExisteNombreEnComercioAD();
         }
 
-        public bool ExisteNombreEnComercio(string nombre, int idComercio, int idCaja)
-        {
-            if (string.IsNullOrWhiteSpace(nombre))
-                throw new ArgumentException("El nombre no puede estar vacío.");
-
-            if (idComercio <= 0)
-                throw new ArgumentException("El ID del comercio debe ser mayor a cero.");
-
-            if (idCaja <= 0)
-                throw new ArgumentException("El ID de la caja debe ser mayor a cero.");
-
-            return _existeNombreEnComercioAD.ExisteNombreEnComercio(nombre, idComercio, idCaja);
-        }
-
         public bool ExisteNombreEnComercio(string nombre, int idComercio)
         {
             if (string.IsNullOrWhiteSpace(nombre))

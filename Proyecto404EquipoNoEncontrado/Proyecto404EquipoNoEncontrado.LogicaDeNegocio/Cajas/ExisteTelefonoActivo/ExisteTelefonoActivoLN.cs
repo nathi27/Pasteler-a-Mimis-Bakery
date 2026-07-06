@@ -25,16 +25,5 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ExisteTelefonoActi
 
             return _existeTelefonoActivoAD.ExisteTelefonoActivo(telefono);
         }
-
-        public bool ExisteTelefonoActivo(string telefono, int idCaja)
-        {
-            if (string.IsNullOrWhiteSpace(telefono))
-                throw new ArgumentException("El teléfono no puede estar vacío.");
-
-            if (idCaja <= 0)
-                throw new ArgumentException("El ID de la caja debe ser mayor a cero.");
-
-            return _existeTelefonoActivoAD.ExisteTelefonoActivo(telefono, idCaja);
-        }
     }
 }

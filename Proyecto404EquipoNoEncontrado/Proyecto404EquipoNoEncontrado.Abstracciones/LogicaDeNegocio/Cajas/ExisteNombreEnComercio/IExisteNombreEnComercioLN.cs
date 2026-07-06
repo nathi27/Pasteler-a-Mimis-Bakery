@@ -8,7 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.Exis
 {
     public interface IExisteNombreEnComercioLN
     {
-        bool ExisteNombreEnComercio(string nombre, int idComercio, int idCaja);
         bool ExisteNombreEnComercio(string nombre, int idComercio);
     }
 }

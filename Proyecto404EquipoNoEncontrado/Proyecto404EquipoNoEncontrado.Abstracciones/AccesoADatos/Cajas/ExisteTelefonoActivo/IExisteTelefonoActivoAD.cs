@@ -9,6 +9,5 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.ExisteT
     public interface IExisteTelefonoActivoAD
     {
         bool ExisteTelefonoActivo(string telefono);
-        bool ExisteTelefonoActivo(string telefono, int idCaja);
     }
 }
