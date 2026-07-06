@@ -17,15 +17,6 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.ExisteNombreEnComerci
             elContexto = new Contexto();
         }
 
-        public bool ExisteNombreEnComercio(string nombre, int idComercio, int idCaja)
-        {
-            bool elResultado = elContexto.Cajas.Any(laCaja => 
-                laCaja.Nombre.ToLower() == nombre.ToLower() && 
-                laCaja.IdComercio == idComercio && 
-                laCaja.IdCaja != idCaja);
-            return elResultado;
-        }
-
         public bool ExisteNombreEnComercio(string nombre, int idComercio)
         {
             bool elResultado = elContexto.Cajas.Any(laCaja => 
