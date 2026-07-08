@@ -24,5 +24,14 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.ExisteNombreEnComerci
                 laCaja.IdComercio == idComercio);
             return elResultado;
         }
+
+        public bool ExisteNombreEnComercio(string nombre, int idComercio, int idCajaAExcluir)
+        {
+            bool elResultado = elContexto.Cajas.Any(laCaja => 
+                laCaja.Nombre.ToLower() == nombre.ToLower() && 
+                laCaja.IdComercio == idComercio &&
+                laCaja.IdCaja != idCajaAExcluir);
+            return elResultado;
+        }
     }
 }
