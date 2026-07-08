@@ -24,5 +24,14 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.ExisteTelefonoActivo
                 laCaja.Estado == true);
             return elResultado;
         }
+
+        public bool ExisteTelefonoActivo(string telefono, int idCajaAExcluir)
+        {
+            bool elResultado = elContexto.Cajas.Any(laCaja => 
+                laCaja.TelefonoSINPE == telefono && 
+                laCaja.Estado == true &&
+                laCaja.IdCaja != idCajaAExcluir);
+            return elResultado;
+        }
     }
 }

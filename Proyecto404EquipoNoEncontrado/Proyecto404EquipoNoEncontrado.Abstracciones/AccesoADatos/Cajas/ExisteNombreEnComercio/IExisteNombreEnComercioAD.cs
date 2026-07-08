@@ -9,5 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.ExisteN
     public interface IExisteNombreEnComercioAD
     {
         bool ExisteNombreEnComercio(string nombre, int idComercio);
+        bool ExisteNombreEnComercio(string nombre, int idComercio, int idCajaAExcluir);
     }
 }
