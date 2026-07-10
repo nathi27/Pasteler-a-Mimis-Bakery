@@ -1,11 +1,8 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.VerCajasPorComercio;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.DetallesComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.EditarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.DetallesComercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercios;
@@ -22,7 +19,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     {
         private readonly IObtenerComerciosLN _obtenerComerciosLN;
         private readonly IAgregarComerciosLN _agregarComerciosLN;
-        private readonly IVerCajasPorComercioLN _verCajasPorComerciosLN;
         private readonly IEditarComerciosLN _editarComerciosLN;
         private readonly IDetallesComerciosLN _detallesComerciosLN;
 
@@ -30,7 +26,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             _obtenerComerciosLN = new ObtenerComerciosLN();
             _agregarComerciosLN = new AgregarComerciosLN();
-            _verCajasPorComerciosLN = new CajasLN();
             _editarComerciosLN = new EditarComerciosLN();
             _detallesComerciosLN = new DetallesComerciosLN();
         }
@@ -67,12 +62,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                 TempData["Error"] = "Ocurrió un error al cargar los detalles: " + ex.Message;
                 return RedirectToAction("Index");
             }
-        }
-
-        // GET: Comercios/VerCajas
-        public ActionResult VerCajas(int id)
-        {
-            return View();
         }
 
         // GET: Comercios/Create

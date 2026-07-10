@@ -52,18 +52,26 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraAD.cs" />
-    <Compile Include="Cajas\CajasAD.cs" />
+    <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraAD.cs" />
+    <Compile Include="Cajas\EditarCajas\EditarCajasAD.cs" />
+    <Compile Include="Cajas\ExisteNombreEnComercio\ExisteNombreEnComercioAD.cs" />
+    <Compile Include="Cajas\ExisteTelefonoActivo\ExisteTelefonoActivoAD.cs" />
+    <Compile Include="Cajas\ObtenerCajaConTelefono\ObtenerCajaConTelefonoAD.cs" />
+    <Compile Include="Cajas\ObtenerCajaPorId\ObtenerCajaPorIdAD.cs" />
+    <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioAD.cs" />
+    <Compile Include="Cajas\RegistrarCajas\RegistrarCajasAD.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosAD.cs" />
     <Compile Include="Comercios\DetallesComercios\DetallesComerciosAD.cs" />
     <Compile Include="Comercios\EditarComercios\EditarComerciosAD.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosAD.cs" />
-    <Compile Include="Configuracion\ConfiguracionDB.cs" />
     <Compile Include="Entidades\BitacoraEntidad.cs" />
     <Compile Include="Entidades\CajasEntidad.cs" />
     <Compile Include="Entidades\ComercioEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />
     <Compile Include="Entidades\SinpeEntidad.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaAD.cs" />
+    <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeAD.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
