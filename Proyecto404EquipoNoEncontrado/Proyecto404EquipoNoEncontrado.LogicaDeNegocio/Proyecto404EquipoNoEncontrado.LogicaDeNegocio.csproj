@@ -58,9 +58,10 @@
     <Compile Include="Comercios\DetallesComercios\IDetallesComerciosLN.cs" />
     <Compile Include="Comercios\EditarComercios\IEditarComerciosLN.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
-    <Compile Include="ConfiguracionComercio\ListarConfiguracion\ListarConfiguracionLN.cs" />
     <Compile Include="General\Fechas\Fechas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportesMensuales\CrearReportesMensuales\CrearReportesMensualesLN.cs" />
+    <Compile Include="ReportesMensuales\ObtenerReportesMensuales\ObtenerReportesMensualesLN.cs" />
     <Compile Include="Sinpes\ObtenerEstadoEnProsa\ObtenerEstadoEnProsaLN.cs" />
     <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaLN.cs" />
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeLN.cs" />
