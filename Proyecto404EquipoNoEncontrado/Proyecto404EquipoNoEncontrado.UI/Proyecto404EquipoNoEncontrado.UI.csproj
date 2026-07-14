@@ -136,7 +136,7 @@
     <Compile Include="Controllers\ComerciosController.cs" />
     <Compile Include="Controllers\ConfiguracionComercioController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
-    <Compile Include="Controllers\ReportesMensualesController.cs" />
+    <Compile Include="Controllers\ReporteMensualController.cs" />
     <Compile Include="Controllers\SinpesController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -206,7 +206,7 @@
     <Content Include="Views\Sinpes\Index.cshtml" />
     <Content Include="Views\Sinpes\Create.cshtml" />
     <Content Include="Views\ConfiguracionComercio\Details.cshtml" />
-    <Content Include="Views\ReportesMensuales\Index.cshtml" />
+    <Content Include="Views\ReporteMensual\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

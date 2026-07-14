@@ -1,0 +1,90 @@
+﻿@model Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.ConfiguracionComercio.ConfiguracionComercioDto
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>ConfiguracionComercioDto</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.IdConfiguracion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IdConfiguracion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IdComercio)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IdComercio)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoConfiguracion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoConfiguracion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Comision)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Comision)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaDeRegistro)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaDeModificacion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaDeModificacion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoConfiguracionEnProsa)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoConfiguracionEnProsa)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NombreComercio)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NombreComercio)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    @Html.ActionLink("Volver a comercios", "Index", "Comercios")
+</p>
