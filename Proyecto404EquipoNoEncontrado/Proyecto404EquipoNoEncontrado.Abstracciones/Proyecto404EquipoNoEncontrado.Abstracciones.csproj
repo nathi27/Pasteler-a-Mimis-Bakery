@@ -56,8 +56,6 @@
     <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="AccesoADatos\ConfiguracionComercio\ListarConfiguracion\IListarConfiguracionAD.cs" />
-    <Compile Include="AccesoADatos\ReportesMensuales\CrearReportesMensuales\ICrearReportesMensualesAD.cs" />
-    <Compile Include="AccesoADatos\ReportesMensuales\ObtenerReportesMensuales\IObtenerReportesMensualesAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\RegistrarSinpe\IRegistrarSinpeAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
@@ -74,8 +72,6 @@
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercios\IObtenerComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\ConfiguracionComercio\ListarConfiguracion\IListarConfiguracionLN.cs" />
     <Compile Include="LogicaDeNegocio\General\Fechas\IFecha.cs" />
-    <Compile Include="LogicaDeNegocio\ReportesMensuales\CrearReportesMensuales\ICrearReportesMensualesLN.cs" />
-    <Compile Include="LogicaDeNegocio\ReportesMensuales\ObtenerReportesMensuales\IObtenerReportesMensualesLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerEstadoEnProsa\IObtenerEstadoEnProsaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\RegistrarSinpe\IRegistrarSinpeLN.cs" />
@@ -84,7 +80,6 @@
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\EditarComercios\ComercioEditDTO.cs" />
     <Compile Include="ModelosParaUI\ConfiguracionComercio\ConfiguracionComercioDto.cs" />
-    <Compile Include="ModelosParaUI\ReportesMensuales\ReportesMensualesDto.cs" />
     <Compile Include="ModelosParaUI\Sinpes\SinpeDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
