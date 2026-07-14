@@ -25,6 +25,7 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Sinpes
         [Required]
         [Display(Name = "Monto")]
         public decimal Monto { get; set; }
+        [Display(Name = "Fecha de registro")]
         public DateTime FechaDeRegistro { get; set; }
         [Required]
         [Display(Name = "Descripción")]
