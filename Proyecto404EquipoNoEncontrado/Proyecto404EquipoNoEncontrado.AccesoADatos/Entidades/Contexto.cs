@@ -15,5 +15,6 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades
         public DbSet<CajasEntidad> Cajas { get; set; }
         public DbSet<SinpeEntidad> Sinpes { get; set; }
         public DbSet<BitacoraEntidad> Bitacora { get; set; }
+        public DbSet<ConfiguracionComercioEntidad> ConfiguracionComercios { get; set; }
     }
 }
