@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.ReportesMensuales.ReportesMensualesDto>
+
+@{
+    ViewBag.Title = "Reportes Mensuales";
+}
+
+<h2>Reportes Mensuales</h2>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Exito"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<p>
+    @using (Html.BeginForm("Crear", "ReportesMensuales", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <input type="submit"
+               value="Generar Reportes Mensuales"
+               class="btn btn-primary" />
+    }
+</p>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.NombreComercio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CantidadDeCajas)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MontoTotalRecaudado)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CantidadDeSINPES)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MontoTotalComision)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDelReporte)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreComercio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CantidadDeCajas)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MontoTotalRecaudado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CantidadDeSINPES)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MontoTotalComision)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDelReporte)
+            </td>
+
+        </tr>
+    }
+
+</table>
