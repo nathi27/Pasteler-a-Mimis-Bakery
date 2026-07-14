@@ -47,8 +47,10 @@
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
     <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraLN.cs" />
-    <Compile Include="Cajas\CajasLN.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasLN.cs" />
+    <Compile Include="Cajas\ExisteNombreEnComercio\ExisteNombreEnComercioLN.cs" />
+    <Compile Include="Cajas\ExisteNombreEnOtraCajaDelComercio\ExisteNombreEnOtraCajaDelComercioLN.cs" />
+    <Compile Include="Cajas\ExisteTelefonoActivo\ExisteTelefonoActivoLN.cs" />
     <Compile Include="Cajas\ObtenerCajaPorId\ObtenerCajaPorIdLN.cs" />
     <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioLN.cs" />
     <Compile Include="Cajas\RegistrarCajas\RegistrarCajasLN.cs" />
@@ -75,5 +77,6 @@
       <Name>Proyecto404EquipoNoEncontrado.AccesoADatos</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

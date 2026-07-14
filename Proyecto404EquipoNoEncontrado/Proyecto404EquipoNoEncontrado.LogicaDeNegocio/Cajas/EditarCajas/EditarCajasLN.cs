@@ -3,11 +3,15 @@ using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.EditarCajas
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.EditarCajas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ObtenerCajaPorId;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ExisteTelefonoActivo;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ExisteNombreEnComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.EditarCajas;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ObtenerCajaPorId;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ExisteTelefonoActivo;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ExisteNombreEnComercio;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,12 +26,16 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
         private readonly IEditarCajasAD _editarCajasAD;
         private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
         private readonly IObtenerCajaPorIdLN _obtenerCajaPorId;
+        private readonly IExisteTelefonoActivoLN _existeTelefonoActivoLN;
+        private readonly IExisteNombreEnComercioLN _existeNombreEnComercioLN;
 
         public EditarCajasLN()
         {
             _editarCajasAD = new EditarCajasAD();
             _registrarBitacoraLN = new RegistrarBitacoraLN();
             _obtenerCajaPorId = new ObtenerCajaPorIdLN();
+            _existeTelefonoActivoLN = new ExisteTelefonoActivoLN();
+            _existeNombreEnComercioLN = new ExisteNombreEnComercioLN();
         }
 
         public int Editar(CajaDto laCajaParaModificar)
@@ -41,14 +49,15 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
 
                 string datosAntes = JsonConvert.SerializeObject(cajaActual);
 
-                if (_editarCajasAD.ExisteNombreEnComercio(
+                if (_existeNombreEnComercioLN.ExisteNombreEnComercio(
                     laCajaParaModificar.Nombre,
                     laCajaParaModificar.IdComercio,
                     laCajaParaModificar.IdCaja))
                 {
                     throw new Exception("El nombre de la caja ya está en uso en este comercio.");
                 }
-                else if (_editarCajasAD.ExisteTelefonoActivoEnOtraCaja(
+
+                if (_existeTelefonoActivoLN.ExisteTelefonoActivo(
                     laCajaParaModificar.TelefonoSINPE,
                     laCajaParaModificar.IdCaja))
                 {

@@ -53,8 +53,9 @@
   <ItemGroup>
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraAD.cs" />
     <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraAD.cs" />
-    <Compile Include="Cajas\CajasAD.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasAD.cs" />
+    <Compile Include="Cajas\ExisteNombreEnComercio\ExisteNombreEnComercioAD.cs" />
+    <Compile Include="Cajas\ExisteTelefonoActivo\ExisteTelefonoActivoAD.cs" />
     <Compile Include="Cajas\ObtenerCajaConTelefono\ObtenerCajaConTelefonoAD.cs" />
     <Compile Include="Cajas\ObtenerCajaPorId\ObtenerCajaPorIdAD.cs" />
     <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioAD.cs" />
