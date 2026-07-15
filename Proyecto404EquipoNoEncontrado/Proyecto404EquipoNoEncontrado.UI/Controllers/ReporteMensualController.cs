@@ -25,38 +25,23 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         // GET: ReporteMensual
         public ActionResult Index()
         {
-            List<ReporteMensualDto> reportes = _obtenerReportesMensualesLN.Obtener();
-            return View(reportes);
+            var losReportes = _obtenerReportesMensualesLN.Obtener();
+            return View(losReportes);
         }
-
-        public JsonResult ObtenerReporteMensual()
-        {
-            List<ReporteMensualDto> reportes = _obtenerReportesMensualesLN.Obtener();
-            return Json(reportes, JsonRequestBehavior.AllowGet);
-        }
-
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Crear()
+        public ActionResult GenerarReportes()
         {
             try
             {
-                int cantidadDeDatosModificados = _crearReportesMensualesLN.Crear();
+                int resultado = _crearReportesMensualesLN.GenerarReportes();
 
-                if (cantidadDeDatosModificados > 0)
-                {
-                    TempData["Exito"] = "Los reportes mensuales se generaron correctamente.";
-                }
-                else
-                {
-                    TempData["Error"] = "No se generó ningún reporte.";
-                }
+                TempData["Exito"] = "Los reportes fueron generados correctamente.";
 
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
-                TempData["Error"] = "Ocurrió un error al generar los reportes: " + ex.Message;
+                TempData["Error"] = ex.Message;
                 return RedirectToAction("Index");
             }
         }

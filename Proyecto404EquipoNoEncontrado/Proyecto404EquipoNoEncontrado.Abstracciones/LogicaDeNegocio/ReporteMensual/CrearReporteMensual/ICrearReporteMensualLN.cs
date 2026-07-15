@@ -8,6 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ReporteMen
 {
     public interface ICrearReporteMensualLN
     {
-        int Crear();
+        int GenerarReportes();
     }
 }

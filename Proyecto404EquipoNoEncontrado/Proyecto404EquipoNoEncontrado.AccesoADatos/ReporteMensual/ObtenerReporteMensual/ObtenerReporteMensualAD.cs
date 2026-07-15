@@ -18,7 +18,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ReporteMensual.ObtenerRepor
             elContexto = new Contexto();
         }
 
-        public List<ReporteMensualDto> ObtenerReportesMensuales()
+        public List<ReporteMensualDto> Obtener()
         {
             List<ReporteMensualDto> losReportesEnBaseDeDatos =
                 (from elReporte in elContexto.ReporteMensual

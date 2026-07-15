@@ -23,7 +23,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades
         [Column("FechaDeRegistro")]
         public DateTime FechaDeRegistro { get; set; }
         [Column("FechaDeModificacion")]
-        public DateTime FechaDeModificacion { get; set; }
+        public DateTime? FechaDeModificacion { get; set; }
         [Column("Estado")]
         public bool Estado { get; set; }
     }

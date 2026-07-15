@@ -21,13 +21,9 @@
 }
 
 <p>
-    @using (Html.BeginForm("Crear", "ReportesMensuales", FormMethod.Post))
+    @using (Html.BeginForm("GenerarReportes", "ReporteMensual", FormMethod.Post))
     {
-        @Html.AntiForgeryToken()
-
-        <input type="submit"
-               value="Generar Reportes Mensuales"
-               class="btn btn-primary" />
+        <input type="submit" value="Generar Reportes" class="btn btn-primary" />
     }
 </p>
 
@@ -73,12 +69,9 @@
                 @Html.DisplayFor(modelItem => item.MontoTotalComision)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.FechaDelReporte)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                @(item.FechaDelReporte.HasValue
+                    ? item.FechaDelReporte.Value.ToString("dd/MM/yyyy")
+                    : "")
             </td>
         </tr>
     }

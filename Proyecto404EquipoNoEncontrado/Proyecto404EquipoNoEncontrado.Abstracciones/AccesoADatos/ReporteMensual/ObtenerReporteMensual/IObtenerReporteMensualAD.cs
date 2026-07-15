@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ReporteMensua
 {
     public interface IObtenerReporteMensualAD
     {
-        List<ReporteMensualDto> ObtenerReportesMensuales();
+        List<ReporteMensualDto> Obtener();
     }
 }

@@ -16,48 +16,16 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ReporteMensual.CrearRepo
 {
     public class CrearReporteMensualLN : ICrearReporteMensualLN
     {
-        private readonly ICrearReporteMensualAD _crearReportesMensualesAD;
-        private readonly IFecha _fechas;
-        private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
+        private readonly ICrearReporteMensualAD _crearReporteMensualAD;
 
         public CrearReporteMensualLN()
         {
-            _crearReportesMensualesAD = new CrearReporteMensualAD();
-            _fechas = new Fechas();
-            _registrarBitacoraLN = new RegistrarBitacoraLN();
+            _crearReporteMensualAD = new CrearReporteMensualAD();
         }
 
-        public int Crear()
+        public int GenerarReportes()
         {
-            try
-            {
-                int cantidadDeDatosAfectados = _crearReportesMensualesAD.Crear();
-
-                _registrarBitacoraLN.Registrar(new BitacoraDto
-                {
-                    TablaDeEvento = "ReportesMensuales",
-                    TipoDeEvento = "Registrar",
-                    DescripcionDeEvento = "Se generaron los reportes mensuales.",
-                    DatosAnteriores = null,
-                    DatosPosteriores = null
-                });
-
-                return cantidadDeDatosAfectados;
-            }
-            catch (Exception ex)
-            {
-                _registrarBitacoraLN.Registrar(new BitacoraDto
-                {
-                    TablaDeEvento = "ReportesMensuales",
-                    TipoDeEvento = "Error",
-                    DescripcionDeEvento = ex.Message,
-                    StackTrace = ex.StackTrace,
-                    DatosAnteriores = null,
-                    DatosPosteriores = null
-                });
-
-                throw;
-            }
+            return _crearReporteMensualAD.GenerarReportes();
         }
     }
 }

@@ -21,17 +21,8 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ReporteMensual.ObtenerRe
 
         public List<ReporteMensualDto> Obtener()
         {
-            Log("Obteniendo reportes mensuales...");
-
-            List<ReporteMensualDto> reportes =
-                _obtenerReportesMensualesAD.ObtenerReportesMensuales();
-
-            return reportes;
+            return _obtenerReportesMensualesAD.Obtener();
         }
 
-        private void Log(string mensaje)
-        {
-            Console.WriteLine($"[{nameof(ObtenerReporteMensualLN)}] {mensaje}");
-        }
     }
 }
