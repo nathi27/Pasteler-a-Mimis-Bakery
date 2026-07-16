@@ -17,15 +17,19 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ReporteMensual.CrearRepo
     public class CrearReporteMensualLN : ICrearReporteMensualLN
     {
         private readonly ICrearReporteMensualAD _crearReporteMensualAD;
+        private readonly IFecha _fechas;
 
         public CrearReporteMensualLN()
         {
             _crearReporteMensualAD = new CrearReporteMensualAD();
+            _fechas = new Fechas();
         }
 
         public int GenerarReportes()
         {
-            return _crearReporteMensualAD.GenerarReportes();
+            DateTime fechaActual = _fechas.ObtenerFechaActual();
+
+            return _crearReporteMensualAD.GenerarReportes(fechaActual);
         }
     }
 }
