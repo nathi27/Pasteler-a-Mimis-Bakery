@@ -1,5 +1,9 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.ListarConfiguracion;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ObtenerNombreComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.AgregarConfiguracionComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.ListarConfiguracion;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.ConfiguracionComercio;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ObtenerNombreComercio;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.AgregarConfiguracionComercio;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.ListarConfiguracion;
 using System;
 using System.Collections.Generic;
@@ -12,10 +16,14 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     public class ConfiguracionComercioController : Controller
     {
         private readonly IListarConfiguracionLN _listarConfiguracionLN;
+        private readonly IObtenerNombreComercioAD _obtenerNombreComercioAD;
+        private readonly IAgregarConfiguracionComercioLN _agregarConfiguracionComercioLN;
 
         public ConfiguracionComercioController()
         {
             _listarConfiguracionLN = new ListarConfiguracionLN();
+            _obtenerNombreComercioAD = new ObtenerNombreComercioAD();
+            _agregarConfiguracionComercioLN = new AgregarConfiguracionComercioLN();
         }
 
         // GET: ConfiguracionComercio/Details/5
@@ -25,30 +33,43 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
             if (configuracionComercio == null)
             {
+                ViewBag.NombreComercio = _obtenerNombreComercioAD.ObtenerNombreComercio(idComercio);
+                ViewBag.IdComercio = idComercio;
                 return View();
             }
             return View(configuracionComercio);
         }
 
         // GET: ConfiguracionComercio/Create
-        public ActionResult Create()
+        public ActionResult Create(int idComercio, string nombreComercio)
         {
-            return View();
+            ConfiguracionComercioDto modelo = new ConfiguracionComercioDto
+            {
+                IdComercio = idComercio
+            };
+
+            ViewBag.NombreComercio = nombreComercio;
+
+            return View(modelo);
         }
 
         // POST: ConfiguracionComercio/Create
         [HttpPost]
-        public ActionResult Create(FormCollection collection)
+        public ActionResult Create(ConfiguracionComercioDto configuracionComercioParaGuardar)
         {
             try
             {
-                // TODO: Add insert logic here
-
-                return RedirectToAction("Index");
+                if (ModelState.IsValid)
+                {
+                    _agregarConfiguracionComercioLN.AgregarConfiguracionComercio(configuracionComercioParaGuardar);
+                    return RedirectToAction("Details", new { idComercio = configuracionComercioParaGuardar.IdComercio });
+                }
+                return View(configuracionComercioParaGuardar);
             }
-            catch
+            catch (Exception elError)
             {
-                return View();
+                ViewBag.Error = elError.Message;
+                return View(configuracionComercioParaGuardar);
             }
         }
 
