@@ -60,13 +60,13 @@
                 @Html.DisplayFor(modelItem => item.CantidadDeCajas)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.MontoTotalRecaudado)
+                @String.Format("₡ {0:N2}", item.MontoTotalRecaudado)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.CantidadDeSINPES)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.MontoTotalComision)
+                @String.Format("₡ {0:N2}", item.MontoTotalComision)
             </td>
             <td>
                 @(item.FechaDelReporte.HasValue

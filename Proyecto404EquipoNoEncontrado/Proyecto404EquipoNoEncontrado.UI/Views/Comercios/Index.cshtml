@@ -1,20 +1,17 @@
 ﻿@model IEnumerable<Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios.ComercioDto>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Comercios";
 }
 
-<h2>Index</h2>
+<h2>Comercios</h2>
 
 <p>
-    @Html.ActionLink("Create New", "Create")
+    @Html.ActionLink("Agregar Comercio", "Create", null, new { @class = "btn btn-primary" })
 </p>
 
 <table class="table">
     <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.IdComercio)
-        </th>
         <th>
             @Html.DisplayNameFor(model => model.Identificacion)
         </th>
@@ -34,15 +31,6 @@
             @Html.DisplayNameFor(model => model.CorreoElectronico)
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.Direccion)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaDeRegistro)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaDeModificacion)
-        </th>
-        <th>
             @Html.DisplayNameFor(model => model.Estado)
         </th>
         <th></th>
@@ -51,9 +39,6 @@
     @foreach (var item in Model)
     {
         <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.IdComercio)
-            </td>
 
             <td>
                 @Html.DisplayFor(modelItem => item.Identificacion)
@@ -99,18 +84,6 @@
 
             <td>
                 @Html.DisplayFor(modelItem => item.CorreoElectronico)
-            </td>
-
-            <td>
-                @Html.DisplayFor(modelItem => item.Direccion)
-            </td>
-
-            <td>
-                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
-            </td>
-
-            <td>
-                @Html.DisplayFor(modelItem => item.FechaDeModificacion)
             </td>
 
             <td>

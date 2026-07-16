@@ -8,6 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ReporteMensua
 {
     public interface ICrearReporteMensualAD
     {
-        int GenerarReportes();
+        int GenerarReportes(DateTime fechaActual);
     }
 }
