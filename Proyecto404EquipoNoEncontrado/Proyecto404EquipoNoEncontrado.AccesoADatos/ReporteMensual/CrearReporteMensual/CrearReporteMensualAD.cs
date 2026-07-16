@@ -17,30 +17,31 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ReporteMensual.CrearReporte
             elContexto = new Contexto();
         }
 
-        public int GenerarReportes()
+        public int GenerarReportes(DateTime fechaActual)
         {
             List<ComercioEntidad> losComercios = elContexto.Comercios
-                .Where(x => x.Estado)
+                .Where(elComercio => elComercio.Estado)
                 .ToList();
 
             foreach (ComercioEntidad elComercio in losComercios)
             {
                 List<CajasEntidad> lasCajas = elContexto.Cajas
-                    .Where(x => x.IdComercio == elComercio.IdComercio && x.Estado)
+                    .Where(laCaja => laCaja.IdComercio == elComercio.IdComercio
+                                  && laCaja.Estado)
                     .ToList();
 
                 int cantidadDeCajas = lasCajas.Count;
 
                 List<string> losTelefonos = lasCajas
-                    .Select(x => x.TelefonoSINPE)
+                    .Select(laCaja => laCaja.TelefonoSINPE)
                     .ToList();
 
                 List<SinpeEntidad> losSinpes = elContexto.Sinpes
-                    .Where(x =>
-                        losTelefonos.Contains(x.TelefonoDestinatario)
-                        && x.Estado
-                        && x.FechaDeRegistro.Month == DateTime.Now.Month
-                        && x.FechaDeRegistro.Year == DateTime.Now.Year)
+                    .Where(elSinpe =>
+                        losTelefonos.Contains(elSinpe.TelefonoDestinatario)
+                        && elSinpe.Estado
+                        && elSinpe.FechaDeRegistro.Month == fechaActual.Month
+                        && elSinpe.FechaDeRegistro.Year == fechaActual.Year)
                     .ToList();
 
                 int cantidadDeSinpes = losSinpes.Count;
@@ -49,28 +50,30 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ReporteMensual.CrearReporte
 
                 if (losSinpes.Any())
                 {
-                    montoTotalRecaudado = losSinpes.Sum(x => x.Monto);
+                    montoTotalRecaudado = losSinpes.Sum(elSinpe => elSinpe.Monto);
                 }
 
                 ConfiguracionComercioEntidad laConfiguracion =
-                    elContexto.ConfiguracionComercios.FirstOrDefault(x =>
-                        x.IdComercio == elComercio.IdComercio &&
-                        x.Estado);
+                    elContexto.ConfiguracionComercios.FirstOrDefault(laConfiguracionBD =>
+                        laConfiguracionBD.IdComercio == elComercio.IdComercio
+                        && laConfiguracionBD.Estado);
 
                 decimal montoComision = 0;
 
                 if (laConfiguracion != null)
                 {
                     decimal porcentaje = laConfiguracion.Comision / 100m;
-
                     montoComision = montoTotalRecaudado * porcentaje;
                 }
 
+                DateTime inicioMes = new DateTime(fechaActual.Year, fechaActual.Month, 1);
+                DateTime inicioSiguienteMes = inicioMes.AddMonths(1);
+
                 ReporteMensualEntidad elReporteExistente =
-                    elContexto.ReporteMensual.FirstOrDefault(x =>
-                        x.IdComercio == elComercio.IdComercio
-                        && x.FechaDelReporte.Value.Month == DateTime.Now.Month
-                        && x.FechaDelReporte.Value.Year == DateTime.Now.Year);
+                    elContexto.ReporteMensual.FirstOrDefault(elReporte =>
+                        elReporte.IdComercio == elComercio.IdComercio
+                        && elReporte.FechaDelReporte >= inicioMes
+                        && elReporte.FechaDelReporte < inicioSiguienteMes);
 
                 if (elReporteExistente == null)
                 {
@@ -81,7 +84,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ReporteMensual.CrearReporte
                         CantidadDeSINPES = cantidadDeSinpes,
                         MontoTotalRecaudado = montoTotalRecaudado,
                         MontoTotalComision = montoComision,
-                        FechaDelReporte = DateTime.Now
+                        FechaDelReporte = fechaActual
                     };
 
                     elContexto.ReporteMensual.Add(nuevoReporte);
@@ -92,7 +95,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ReporteMensual.CrearReporte
                     elReporteExistente.CantidadDeSINPES = cantidadDeSinpes;
                     elReporteExistente.MontoTotalRecaudado = montoTotalRecaudado;
                     elReporteExistente.MontoTotalComision = montoComision;
-                    elReporteExistente.FechaDelReporte = DateTime.Now;
+                    elReporteExistente.FechaDelReporte = fechaActual;
                 }
             }
 
