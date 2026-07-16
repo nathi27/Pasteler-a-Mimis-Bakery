@@ -64,12 +64,19 @@
     <Compile Include="Comercios\DetallesComercios\DetallesComerciosAD.cs" />
     <Compile Include="Comercios\EditarComercios\EditarComerciosAD.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosAD.cs" />
+    <Compile Include="Comercios\ObtenerNombreComercio\ObtenerNombreComercioAD.cs" />
+    <Compile Include="ConfiguracionComercio\AgregarConfiguracionComercio\AgregarConfiguracionComercioAD.cs" />
+    <Compile Include="ConfiguracionComercio\ListarConfiguracion\ListarConfiguracionAD.cs" />
     <Compile Include="Entidades\BitacoraEntidad.cs" />
     <Compile Include="Entidades\CajasEntidad.cs" />
     <Compile Include="Entidades\ComercioEntidad.cs" />
+    <Compile Include="Entidades\ConfiguracionComercioEntidad.cs" />
     <Compile Include="Entidades\Contexto.cs" />
+    <Compile Include="Entidades\ReporteMensualEntidad.cs" />
     <Compile Include="Entidades\SinpeEntidad.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReporteMensual\CrearReporteMensual\CrearReporteMensualAD.cs" />
+    <Compile Include="ReporteMensual\ObtenerReporteMensual\ObtenerReporteMensualAD.cs" />
     <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaAD.cs" />
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeAD.cs" />
   </ItemGroup>
