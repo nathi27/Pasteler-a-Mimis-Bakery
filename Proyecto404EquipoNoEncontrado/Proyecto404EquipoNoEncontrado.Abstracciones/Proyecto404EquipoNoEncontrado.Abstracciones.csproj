@@ -55,6 +55,11 @@
     <Compile Include="AccesoADatos\Comercios\DetallesComercio\IDetallesComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\ObtenerNombreComercio\IObtenerNombreComercioAD.cs" />
+    <Compile Include="AccesoADatos\ConfiguracionComercio\AgregarConfiguracionComercio\IAgregarConfiguracionComercioAD.cs" />
+    <Compile Include="AccesoADatos\ConfiguracionComercio\ListarConfiguracion\IListarConfiguracionAD.cs" />
+    <Compile Include="AccesoADatos\ReporteMensual\CrearReporteMensual\ICrearReporteMensualAD.cs" />
+    <Compile Include="AccesoADatos\ReporteMensual\ObtenerReporteMensual\IObtenerReporteMensualAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\RegistrarSinpe\IRegistrarSinpeAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
@@ -69,7 +74,13 @@
     <Compile Include="LogicaDeNegocio\Comercios\DetallesComercio\IDetallesComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\EditarComercios\IEditarComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercios\IObtenerComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\ConfiguracionComercio\AgregarConfiguracionComercio\IAgregarConfiguracionComercioLN.cs" />
+    <Compile Include="LogicaDeNegocio\ConfiguracionComercio\ListarConfiguracion\IListarConfiguracionLN.cs" />
+    <Compile Include="LogicaDeNegocio\ConfiguracionComercio\ObtenerEstadoEnProsa\IObtenerEstadoEnProsaLN.cs" />
+    <Compile Include="LogicaDeNegocio\ConfiguracionComercio\ObtenerTipoConfiguracionEnProsa\IObtenerTipoConfiguracionEnProsaLN.cs" />
     <Compile Include="LogicaDeNegocio\General\Fechas\IFecha.cs" />
+    <Compile Include="LogicaDeNegocio\ReporteMensual\CrearReporteMensual\ICrearReporteMensualLN.cs" />
+    <Compile Include="LogicaDeNegocio\ReporteMensual\ObtenerReporteMensual\IObtenerReporteMensualLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerEstadoEnProsa\IObtenerEstadoEnProsaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\RegistrarSinpe\IRegistrarSinpeLN.cs" />
@@ -77,6 +88,8 @@
     <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\EditarComercios\ComercioEditDTO.cs" />
+    <Compile Include="ModelosParaUI\ConfiguracionComercio\ConfiguracionComercioDto.cs" />
+    <Compile Include="ModelosParaUI\ReporteMensual\ReporteMensualDto.cs" />
     <Compile Include="ModelosParaUI\Sinpes\SinpeDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
