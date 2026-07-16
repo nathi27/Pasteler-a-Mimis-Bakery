@@ -207,6 +207,7 @@
     <Content Include="Views\Sinpes\Create.cshtml" />
     <Content Include="Views\ConfiguracionComercio\Details.cshtml" />
     <Content Include="Views\ReporteMensual\Index.cshtml" />
+    <Content Include="Views\ConfiguracionComercio\Create.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
