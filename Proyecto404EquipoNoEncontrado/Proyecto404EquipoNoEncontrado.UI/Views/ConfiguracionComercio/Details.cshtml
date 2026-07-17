@@ -1,90 +1,92 @@
 ﻿@model Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.ConfiguracionComercio.ConfiguracionComercioDto
 
 @{
-    ViewBag.Title = "Details";
+    ViewBag.Title = "Detalles de configuración de comercio";
 }
 
-<h2>Details</h2>
+@if (Model.IdConfiguracion == 0)
+{
+    <h2>@Model.NombreComercio</h2>
+    <h3>Este comercio no tiene configuración registrada.</h3>
 
-<div>
-    <h4>ConfiguracionComercioDto</h4>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.IdConfiguracion)
-        </dt>
+    <p>
+        @Html.ActionLink("Agregar configuración", "Create",
+            new
+            {
+                idComercio = Model.IdComercio,
+                nombreComercio = Model.NombreComercio
+            })
+        |
+        @Html.ActionLink("Volver a comercios", "Index", "Comercios")
+    </p>
+}
+else
+{
+    <h2>Detalles de configuración de comercio</h2>
 
-        <dd>
-            @Html.DisplayFor(model => model.IdConfiguracion)
-        </dd>
+    <div>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.NombreComercio)
+            </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.IdComercio)
-        </dt>
+            <dd>
+                @Html.DisplayFor(model => model.NombreComercio)
+            </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.IdComercio)
-        </dd>
+            <dt>
+                @Html.DisplayNameFor(model => model.TipoConfiguracionEnProsa)
+            </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.TipoConfiguracion)
-        </dt>
+            <dd>
+                @Html.DisplayFor(model => model.TipoConfiguracionEnProsa)
+            </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.TipoConfiguracion)
-        </dd>
+            <dt>
+                @Html.DisplayNameFor(model => model.PorcentajeComision)
+            </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Comision)
-        </dt>
+            <dd>
+                @Html.DisplayFor(model => model.PorcentajeComision)
+            </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.Comision)
-        </dd>
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaDeRegistro)
+            </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.FechaDeRegistro)
-        </dt>
+            <dd>
+                @Html.DisplayFor(model => model.FechaDeRegistro)
+            </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.FechaDeRegistro)
-        </dd>
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaDeModificacion)
+            </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.FechaDeModificacion)
-        </dt>
+            <dd>
+                @if (Model.FechaDeModificacion.HasValue)
+                {
+                    @Html.DisplayFor(model => model.FechaDeModificacion)
+                }
+                else
+                {
+                    <span>No se ha modificado</span>
+                }
+            </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.FechaDeModificacion)
-        </dd>
+            <dt>
+                @Html.DisplayNameFor(model => model.EstadoEnProsa)
+            </dt>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Estado)
-        </dt>
+            <dd>
+                @Html.DisplayFor(model => model.EstadoEnProsa)
+            </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.Estado)
-        </dd>
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Editar", "Edit", new { idComercio = Model.IdComercio }) |
+        @Html.ActionLink("Volver a comercios", "Index", "Comercios")
+    </p>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.TipoConfiguracionEnProsa)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.TipoConfiguracionEnProsa)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.NombreComercio)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.NombreComercio)
-        </dd>
-
-    </dl>
-</div>
-<p>
-    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
-    @Html.ActionLink("Volver a comercios", "Index", "Comercios")
-</p>
+}
