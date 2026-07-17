@@ -11,10 +11,11 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Configuracio
     {
         public int IdConfiguracion { get; set; }
         public int IdComercio { get; set; }
-        [Required]
+        [Required(ErrorMessage = "Debe seleccionar un tipo de configuración.")]
         [Display(Name = "Tipo de configuración")]
         public int TipoConfiguracion { get; set; }
-        [Required]
+        [Required(ErrorMessage = "La comisión es obligatoria.")]
+        [Range(0, int.MaxValue, ErrorMessage = "La comisión no puede ser menor que 0.")]
         [Display(Name = "Comisión")]
         public int Comision { get; set; }
         [Display(Name = "Fecha de registro")]

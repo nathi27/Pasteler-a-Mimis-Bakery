@@ -1,10 +1,13 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ObtenerNombreComercio;
+﻿    using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ObtenerNombreComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.AgregarConfiguracionComercio;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.ListarConfiguracion;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.EditarConfiguracionComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.ObtenerConfiguracionPorIdComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.ConfiguracionComercio;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ObtenerNombreComercio;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.AgregarConfiguracionComercio;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.ListarConfiguracion;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.EditarConfiguracionComercio;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.ObtenerConfiguracionPorIdComercio;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,28 +18,33 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 {
     public class ConfiguracionComercioController : Controller
     {
-        private readonly IListarConfiguracionLN _listarConfiguracionLN;
+        private readonly IObtenerConfiguracionPorIdComercioLN _obtenerConfiguracionPorIdComercioLN;
         private readonly IObtenerNombreComercioAD _obtenerNombreComercioAD;
         private readonly IAgregarConfiguracionComercioLN _agregarConfiguracionComercioLN;
+        private readonly IEditarConfiguracionComercioLN _editarConfiguracionComercioLN;
 
         public ConfiguracionComercioController()
         {
-            _listarConfiguracionLN = new ListarConfiguracionLN();
+            _obtenerConfiguracionPorIdComercioLN = new ObtenerConfiguracionPorIdComercioLN();
             _obtenerNombreComercioAD = new ObtenerNombreComercioAD();
             _agregarConfiguracionComercioLN = new AgregarConfiguracionComercioLN();
+            _editarConfiguracionComercioLN = new EditarConfiguracionComercioLN();
         }
 
         // GET: ConfiguracionComercio/Details/5
         public ActionResult Details(int idComercio)
         {
-            ConfiguracionComercioDto configuracionComercio = _listarConfiguracionLN.ObtenerConfiguracionPorId(idComercio);
+            ConfiguracionComercioDto configuracionComercio =
+                _obtenerConfiguracionPorIdComercioLN.ObtenerConfiguracionPorId(idComercio);
 
             if (configuracionComercio == null)
             {
-                ViewBag.NombreComercio = _obtenerNombreComercioAD.ObtenerNombreComercio(idComercio);
-                ViewBag.IdComercio = idComercio;
-                return View();
+                configuracionComercio = new ConfiguracionComercioDto();
             }
+
+            configuracionComercio.IdComercio = idComercio;
+            configuracionComercio.NombreComercio = _obtenerNombreComercioAD.ObtenerNombreComercio(idComercio);
+
             return View(configuracionComercio);
         }
 
@@ -45,10 +53,9 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             ConfiguracionComercioDto modelo = new ConfiguracionComercioDto
             {
-                IdComercio = idComercio
+                IdComercio = idComercio,
+                NombreComercio = nombreComercio
             };
-
-            ViewBag.NombreComercio = nombreComercio;
 
             return View(modelo);
         }
@@ -68,52 +75,38 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             }
             catch (Exception elError)
             {
-                ViewBag.Error = elError.Message;
+                ModelState.AddModelError("", elError.Message);
                 return View(configuracionComercioParaGuardar);
             }
         }
 
         // GET: ConfiguracionComercio/Edit/5
-        public ActionResult Edit(int id)
+        public ActionResult Edit(int idComercio)
         {
-            return View();
+            ConfiguracionComercioDto configuracionExistente = _obtenerConfiguracionPorIdComercioLN.ObtenerConfiguracionPorId(idComercio);
+
+            configuracionExistente.NombreComercio = _obtenerNombreComercioAD.ObtenerNombreComercio(configuracionExistente.IdComercio);
+
+            return View(configuracionExistente);
         }
 
         // POST: ConfiguracionComercio/Edit/5
         [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
+        public ActionResult Edit(ConfiguracionComercioDto configuracionComercioParaEditar)
         {
             try
             {
-                // TODO: Add update logic here
-
-                return RedirectToAction("Index");
+                if (ModelState.IsValid)
+                {
+                    _editarConfiguracionComercioLN.Editar(configuracionComercioParaEditar);
+                    return RedirectToAction("Details", new { idComercio = configuracionComercioParaEditar.IdComercio });
+                }
+                return View(configuracionComercioParaEditar);
             }
-            catch
+            catch (Exception elError)
             {
-                return View();
-            }
-        }
-
-        // GET: ConfiguracionComercio/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: ConfiguracionComercio/Delete/5
-        [HttpPost]
-        public ActionResult Delete(int id, FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add delete logic here
-
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
+                ModelState.AddModelError("", elError.Message);
+                return View(configuracionComercioParaEditar);
             }
         }
     }
