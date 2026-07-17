@@ -134,7 +134,9 @@
     <Compile Include="Controllers\BitacoraController.cs" />
     <Compile Include="Controllers\CajasController.cs" />
     <Compile Include="Controllers\ComerciosController.cs" />
+    <Compile Include="Controllers\ConfiguracionComercioController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ReporteMensualController.cs" />
     <Compile Include="Controllers\SinpesController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -203,6 +205,10 @@
     <Content Include="Views\Cajas\Index.cshtml" />
     <Content Include="Views\Sinpes\Index.cshtml" />
     <Content Include="Views\Sinpes\Create.cshtml" />
+    <Content Include="Views\ConfiguracionComercio\Details.cshtml" />
+    <Content Include="Views\ReporteMensual\Index.cshtml" />
+    <Content Include="Views\ConfiguracionComercio\Create.cshtml" />
+    <Content Include="Views\ConfiguracionComercio\Edit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
