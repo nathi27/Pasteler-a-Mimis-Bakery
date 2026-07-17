@@ -31,6 +31,11 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
 
         public int Agregar(ComercioDto elComercioParaGuardar)
         {
+            if (_agregarComerciosAD.ExisteComercio(elComercioParaGuardar.Identificacion))
+            {
+                throw new Exception("Ya existe un comercio registrado con esa identificación.");
+            }
+
             try
             {
                 elComercioParaGuardar.FechaDeRegistro = _fechas.ObtenerFechaActual();
