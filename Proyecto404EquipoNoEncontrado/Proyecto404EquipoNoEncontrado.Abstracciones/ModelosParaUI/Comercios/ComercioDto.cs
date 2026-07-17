@@ -42,15 +42,12 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios
         [Display(Name = "Dirección")]
         public string Direccion { get; set; }
 
-        [Required]
         [DisplayName("Fecha de registro")]
         public DateTime FechaDeRegistro { get; set; }
 
-        [Required]
         [DisplayName("Fecha de modificación")]
         public DateTime? FechaDeModificacion { get; set; }
 
-        [Required]
         [DisplayName("Estado")]
         public bool Estado { get; set; }
 
