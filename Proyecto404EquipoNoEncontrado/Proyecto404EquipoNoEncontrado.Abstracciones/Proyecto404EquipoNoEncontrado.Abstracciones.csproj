@@ -32,8 +32,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime, Version=4.1.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.1\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -53,7 +59,7 @@
     <Compile Include="AccesoADatos\Cajas\RegistrarCajas\IRegistrarCajasAD.cs" />
     <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\DetallesComercio\IDetallesComerciosAD.cs" />
-    <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\EditarComercios\EditarComercios.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerNombreComercio\IObtenerNombreComercioAD.cs" />
     <Compile Include="AccesoADatos\ConfiguracionComercio\AgregarConfiguracionComercio\IAgregarConfiguracionComercioAD.cs" />
@@ -95,6 +101,11 @@
     <Compile Include="ModelosParaUI\Sinpes\SinpeDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ModelosParaUI\Usuarios\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
