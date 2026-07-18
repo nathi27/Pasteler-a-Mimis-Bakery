@@ -66,7 +66,8 @@
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosAD.cs" />
     <Compile Include="Comercios\ObtenerNombreComercio\ObtenerNombreComercioAD.cs" />
     <Compile Include="ConfiguracionComercio\AgregarConfiguracionComercio\AgregarConfiguracionComercioAD.cs" />
-    <Compile Include="ConfiguracionComercio\ListarConfiguracion\ListarConfiguracionAD.cs" />
+    <Compile Include="ConfiguracionComercio\EditarConfiguracionComercio\EditarConfiguracionComercioAD.cs" />
+    <Compile Include="ConfiguracionComercio\ObtenerConfiguracionPorIdComercio\ObtenerConfiguracionPorIdComercioAD.cs" />
     <Compile Include="Entidades\BitacoraEntidad.cs" />
     <Compile Include="Entidades\CajasEntidad.cs" />
     <Compile Include="Entidades\ComercioEntidad.cs" />

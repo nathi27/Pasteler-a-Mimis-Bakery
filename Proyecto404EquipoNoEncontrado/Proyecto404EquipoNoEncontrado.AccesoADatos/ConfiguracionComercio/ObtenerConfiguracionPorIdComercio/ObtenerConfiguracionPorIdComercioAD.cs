@@ -1,4 +1,4 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ConfiguracionComercio.ListarConfiguracion;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ConfiguracionComercio.ObtenerConfiguracionPorIdComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.ConfiguracionComercio;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades;
 using System;
@@ -7,13 +7,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ConfiguracionComercio.ListarConfiguracion
+namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ConfiguracionComercio.ObtenerConfiguracionPorIdComercio
 {
-    public class ListarConfiguracionAD : IListarConfiguracionAD
+    public class ObtenerConfiguracionPorIdComercioAD : IObtenerConfiguracionPorIdComercioAD
     {
         private readonly Contexto _contexto;
 
-        public ListarConfiguracionAD()
+        public ObtenerConfiguracionPorIdComercioAD()
         {
             _contexto = new Contexto();
         }
