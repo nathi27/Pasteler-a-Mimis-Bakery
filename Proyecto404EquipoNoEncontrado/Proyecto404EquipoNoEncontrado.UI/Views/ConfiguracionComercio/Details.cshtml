@@ -4,15 +4,21 @@
     ViewBag.Title = "Detalles de configuración de comercio";
 }
 
-@if (Model == null)
+@if (Model.IdConfiguracion == 0)
 {
+    <h2>@Model.NombreComercio</h2>
     <h3>Este comercio no tiene configuración registrada.</h3>
 
     <p>
-        @Html.ActionLink("Agregar configuración", "Create", new { idComercio = ViewBag.IdComercio, nombreComercio = ViewBag.NombreComercio }) |
+        @Html.ActionLink("Agregar configuración", "Create",
+            new
+            {
+                idComercio = Model.IdComercio,
+                nombreComercio = Model.NombreComercio
+            })
+        |
         @Html.ActionLink("Volver a comercios", "Index", "Comercios")
     </p>
-    
 }
 else
 {
@@ -79,7 +85,7 @@ else
         </dl>
     </div>
     <p>
-        @Html.ActionLink("Editar", "Edit", new { idConfiguracion = Model.IdConfiguracion }) |
+        @Html.ActionLink("Editar", "Edit", new { idComercio = Model.IdComercio }) |
         @Html.ActionLink("Volver a comercios", "Index", "Comercios")
     </p>
 

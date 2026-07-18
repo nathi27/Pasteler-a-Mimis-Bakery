@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ConfiguracionComercio.ListarConfiguracion
+namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ConfiguracionComercio.ObtenerConfiguracionPorIdComercio
 {
-    public interface IListarConfiguracionAD
+    public interface IObtenerConfiguracionPorIdComercioAD
     {
         ConfiguracionComercioDto ObtenerConfiguracionPorId(int id);
     }

@@ -59,7 +59,8 @@
     <Compile Include="Comercios\EditarComercios\IEditarComerciosLN.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="ConfiguracionComercio\AgregarConfiguracionComercio\AgregarConfiguracionComercioLN.cs" />
-    <Compile Include="ConfiguracionComercio\ListarConfiguracion\ListarConfiguracionLN.cs" />
+    <Compile Include="ConfiguracionComercio\EditarConfiguracionComercio\EditarConfiguracionComercioLN.cs" />
+    <Compile Include="ConfiguracionComercio\ObtenerConfiguracionPorIdComercio\ObtenerConfiguracionPorIdComercioLN.cs" />
     <Compile Include="ConfiguracionComercio\ObtenerEstadoEnProsa\ObtenerEstadoEnProsaLN.cs" />
     <Compile Include="ConfiguracionComercio\ObtenerTipoConfiguracionEnProsa\ObtenerTipoConfiguracionEnProsaLN.cs" />
     <Compile Include="General\Fechas\Fechas.cs" />

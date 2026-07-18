@@ -1,13 +1,13 @@
 ﻿using Newtonsoft.Json;
 using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ConfiguracionComercio.AgregarConfiguracionComercio;
-using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ConfiguracionComercio.ListarConfiguracion;
+using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.ConfiguracionComercio.ObtenerConfiguracionPorIdComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.ConfiguracionComercio.AgregarConfiguracionComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.ConfiguracionComercio;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.ConfiguracionComercio.AgregarConfiguracionComercio;
-using Proyecto404EquipoNoEncontrado.AccesoADatos.ConfiguracionComercio.ListarConfiguracion;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.ConfiguracionComercio.ObtenerConfiguracionPorIdComercio;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.General.Fechas;
 using System;
@@ -22,14 +22,14 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ag
     {
         private readonly IAgregarConfiguracionComercioAD _agregarConfiguracionComercioAD;
         private readonly IFecha _fecha;
-        private readonly IListarConfiguracionAD _listarConfiguracionAD;
+        private readonly IObtenerConfiguracionPorIdComercioAD _obtenerConfiguracionPorIdComercioAD;
         private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
 
         public AgregarConfiguracionComercioLN()
         {
             _agregarConfiguracionComercioAD = new AgregarConfiguracionComercioAD();
             _fecha = new Fechas();
-            _listarConfiguracionAD = new ListarConfiguracionAD();
+            _obtenerConfiguracionPorIdComercioAD = new ObtenerConfiguracionPorIdComercioAD();
             _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
@@ -37,7 +37,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ag
         {
             try
             {
-                ConfiguracionComercioDto configuracionExistente = _listarConfiguracionAD.ObtenerConfiguracionPorId(configuracionComercioParaGuardar.IdComercio);
+                ConfiguracionComercioDto configuracionExistente = _obtenerConfiguracionPorIdComercioAD.ObtenerConfiguracionPorId(configuracionComercioParaGuardar.IdComercio);
                 
                 if (configuracionExistente != null)
                     throw new Exception("Ya existe una configuración para este comercio.");
