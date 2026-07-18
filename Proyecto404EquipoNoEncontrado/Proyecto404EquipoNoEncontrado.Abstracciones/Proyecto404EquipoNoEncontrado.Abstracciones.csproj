@@ -32,8 +32,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime, Version=4.1.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.1\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -54,7 +60,7 @@
     <Compile Include="AccesoADatos\Cajas\RegistrarCajas\IRegistrarCajasAD.cs" />
     <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\DetallesComercio\IDetallesComerciosAD.cs" />
-    <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\EditarComercios\EditarComercios.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerNombreComercio\IObtenerNombreComercioAD.cs" />
     <Compile Include="AccesoADatos\ConfiguracionComercio\AgregarConfiguracionComercio\IAgregarConfiguracionComercioAD.cs" />
@@ -66,6 +72,9 @@
     <Compile Include="AccesoADatos\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\RegistrarSinpe\IRegistrarSinpeAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\SincronizarSinpe\ISincronizarSinpeAD.cs" />
+    <Compile Include="AccesoADatos\Usuarios\EditarUsuario\IEditarUsuarioAD.cs" />
+    <Compile Include="AccesoADatos\Usuarios\ListarUsuarios\IListarUsuariosAD.cs" />
+    <Compile Include="AccesoADatos\Usuarios\RegistrarUsuario\IRegistrarUsuarioAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\RegistrarBitacora\IRegistrarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\Cajas\EditarCajas\IEditarCajasLN.cs" />
@@ -91,6 +100,9 @@
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerSinpePorId\IObtenerSinpePorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\RegistrarSinpe\IRegistrarSinpeLN.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\EditarUsuario\IEditarUsuarioLN.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\ListarUsuarios\IListarUsuariosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\RegistrarUsuario\IRegistrarUsuarioLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\SincronizarSinpe\ISincronizarSinpeLN.cs" />
     <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
@@ -99,7 +111,14 @@
     <Compile Include="ModelosParaUI\ConfiguracionComercio\ConfiguracionComercioDto.cs" />
     <Compile Include="ModelosParaUI\ReporteMensual\ReporteMensualDto.cs" />
     <Compile Include="ModelosParaUI\Sinpes\SinpeDto.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\EditarUsuario\IEditarUsuarioAD.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\ListarUsuarios\IListarUsuariosAD.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\RegistrarUsuario\IRegistrarUsuarioAD.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\UsuarioDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

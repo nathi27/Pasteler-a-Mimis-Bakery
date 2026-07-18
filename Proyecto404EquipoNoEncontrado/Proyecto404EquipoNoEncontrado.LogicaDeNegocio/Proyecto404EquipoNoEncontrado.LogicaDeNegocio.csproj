@@ -56,7 +56,7 @@
     <Compile Include="Cajas\RegistrarCajas\RegistrarCajasLN.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
     <Compile Include="Comercios\DetallesComercios\IDetallesComerciosLN.cs" />
-    <Compile Include="Comercios\EditarComercios\IEditarComerciosLN.cs" />
+    <Compile Include="Comercios\EditarComercios\EditarComerciosB.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="ConfiguracionComercio\AgregarConfiguracionComercio\AgregarConfiguracionComercioLN.cs" />
     <Compile Include="ConfiguracionComercio\EditarConfiguracionComercio\EditarConfiguracionComercioLN.cs" />
@@ -72,6 +72,9 @@
     <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaLN.cs" />
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeLN.cs" />
     <Compile Include="Sinpes\SincronizarSinpe\SincronizarSinpeLN.cs" />
+    <Compile Include="Usuarios\EditarUsuarioLN.cs" />
+    <Compile Include="Usuarios\ListarUsuariosLN.cs" />
+    <Compile Include="Usuarios\RegistrarUsuarioLN.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

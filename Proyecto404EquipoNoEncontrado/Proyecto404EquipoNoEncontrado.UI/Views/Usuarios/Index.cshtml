@@ -1,0 +1,72 @@
+﻿﻿@model IEnumerable<Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios.UsuarioDto>
+
+@{
+    ViewBag.Title = "Usuarios";
+}
+
+<h2>Usuarios</h2>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">@TempData["Exito"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<p>
+    @Html.ActionLink("Registrar Usuario", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.NombreComercio)</th>
+        <th>@Html.DisplayNameFor(model => model.Nombres)</th>
+        <th>@Html.DisplayNameFor(model => model.PrimerApellido)</th>
+        <th>@Html.DisplayNameFor(model => model.SegundoApellido)</th>
+        <th>@Html.DisplayNameFor(model => model.Identificacion)</th>
+        <th>@Html.DisplayNameFor(model => model.CorreoElectronico)</th>
+        <th>@Html.DisplayNameFor(model => model.FechaDeRegistro)</th>
+        <th>@Html.DisplayNameFor(model => model.FechaDeModificacion)</th>
+        <th>@Html.DisplayNameFor(model => model.EstadoEnProsa)</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NombreComercio)</td>
+            <td>@Html.DisplayFor(modelItem => item.Nombres)</td>
+            <td>@Html.DisplayFor(modelItem => item.PrimerApellido)</td>
+            <td>@Html.DisplayFor(modelItem => item.SegundoApellido)</td>
+            <td>@Html.DisplayFor(modelItem => item.Identificacion)</td>
+            <td>@Html.DisplayFor(modelItem => item.CorreoElectronico)</td>
+            <td>@Html.DisplayFor(modelItem => item.FechaDeRegistro)</td>
+            <td>
+                @if (item.FechaDeModificacion.HasValue)
+                {
+                    @item.FechaDeModificacion.Value.ToString("dd/MM/yyyy HH:mm")
+                }
+                else
+                {
+                    <span>Sin modificaciones</span>
+                }
+            </td>
+            <td>
+                @if (item.Estado)
+                {
+                    <span class="label label-success">Activo</span>
+                }
+                else
+                {
+                    <span class="label label-danger">Inactivo</span>
+                }
+            </td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = item.IdUsuario })
+            </td>
+        </tr>
+    }
+</table>
