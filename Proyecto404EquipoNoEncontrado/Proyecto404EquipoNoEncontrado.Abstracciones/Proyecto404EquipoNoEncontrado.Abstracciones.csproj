@@ -92,6 +92,9 @@
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerEstadoEnProsa\IObtenerEstadoEnProsaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\RegistrarSinpe\IRegistrarSinpeLN.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\EditarUsuario\IEditarUsuarioAD.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\ListarUsuarios\IListarUsuariosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\RegistrarUsuario\IRegistrarUsuarioLN.cs" />
     <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
@@ -99,13 +102,15 @@
     <Compile Include="ModelosParaUI\ConfiguracionComercio\ConfiguracionComercioDto.cs" />
     <Compile Include="ModelosParaUI\ReporteMensual\ReporteMensualDto.cs" />
     <Compile Include="ModelosParaUI\Sinpes\SinpeDto.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\EditarUsuario\IEditarUsuarioAD.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\ListarUsuarios\IListarUsuariosAD.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\RegistrarUsuario\IRegistrarUsuarioAD.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\UsuarioDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ModelosParaUI\Usuarios\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
