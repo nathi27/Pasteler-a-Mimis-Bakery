@@ -8,7 +8,7 @@ using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
 
 namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Usuarios.EditarUsuario
 {
-    public interface IEditarUsuarioAD
+    public interface IEditarUsuarioAbs
     {
         int Editar(UsuarioDto usuario);
         bool ExisteIdentificacionEnOtroUsuario(string identificacion, int idUsuario);

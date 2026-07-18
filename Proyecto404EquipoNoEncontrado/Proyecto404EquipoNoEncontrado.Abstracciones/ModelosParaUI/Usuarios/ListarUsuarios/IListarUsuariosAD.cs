@@ -9,7 +9,7 @@ using System.Collections.Generic;
 
 namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Usuarios.ListarUsuarios
 {
-    public interface IListarUsuariosAD
+    public interface IListarUsuariosAbs
     {
         List<UsuarioDto> Obtener();
         UsuarioDto ObtenerPorId(int id);
