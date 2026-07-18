@@ -5,7 +5,7 @@ using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.Obte
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.DetallesComercios;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComerciosB;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
 using System;
 using System.Collections.Generic;
@@ -26,7 +26,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             _obtenerComerciosLN = new ObtenerComerciosLN();
             _agregarComerciosLN = new AgregarComerciosLN();
-            _editarComerciosLN = new EditarComerciosLN();
+            _editarComerciosLN = new EditarComerciosB();
             _detallesComerciosLN = new DetallesComerciosLN();
         }
 //-----------------------------------------------------------------------------------------------------------------//
@@ -86,9 +86,9 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                 }
                 return View(elComercioParaGuardar);
             }
-            catch
+            catch (Exception ex)
             {
-                TempData["Error"] = "Ocurrió un error al registrar el comercio.";
+                TempData["Error"] = ex.Message;
                 return View(elComercioParaGuardar);
             }
         }

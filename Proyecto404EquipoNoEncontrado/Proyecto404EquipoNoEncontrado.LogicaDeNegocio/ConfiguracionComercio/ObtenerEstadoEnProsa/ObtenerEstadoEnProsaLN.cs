@@ -15,13 +15,10 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ob
             {
                 case true:
                     return "Activo";
-                    break;
                 case false:
                     return "Inactivo";
-                    break;
                 default:
                     return "Estado desconocido";
-                    break;
             }
         }
     }

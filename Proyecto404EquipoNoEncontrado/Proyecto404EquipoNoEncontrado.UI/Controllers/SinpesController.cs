@@ -1,10 +1,11 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Sinpes.ObtenerSinpesPorCaja;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Sinpes.RegistrarSinpe;
-using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Sinpes.SincronizarSinpe;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Sinpes;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.ObtenerCajaConTelefono;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.ObtenerSinpesPorCaja;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.RegistrarSinpe;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.SincronizarSinpe;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,17 +18,21 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     {
         private readonly IObtenerSinpesPorCajaLN _obtenerSinpesPorCajaLN;
         private readonly IRegistrarSinpeLN _registrarSinpeLN;
+        private readonly ISincronizarSinpeLN _sincronizarSinpeLN;
 
         public SinpesController()
         {
             _obtenerSinpesPorCajaLN = new ObtenerSinpesPorCajaLN();
             _registrarSinpeLN = new RegistrarSinpeLN();
+            _sincronizarSinpeLN = new SincronizarSinpeLN();
         }
+
         // GET: Sinpes
         public ActionResult Index(string telefonoComercio, int idComercio)
         {
             ViewBag.idComercio = idComercio;
-            List<SinpeDto> sinpesPorComercio = _obtenerSinpesPorCajaLN.ObtenerSinpesPorCaja(telefonoComercio); 
+            ViewBag.telefonoComercio = telefonoComercio;
+            List<SinpeDto> sinpesPorComercio = _obtenerSinpesPorCajaLN.ObtenerSinpesPorCaja(telefonoComercio);
             return View(sinpesPorComercio);
         }
 
@@ -69,5 +74,19 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             return Json(new { nombre = caja.Nombre }, JsonRequestBehavior.AllowGet);
         }
 
+        public ActionResult Sincronizar(int idSinpe, string telefonoComercio, int idComercio)
+        {
+            try
+            {
+                _sincronizarSinpeLN.Sincronizar(idSinpe);
+                TempData["Exito"] = "El SINPE se sincronizó correctamente.";
+            }
+            catch (Exception elError)
+            {
+                TempData["Error"] = elError.Message;
+            }
+
+            return RedirectToAction("Index", new { telefonoComercio, idComercio });
+        }
     }
 }

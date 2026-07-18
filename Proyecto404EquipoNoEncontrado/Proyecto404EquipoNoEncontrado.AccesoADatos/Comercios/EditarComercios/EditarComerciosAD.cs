@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercios
 {
-    public class EditarComerciosAD : IEditarComerciosAD
+    public class EditarComerciosAD : EditarComerciosBase
     {
         private readonly Contexto _contexto;
 
@@ -17,7 +17,8 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercios
         {
             _contexto = new Contexto();
         }
-        public ComercioDto ObtenerPorId(int id)
+
+        public override ComercioDto ObtenerPorId(int id)
         {
             ComercioDto elComercio = (from c in _contexto.Comercios
                                       where c.IdComercio == id
@@ -38,7 +39,8 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercios
 
             return elComercio;
         }
-        public void Editar(ComercioEditDTO comercioParaEditar)
+
+        public override void Editar(ComercioEditDTO comercioParaEditar)
         {
             ComercioEntidad comercioEnDb = _contexto.Comercios.Find(comercioParaEditar.IdComercio);
 
@@ -55,12 +57,11 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercios
                 _contexto.SaveChanges();
             }
         }
-        public bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio)
+
+        public override bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio)
         {
             bool existe = _contexto.Comercios.Any(c => c.Identificacion == identificacion && c.IdComercio != idComercio);
             return existe;
         }
     }
 }
-
-

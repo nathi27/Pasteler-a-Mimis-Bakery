@@ -25,7 +25,9 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Bitacora.RegistrarBitaco
 
         public int Registrar(BitacoraDto bitacora)
         {
-            bitacora.StackTrace = "";
+            if (bitacora.StackTrace == null)
+                bitacora.StackTrace = "";
+
             bitacora.FechaDeEvento = _fecha.ObtenerFechaActual();
             int cantidadRegistrosAfectados = _registrarBitacoraAD.Registrar(bitacora);
             return cantidadRegistrosAfectados;
