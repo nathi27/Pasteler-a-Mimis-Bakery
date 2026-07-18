@@ -5,6 +5,7 @@ using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.EditarCa
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ObtenerCajaPorId;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ExisteTelefonoActivo;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ExisteNombreEnComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.ContarCajasActivasPorComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Cajas.EditarCajas;
@@ -12,6 +13,7 @@ using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ObtenerCajaPorId;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ExisteTelefonoActivo;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ExisteNombreEnComercio;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ContarCajasActivasPorComercio;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,6 +30,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
         private readonly IObtenerCajaPorIdLN _obtenerCajaPorId;
         private readonly IExisteTelefonoActivoLN _existeTelefonoActivoLN;
         private readonly IExisteNombreEnComercioLN _existeNombreEnComercioLN;
+        private readonly IContarCajasActivasPorComercioLN _contarCajasActivasPorComercioLN;
 
         public EditarCajasLN()
         {
@@ -36,6 +39,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
             _obtenerCajaPorId = new ObtenerCajaPorIdLN();
             _existeTelefonoActivoLN = new ExisteTelefonoActivoLN();
             _existeNombreEnComercioLN = new ExisteNombreEnComercioLN();
+            _contarCajasActivasPorComercioLN = new ContarCajasActivasPorComercioLN();
         }
 
         public int Editar(CajaDto laCajaParaModificar)
@@ -64,6 +68,17 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
                     throw new Exception("El teléfono SINPE ya se encuentra activo en otra caja registrada.");
                 }
 
+                if (cajaActual.Estado && !laCajaParaModificar.Estado)
+                {
+                    int cantidadCajasActivas = _contarCajasActivasPorComercioLN
+                        .ContarCajasActivasPorComercio(laCajaParaModificar.IdComercio);
+
+                    if (cantidadCajasActivas <= 1)
+                    {
+                        throw new Exception("El comercio debe tener al menos una caja activa para recibir dinero.");
+                    }
+                }
+
                 laCajaParaModificar.FechaDeModificacion = DateTime.Now;
                 int cantidadRegistrosAfectados = _editarCajasAD.Editar(laCajaParaModificar);
 
@@ -74,6 +89,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
                     TablaDeEvento = "Cajas",
                     TipoDeEvento = "Editar",
                     DescripcionDeEvento = "Se editó una caja",
+                    StackTrace = "",
                     DatosAnteriores = datosAntes,
                     DatosPosteriores = datosDespues
                 });
@@ -87,7 +103,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
                     TablaDeEvento = "Cajas",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
-                    StackTrace = "",
+                    StackTrace = ex.StackTrace,
                     DatosAnteriores = null,
                     DatosPosteriores = null
                 });

@@ -74,7 +74,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.RegistrarSinpe
                     TablaDeEvento = "Sinpe",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
-                    StackTrace = "",
+                    StackTrace = ex.StackTrace,
                     DatosAnteriores = null,
                     DatosPosteriores = null
                 });

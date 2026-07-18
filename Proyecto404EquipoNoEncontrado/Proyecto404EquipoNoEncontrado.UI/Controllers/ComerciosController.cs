@@ -86,9 +86,9 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                 }
                 return View(elComercioParaGuardar);
             }
-            catch
+            catch (Exception ex)
             {
-                TempData["Error"] = "Ocurrió un error al registrar el comercio.";
+                TempData["Error"] = ex.Message;
                 return View(elComercioParaGuardar);
             }
         }

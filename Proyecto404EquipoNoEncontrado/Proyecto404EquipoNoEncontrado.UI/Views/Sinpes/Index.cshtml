@@ -4,7 +4,21 @@
     ViewBag.Title = "Index";
 }
 
-<h2>Sinpes por comercio</h2>
+<h2>Ver SINPE</h2>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Exito"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
 
 <table class="table">
     <tr>
@@ -61,11 +75,17 @@
         <td>
             @Html.DisplayFor(modelItem => item.EstadoEnProsa)
         </td>
+        <td>
+            @if (!item.Estado)
+            {
+                @Html.ActionLink("Sincronizar", "Sincronizar", "Sinpes", new { idSinpe = item.IdSinpe, telefonoComercio = ViewBag.telefonoComercio, idComercio = ViewBag.idComercio }, null)
+            }
+        </td>
     </tr>
 }
 
 </table>
 
 <p>
-    @Html.ActionLink("Volver a cajas", "Index", "Cajas", new { idComercio = ViewBag.IdComercio }, null)
+    @Html.ActionLink("Volver a cajas", "Index", "Cajas", new { idComercio = ViewBag.idComercio }, null)
 </p>

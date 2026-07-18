@@ -24,6 +24,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Sinpes.ObtenerSinpesPorCaja
         {
             List<SinpeDto> sinpesEnBd = (from sinpe in _contexto.Sinpes
                                          where sinpe.TelefonoDestinatario == telefonoCaja
+                                         orderby sinpe.FechaDeRegistro descending
                                          select new SinpeDto
                                          {
                                              IdSinpe = sinpe.IdSinpe,

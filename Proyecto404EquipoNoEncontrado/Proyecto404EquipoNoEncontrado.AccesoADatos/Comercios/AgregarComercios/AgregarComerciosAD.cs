@@ -18,6 +18,11 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.AgregarComercios
             elContexto = new Contexto();
         }
 
+        public bool ExisteComercio(string identificacion)
+        {
+            return elContexto.Comercios.Any(x => x.Identificacion == identificacion);
+        }
+
         public int Agregar(ComercioDto elComercioParaGuardar)
         {
             ComercioEntidad comercioEntidad =

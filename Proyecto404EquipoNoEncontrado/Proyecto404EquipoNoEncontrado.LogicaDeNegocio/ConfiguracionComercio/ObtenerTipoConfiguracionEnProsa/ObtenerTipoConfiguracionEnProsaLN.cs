@@ -15,16 +15,12 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ob
             {
                 case 1:
                     return "Plataforma";
-                    break;
                 case 2:
                     return "Externa";
-                    break;
                 case 3:
                     return "Ambas";
-                    break;
                 default:
                     return "Tipo de configuración desconocido";
-                    break;
             }
         }
     }
