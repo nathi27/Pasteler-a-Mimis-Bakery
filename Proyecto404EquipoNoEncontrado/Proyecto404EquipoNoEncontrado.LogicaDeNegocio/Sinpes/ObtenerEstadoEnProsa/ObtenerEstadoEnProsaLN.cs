@@ -15,13 +15,10 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.ObtenerEstadoEnPr
             {
                 case true:
                     return "Sincronizado";
-                    break;
                 case false:
                     return "No sincronizado";
-                    break;
                 default:
                     return "Estado desconocido";
-                    break;
             }
         }
     }

@@ -48,8 +48,8 @@
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
     <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraLN.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasLN.cs" />
+    <Compile Include="Cajas\ContarCajasActivasPorComercio\ContarCajasActivasPorComercioLN.cs" />
     <Compile Include="Cajas\ExisteNombreEnComercio\ExisteNombreEnComercioLN.cs" />
-    <Compile Include="Cajas\ExisteNombreEnOtraCajaDelComercio\ExisteNombreEnOtraCajaDelComercioLN.cs" />
     <Compile Include="Cajas\ExisteTelefonoActivo\ExisteTelefonoActivoLN.cs" />
     <Compile Include="Cajas\ObtenerCajaPorId\ObtenerCajaPorIdLN.cs" />
     <Compile Include="Cajas\ObtenerCajasPorComercio\ObtenerCajasPorComercioLN.cs" />
@@ -68,8 +68,10 @@
     <Compile Include="ReporteMensual\CrearReporteMensual\CrearReporteMensualLN.cs" />
     <Compile Include="ReporteMensual\ObtenerReporteMensual\ObtenerReporteMensualLN.cs" />
     <Compile Include="Sinpes\ObtenerEstadoEnProsa\ObtenerEstadoEnProsaLN.cs" />
+    <Compile Include="Sinpes\ObtenerSinpePorId\ObtenerSinpePorIdLN.cs" />
     <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaLN.cs" />
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeLN.cs" />
+    <Compile Include="Sinpes\SincronizarSinpe\SincronizarSinpeLN.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
