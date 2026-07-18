@@ -14,15 +14,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercios
+namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComerciosB
 {
-    public class EditarComerciosLN : IEditarComerciosLN
+    public class EditarComerciosB : IEditarComerciosLN
     {
-        private readonly IEditarComerciosAD _editarComerciosAD;
+        private readonly EditarComerciosBase _editarComerciosAD;
         private readonly IFecha _fechas;
         private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
 
-        public EditarComerciosLN()
+        public EditarComerciosB()
         {
             _editarComerciosAD = new EditarComerciosAD();
             _fechas = new Fechas();
@@ -46,9 +46,10 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
                 }
 
                 string datosAntes = JsonConvert.SerializeObject(comercioExistente);
+                string identificacion = ObtenerIdentificacion(comercioParaEditar);
 
                 if (_editarComerciosAD.ExisteIdentificacionEnOtroComercio(
-                    comercioExistente.Identificacion,
+                    identificacion,
                     comercioParaEditar.IdComercio))
                 {
                     throw new Exception("Ya existe otro comercio con esta identificación, por favor verifique la identificación.");
@@ -94,6 +95,39 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
                 });
 
                 throw;
+            }
+        }
+
+        private string ObtenerIdentificacion(ComercioEditDTO comercio)
+        {
+            try
+            {
+                var prop = comercio.GetType().GetProperty("Identificacion");
+                if (prop != null)
+                {
+                    var valor = prop.GetValue(comercio);
+                    return valor?.ToString() ?? string.Empty;
+                }
+
+                prop = comercio.GetType().GetProperty("Identificación");
+                if (prop != null)
+                {
+                    var valor = prop.GetValue(comercio);
+                    return valor?.ToString() ?? string.Empty;
+                }
+
+                prop = comercio.GetType().GetProperty("Id");
+                if (prop != null)
+                {
+                    var valor = prop.GetValue(comercio);
+                    return valor?.ToString() ?? string.Empty;
+                }
+
+                return string.Empty;
+            }
+            catch
+            {
+                return string.Empty;
             }
         }
     }
