@@ -8,7 +8,7 @@ using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
 
 namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Usuarios.RegistrarUsuario
 {
-    public interface IRegistrarUsuarioAD
+    public interface IRegistrarUsuarioAbs
     {
         int Registrar(UsuarioDto usuario);
         bool ExisteIdentificacion(string identificacion);
