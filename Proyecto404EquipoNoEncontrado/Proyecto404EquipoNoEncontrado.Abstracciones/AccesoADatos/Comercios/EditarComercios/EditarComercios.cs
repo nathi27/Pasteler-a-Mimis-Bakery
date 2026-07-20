@@ -7,12 +7,10 @@ using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.EditarComercios
 {
-    public interface IEditarComerciosAD
+    public abstract class EditarComerciosBase  
     {
-        ComercioDto ObtenerPorId(int id);
-
-        void Editar(ComercioEditDTO comercioParaEditar);
-
-        bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio);
+        public abstract ComercioDto ObtenerPorId(int id);
+        public abstract void Editar(ComercioEditDTO comercioParaEditar);
+        public abstract bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio);
     }
 }
