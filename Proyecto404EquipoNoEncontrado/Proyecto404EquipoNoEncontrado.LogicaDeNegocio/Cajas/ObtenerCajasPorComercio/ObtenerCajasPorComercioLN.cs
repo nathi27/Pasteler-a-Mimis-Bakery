@@ -23,7 +23,25 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ObtenerCajasPorCom
         {
             List<CajaDto> elResultadoDeCajas = _obtenerCajasPorComercioAD.ObtenerLasCajasPorComercio(idComercio);
 
+            foreach (var c in elResultadoDeCajas)
+            {
+                c.EstadoEnProsa = ObtenerEstadoEnProsa(c.Estado);
+            }
+
             return elResultadoDeCajas;
+        }
+
+        private string ObtenerEstadoEnProsa(bool estado)
+        {
+            switch (estado)
+            {
+                case false:
+                    return "Inactivo";
+                case true:
+                    return "Activo";
+                default:
+                    return "Desconocido";
+            }
         }
     }
 }
