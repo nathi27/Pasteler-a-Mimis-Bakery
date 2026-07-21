@@ -12,12 +12,6 @@
 <table class="table">
     <tr>
         <th>
-            @Html.DisplayNameFor(model => model.IdCaja)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.IdComercio)
-        </th>
-        <th>
             @Html.DisplayNameFor(model => model.Nombre)
         </th>
         <th>
@@ -30,27 +24,24 @@
             @Html.DisplayNameFor(model => model.FechaDeRegistro)
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.FechaDeModificacion)
+            @Html.DisplayNameFor(model => model.EstadoEnProsa)
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.Estado)
+            Acciones
         </th>
-        <th></th>
     </tr>
 
 @foreach (var item in Model) {
     <tr>
         <td>
-            @Html.DisplayFor(modelItem => item.IdCaja)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.IdComercio)
-        </td>
-        <td>
             @Html.DisplayFor(modelItem => item.Nombre)
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.Descripcion)
+            @(item.Descripcion != null
+                ? (item.Descripcion.Length > 10
+                ? item.Descripcion.Substring(0, 10) + "..."
+                : item.Descripcion)
+                : "")
         </td>
         <td>
             @Html.DisplayFor(modelItem => item.TelefonoSINPE)
@@ -59,10 +50,7 @@
             @Html.DisplayFor(modelItem => item.FechaDeRegistro)
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.FechaDeModificacion)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Estado)
+            @Html.DisplayFor(modelItem => item.EstadoEnProsa)
         </td>
         <td>
             @Html.ActionLink("Editar", "Edit", new {  id=item.IdCaja  }) |
