@@ -84,9 +84,7 @@
     <Compile Include="Sinpes\ObtenerSinpesPorCaja\ObtenerSinpesPorCajaAD.cs" />
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeAD.cs" />
     <Compile Include="Sinpes\SincronizarSinpe\SincronizarSinpeAD.cs" />
-    <Compile Include="Usuarios\EditarUsuarioAD.cs" />
-    <Compile Include="Usuarios\ListarUsuariosAD.cs" />
-    <Compile Include="Usuarios\RegistrarUsuarioAD.cs" />
+    <Compile Include="Usuarios\ListarUsuarios\ListarUsuariosAD.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
