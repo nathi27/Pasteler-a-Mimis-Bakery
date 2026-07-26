@@ -1,7 +1,9 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerNombreComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.AgregarUsuario;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ListarUsuarios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerNombreComercio;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ListarUsuarios;
 using System;
 using System.Collections.Generic;
@@ -15,11 +17,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     {
         private readonly IListarUsuariosLN _listarUsuariosLN;
         private readonly IObtenerNombreComercioLN _obtenerNombreComercioLN;
+        private readonly IAgregarUsuarioLN _agregarUsuarioLN;
 
         public UsuariosController()
         {
             _listarUsuariosLN = new ListarUsuariosLN();
             _obtenerNombreComercioLN = new ObtenerNombreComercioLN();
+            _agregarUsuarioLN = new AgregarUsuarioLN();
         }
         // GET: Usuarios
         public ActionResult Index(int idComercio)
@@ -29,6 +33,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             if (usuarios.Count == 0)
             {
                 ViewBag.Mensaje = "No se encontraron usuarios para este comercio.";
+                ViewBag.IdComercio = idComercio;
             }
 
             ViewBag.NombreComercio = _obtenerNombreComercioLN.ObtenerNombreComercio(idComercio);
@@ -43,24 +48,31 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         }
 
         // GET: Usuarios/Create
-        public ActionResult Create()
+        public ActionResult Create(int idComercio, string nombreComercio)
         {
-            return View();
+            ViewBag.NombreComercio = nombreComercio;
+
+            UsuarioDto usuario = new UsuarioDto
+            {
+                IdComercio = idComercio
+            };
+            return View(usuario);
         }
 
         // POST: Usuarios/Create
         [HttpPost]
-        public ActionResult Create(FormCollection collection)
+        public ActionResult Create(UsuarioDto usuarioParaGuardar)
         {
-            try
+            ModeloValidacionAgregarUsuarioDto resultadoValidacion = _agregarUsuarioLN.AgregarUsuario(usuarioParaGuardar);
+            if (resultadoValidacion.EsValido == true)
             {
-                // TODO: Add insert logic here
-
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", new { idComercio = usuarioParaGuardar.IdComercio });
             }
-            catch
+            else
             {
-                return View();
+                ViewBag.NombreComercio = _obtenerNombreComercioLN.ObtenerNombreComercio(usuarioParaGuardar.IdComercio);
+                ViewBag.MensajeError = resultadoValidacion.MensajeDeValidacion;
+                return View(usuarioParaGuardar);
             }
         }
 

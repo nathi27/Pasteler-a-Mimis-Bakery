@@ -15,14 +15,28 @@
     </div>
 
     <p>
-        @Html.ActionLink("Agregar usuario", "Create")
+        @Html.ActionLink(
+            "Agregar usuario",
+            "Create",
+            new
+            {
+                idComercio = Model.FirstOrDefault()?.IdComercio ?? ViewBag.IdComercio,
+                nombreComercio = ViewBag.NombreComercio
+            })
     </p>
 }
 else
 {
-    <p>
-        @Html.ActionLink("Agregar usuario", "Create")
-    </p>
+<p>
+    @Html.ActionLink(
+        "Agregar usuario",
+        "Create",
+        new
+        {
+            idComercio = Model.FirstOrDefault()?.IdComercio ?? ViewBag.IdComercio,
+            nombreComercio = ViewBag.NombreComercio
+        })
+</p>
     <table class="table">
         <tr>
             <th>
