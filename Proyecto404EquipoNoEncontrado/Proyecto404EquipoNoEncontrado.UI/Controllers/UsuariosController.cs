@@ -1,12 +1,14 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ListarUsuarios;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.RegistrarUsuario;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.EditarUsuario;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerNombreComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.AgregarUsuario;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ListarUsuarios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerNombreComercio;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ListarUsuarios;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.RegistrarUsuario;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.EditarUsuario;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
@@ -14,95 +16,107 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     public class UsuariosController : Controller
     {
         private readonly IListarUsuariosLN _listarUsuariosLN;
-        private readonly IRegistrarUsuarioLN _registrarUsuarioLN;
-        private readonly IEditarUsuarioLN _editarUsuarioLN;
+        private readonly IObtenerNombreComercioLN _obtenerNombreComercioLN;
+        private readonly IAgregarUsuarioLN _agregarUsuarioLN;
 
         public UsuariosController()
         {
             _listarUsuariosLN = new ListarUsuariosLN();
-            _registrarUsuarioLN = new RegistrarUsuarioLN();
-            _editarUsuarioLN = new EditarUsuarioLN();
+            _obtenerNombreComercioLN = new ObtenerNombreComercioLN();
+            _agregarUsuarioLN = new AgregarUsuarioLN();
         }
-
-        public ActionResult Index()
+        // GET: Usuarios
+        public ActionResult Index(int idComercio)
         {
-            try
+            List<UsuarioDto> usuarios = _listarUsuariosLN.ObtenerUsuarios(idComercio);
+
+            if (usuarios.Count == 0)
             {
-                List<UsuarioDto> usuarios = _listarUsuariosLN.Obtener();
-                return View(usuarios);
+                ViewBag.Mensaje = "No se encontraron usuarios para este comercio.";
+                ViewBag.IdComercio = idComercio;
             }
-            catch (Exception ex)
-            {
-                TempData["Error"] = "Ocurrió un error al cargar los usuarios: " + ex.Message;
-                return View(new List<UsuarioDto>());
-            }
+
+            ViewBag.NombreComercio = _obtenerNombreComercioLN.ObtenerNombreComercio(idComercio);
+
+            return View(usuarios);
         }
 
-        public ActionResult Create()
+        // GET: Usuarios/Details/5
+        public ActionResult Details(int id)
         {
             return View();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(UsuarioDto usuario)
+        // GET: Usuarios/Create
+        public ActionResult Create(int idComercio, string nombreComercio)
         {
-            try
+            ViewBag.NombreComercio = nombreComercio;
+
+            UsuarioDto usuario = new UsuarioDto
             {
-                if (ModelState.IsValid)
-                {
-                    _registrarUsuarioLN.Registrar(usuario);
-                    TempData["Exito"] = "Usuario registrado correctamente.";
-                    return RedirectToAction("Index");
-                }
-                return View(usuario);
+                IdComercio = idComercio
+            };
+            return View(usuario);
+        }
+
+        // POST: Usuarios/Create
+        [HttpPost]
+        public ActionResult Create(UsuarioDto usuarioParaGuardar)
+        {
+            ModeloValidacionAgregarUsuarioDto resultadoValidacion = _agregarUsuarioLN.AgregarUsuario(usuarioParaGuardar);
+            if (resultadoValidacion.EsValido == true)
+            {
+                return RedirectToAction("Index", new { idComercio = usuarioParaGuardar.IdComercio });
             }
-            catch (Exception ex)
+            else
             {
-                ViewBag.Error = ex.Message;
-                return View(usuario);
+                ViewBag.NombreComercio = _obtenerNombreComercioLN.ObtenerNombreComercio(usuarioParaGuardar.IdComercio);
+                ViewBag.MensajeError = resultadoValidacion.MensajeDeValidacion;
+                return View(usuarioParaGuardar);
             }
         }
 
+        // GET: Usuarios/Edit/5
         public ActionResult Edit(int id)
         {
-            try
-            {
-                UsuarioDto usuario = _listarUsuariosLN.ObtenerPorId(id);
-
-                if (usuario == null)
-                {
-                    TempData["Error"] = "El usuario no existe.";
-                    return RedirectToAction("Index");
-                }
-
-                return View(usuario);
-            }
-            catch (Exception ex)
-            {
-                TempData["Error"] = "Ocurrió un error al cargar el usuario: " + ex.Message;
-                return RedirectToAction("Index");
-            }
+            return View();
         }
 
+        // POST: Usuarios/Edit/5
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(UsuarioDto usuario)
+        public ActionResult Edit(int id, FormCollection collection)
         {
             try
             {
-                if (ModelState.IsValid)
-                {
-                    _editarUsuarioLN.Editar(usuario);
-                    TempData["Exito"] = "Usuario actualizado correctamente.";
-                    return RedirectToAction("Index");
-                }
-                return View(usuario);
+                // TODO: Add update logic here
+
+                return RedirectToAction("Index");
             }
-            catch (Exception ex)
+            catch
             {
-                ViewBag.Error = ex.Message;
-                return View(usuario);
+                return View();
+            }
+        }
+
+        // GET: Usuarios/Delete/5
+        public ActionResult Delete(int id)
+        {
+            return View();
+        }
+
+        // POST: Usuarios/Delete/5
+        [HttpPost]
+        public ActionResult Delete(int id, FormCollection collection)
+        {
+            try
+            {
+                // TODO: Add delete logic here
+
+                return RedirectToAction("Index");
+            }
+            catch
+            {
+                return View();
             }
         }
     }

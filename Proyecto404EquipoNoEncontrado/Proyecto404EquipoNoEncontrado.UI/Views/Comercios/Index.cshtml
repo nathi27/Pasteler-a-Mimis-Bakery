@@ -103,7 +103,8 @@
                 @Html.ActionLink("Editar", "Edit", new { id = item.IdComercio }) |
                 @Html.ActionLink("Detalles", "Details", new { id = item.IdComercio }) |
                 @Html.ActionLink("Ver Cajas", "Index", "Cajas", new { idComercio = item.IdComercio }, null) |
-                @Html.ActionLink("Configuración", "Details", "ConfiguracionComercio", new { idComercio = item.IdComercio }, null)
+                @Html.ActionLink("Configuración", "Details", "ConfiguracionComercio", new { idComercio = item.IdComercio }, null) |
+                @Html.ActionLink("Usuarios", "Index", "Usuarios", new { idComercio = item.IdComercio }, null)
             </td>
         </tr>
     }

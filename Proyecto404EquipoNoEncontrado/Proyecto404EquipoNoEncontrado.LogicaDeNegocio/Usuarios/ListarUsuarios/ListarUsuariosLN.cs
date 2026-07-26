@@ -1,8 +1,13 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Usuarios.ListarUsuarios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ListarUsuarios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Usuarios.ListarUsuarios;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ListarUsuarios
 {
@@ -15,28 +20,29 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ListarUsuarios
             _listarUsuariosAD = new ListarUsuariosAD();
         }
 
-        public List<UsuarioDto> Obtener()
+        public List<UsuarioDto> ObtenerUsuarios(int idComercio)
         {
-            var usuarios = _listarUsuariosAD.Obtener();
+            List<UsuarioDto> usuariosEnBd = _listarUsuariosAD.ObtenerUsuarios(idComercio);
 
-            foreach (var usuario in usuarios)
+            foreach (UsuarioDto usuario in usuariosEnBd)
             {
-                usuario.EstadoEnProsa = usuario.Estado ? "Activo" : "Inactivo";
+                usuario.EstadoEnProsa = ObtenerEstadoEnProsa(usuario.Estado);
             }
 
-            return usuarios;
+            return usuariosEnBd;
         }
 
-        public UsuarioDto ObtenerPorId(int id)
+        private string ObtenerEstadoEnProsa(bool estado)
         {
-            var usuario = _listarUsuariosAD.ObtenerPorId(id);
-
-            if (usuario != null)
+            switch (estado)
             {
-                usuario.EstadoEnProsa = usuario.Estado ? "Activo" : "Inactivo";
+                case false:
+                    return "Inactivo";
+                case true:
+                    return "Activo";
+                default:
+                    return "Desconocido";
             }
-
-            return usuario;
         }
     }
 }
