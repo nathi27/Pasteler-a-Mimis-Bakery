@@ -72,6 +72,8 @@
     <Compile Include="AccesoADatos\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\RegistrarSinpe\IRegistrarSinpeAD.cs" />
     <Compile Include="AccesoADatos\Sinpes\SincronizarSinpe\ISincronizarSinpeAD.cs" />
+    <Compile Include="AccesoADatos\Usuarios\AgregarUsuario\IAgregarUsuarioAD.cs" />
+    <Compile Include="AccesoADatos\Usuarios\ExisteIdentificacionUsuario\IExisteIdentificacionUsuarioAD.cs" />
     <Compile Include="AccesoADatos\Usuarios\ListarUsuarios\IListarUsuariosAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\RegistrarBitacora\IRegistrarBitacoraLN.cs" />
@@ -100,14 +102,17 @@
     <Compile Include="LogicaDeNegocio\Sinpes\ObtenerSinpesPorCaja\IObtenerSinpesPorCajaLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\RegistrarSinpe\IRegistrarSinpeLN.cs" />
     <Compile Include="LogicaDeNegocio\Sinpes\SincronizarSinpe\ISincronizarSinpeLN.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\AgregarUsuario\IAgregarUsuarioLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\ListarUsuarios\IListarUsuariosLN.cs" />
     <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\EditarComercios\ComercioEditDTO.cs" />
     <Compile Include="ModelosParaUI\ConfiguracionComercio\ConfiguracionComercioDto.cs" />
+    <Compile Include="ModelosParaUI\General\ModeloDeValidacionDto.cs" />
     <Compile Include="ModelosParaUI\ReporteMensual\ReporteMensualDto.cs" />
     <Compile Include="ModelosParaUI\Sinpes\SinpeDto.cs" />
+    <Compile Include="ModelosParaUI\Usuarios\ModeloValidacionAgregarUsuarioDto.cs" />
     <Compile Include="ModelosParaUI\Usuarios\UsuarioDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
