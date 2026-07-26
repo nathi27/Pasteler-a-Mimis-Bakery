@@ -27,7 +27,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.ObtenerSinpesPorC
         {
             List<SinpeDto> sinpesPorCaja = _obtenerSinpesPorCajaAD.ObtenerSinpesPorCaja(telefonoComercio);
 
-            foreach (var item in sinpesPorCaja)
+            foreach (SinpeDto item in sinpesPorCaja)
             {
                 item.EstadoEnProsa =
                     _obtenerEstadoEnProsaLN.ObtenerEstadoEnProsa(item.Estado);
