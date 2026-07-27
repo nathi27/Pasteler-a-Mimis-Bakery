@@ -72,7 +72,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ed
                     DatosPosteriores = null
                 });
 
-                throw;
+                throw new Exception("Error al editar la configuración de comercio.", ex);
             }
         }
     }

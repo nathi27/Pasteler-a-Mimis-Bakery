@@ -33,13 +33,13 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario
             _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
-        public ModeloValidacionAgregarUsuarioDto AgregarUsuario(UsuarioDto usuarioParaAgregar)
+        public ModeloResultadoOperacionUsuarioDto AgregarUsuario(UsuarioDto usuarioParaAgregar)
         {
             try
             {
                 if (_existeIdentificacionUsuarioAD.ExisteIdentificacionUsuario(usuarioParaAgregar.Identificacion))
                 {
-                    return new ModeloValidacionAgregarUsuarioDto
+                    return new ModeloResultadoOperacionUsuarioDto
                     {
                         EsValido = false,
                         MensajeDeValidacion = "La identificación ya existe en el sistema."
@@ -50,9 +50,8 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario
                 usuarioParaAgregar.FechaDeRegistro = _fechas.ObtenerFechaActual();
                 usuarioParaAgregar.FechaDeModificacion = null;
                 usuarioParaAgregar.Estado = ObtenerEstado();
-                ModeloValidacionAgregarUsuarioDto modeloValidacionAgregarUsuario = _agregarUsuarioAD.AgregarUsuario(usuarioParaAgregar);
+                usuarioParaAgregar.IdUsuario = _agregarUsuarioAD.AgregarUsuario(usuarioParaAgregar);
 
-                usuarioParaAgregar.IdUsuario = modeloValidacionAgregarUsuario.Id;
                 string datosJson = JsonConvert.SerializeObject(usuarioParaAgregar);
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
@@ -60,11 +59,16 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario
                     TablaDeEvento = "Usuarios",
                     TipoDeEvento = "Registrar",
                     DescripcionDeEvento = "Se registró un usuario",
-                    DatosAnteriores = datosJson,
-                    DatosPosteriores = null
+                    DatosAnteriores = null,
+                    DatosPosteriores = datosJson
                 });
 
-                return modeloValidacionAgregarUsuario;
+                return new ModeloResultadoOperacionUsuarioDto
+                {
+                    EsValido = true,
+                    MensajeDeValidacion = "Usuario registrado exitosamente.",
+                    Id = usuarioParaAgregar.IdUsuario
+                };
             }
             catch (Exception ex)
             {

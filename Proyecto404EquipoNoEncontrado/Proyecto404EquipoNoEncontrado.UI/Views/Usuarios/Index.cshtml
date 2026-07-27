@@ -96,7 +96,7 @@ else
                     @Html.DisplayFor(modelItem => item.EstadoEnProsa)
                 </td>
                 <td>
-                    @Html.ActionLink("Editar", "Edit", new { /* id=item.PrimaryKey */ })
+                    @Html.ActionLink("Editar", "Edit", new { idUsuario = item.IdUsuario })
                 </td>
             </tr>
         }

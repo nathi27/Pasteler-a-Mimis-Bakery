@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios
 {
-    public class ModeloValidacionAgregarUsuarioDto : ModeloDeValidacionDto
+    public class ModeloResultadoOperacionUsuarioDto : ModeloDeValidacionDto
     {
         public int Id { get; set; }
-        public int CantidadDeDatosAgregados { get; set; }
+        public int RegistrosAfectados { get; set; }
     }
 }
