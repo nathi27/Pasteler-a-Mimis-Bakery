@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.A
 {
     public interface IAgregarUsuarioLN
     {
-        ModeloValidacionAgregarUsuarioDto AgregarUsuario(UsuarioDto usuarioParaAgregar);
+        ModeloResultadoOperacionUsuarioDto AgregarUsuario(UsuarioDto usuarioParaAgregar);
     }
 }

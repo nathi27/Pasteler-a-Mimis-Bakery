@@ -85,8 +85,10 @@
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeAD.cs" />
     <Compile Include="Sinpes\SincronizarSinpe\SincronizarSinpeAD.cs" />
     <Compile Include="Usuarios\AgregarUsuario\AgregarUsuarioAD.cs" />
+    <Compile Include="Usuarios\EditarUsuario\EditarUsuarioAD.cs" />
     <Compile Include="Usuarios\ExisteIdentificacionUsuario\ExisteIdentificacionUsuarioAD.cs" />
     <Compile Include="Usuarios\ListarUsuarios\ListarUsuariosAD.cs" />
+    <Compile Include="Usuarios\ObtenerUsuarioPorId\ObtenerUsuarioPorIdAD.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

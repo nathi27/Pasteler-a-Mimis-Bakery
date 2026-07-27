@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Usuarios.Agre
 {
     public interface IAgregarUsuarioAD
     {
-        ModeloValidacionAgregarUsuarioDto AgregarUsuario(UsuarioDto usuarioParaAgregar);
+        int AgregarUsuario(UsuarioDto usuarioParaAgregar);
     }
 }

@@ -74,7 +74,9 @@
     <Compile Include="Sinpes\RegistrarSinpe\RegistrarSinpeLN.cs" />
     <Compile Include="Sinpes\SincronizarSinpe\SincronizarSinpeLN.cs" />
     <Compile Include="Usuarios\AgregarUsuario\AgregarUsuarioLN.cs" />
+    <Compile Include="Usuarios\EditarUsuario\EditarUsuarioLN.cs" />
     <Compile Include="Usuarios\ListarUsuarios\ListarUsuariosLN.cs" />
+    <Compile Include="Usuarios\ObtenerUsuarioPorId\ObtenerUsuarioPorIdLN.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

@@ -18,18 +18,13 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Usuarios.AgregarUsuario
             _contexto = new Contexto();
         }
 
-        public ModeloValidacionAgregarUsuarioDto AgregarUsuario(UsuarioDto usuarioParaAgregar)
+        public int AgregarUsuario(UsuarioDto usuarioParaAgregar)
         {
             UsuarioEntidad usuarioEntidad = ConvertirADominio(usuarioParaAgregar);
             _contexto.Usuarios.Add(usuarioEntidad);
-            int registrosAfectados = _contexto.SaveChanges();
-            return new ModeloValidacionAgregarUsuarioDto
-            {
-                EsValido = true,
-                MensajeDeValidacion = "Usuario agregado correctamente.",
-                CantidadDeDatosAgregados = registrosAfectados,
-                Id = usuarioEntidad.IdUsuario
-            };
+            _contexto.SaveChanges();
+            int idUsuarioGenerado = usuarioEntidad.IdUsuario;
+            return idUsuarioGenerado;
         }
 
         private UsuarioEntidad ConvertirADominio(UsuarioDto usuarioParaAgregar)
