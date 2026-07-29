@@ -23,7 +23,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.ObtenerCajasPorCom
         {
             List<CajaDto> elResultadoDeCajas = _obtenerCajasPorComercioAD.ObtenerLasCajasPorComercio(idComercio);
 
-            foreach (var c in elResultadoDeCajas)
+            foreach (CajaDto c in elResultadoDeCajas)
             {
                 c.EstadoEnProsa = ObtenerEstadoEnProsa(c.Estado);
             }
