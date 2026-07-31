@@ -24,9 +24,11 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Usuarios.ExisteIdentificaci
             _registrarBitacoraAD = new RegistrarBitacoraAD();
         }
 
-        public bool ExisteIdentificacionUsuario(string identificacion)
+        public bool ExisteIdentificacionUsuario(string identificacion, int? idUsuario = null)
         {
-            bool existeIdentificacion = _contexto.Usuarios.Any(u => u.Identificacion == identificacion);
+            bool existeIdentificacion = _contexto.Usuarios.Any(u => 
+            u.Identificacion == identificacion &&
+            u.IdUsuario != idUsuario);
             return existeIdentificacion;
         }
     }

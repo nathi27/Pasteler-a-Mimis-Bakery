@@ -8,6 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Usuarios.Exis
 {
     public interface IExisteIdentificacionUsuarioAD
     {
-        bool ExisteIdentificacionUsuario(string identificacion);
+        bool ExisteIdentificacionUsuario(string identificacion, int? idUsuario = null);
     }
 }

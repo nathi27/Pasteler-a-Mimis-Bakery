@@ -1,10 +1,14 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerNombreComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.AgregarUsuario;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.EditarUsuario;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ListarUsuarios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ObtenerUsuarioPorId;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerNombreComercio;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.EditarUsuario;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ListarUsuarios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ObtenerUsuarioPorId;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,12 +22,16 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         private readonly IListarUsuariosLN _listarUsuariosLN;
         private readonly IObtenerNombreComercioLN _obtenerNombreComercioLN;
         private readonly IAgregarUsuarioLN _agregarUsuarioLN;
+        private readonly IEditarUsuarioLN _editarUsuarioLN;
+        private readonly IObtenerUsuarioPorIdLN _obtenerUsuarioPorIdLN;
 
         public UsuariosController()
         {
             _listarUsuariosLN = new ListarUsuariosLN();
             _obtenerNombreComercioLN = new ObtenerNombreComercioLN();
             _agregarUsuarioLN = new AgregarUsuarioLN();
+            _editarUsuarioLN = new EditarUsuarioLN();
+            _obtenerUsuarioPorIdLN = new ObtenerUsuarioPorIdLN();
         }
         // GET: Usuarios
         public ActionResult Index(int idComercio)
@@ -63,7 +71,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         [HttpPost]
         public ActionResult Create(UsuarioDto usuarioParaGuardar)
         {
-            ModeloValidacionAgregarUsuarioDto resultadoValidacion = _agregarUsuarioLN.AgregarUsuario(usuarioParaGuardar);
+            ModeloResultadoOperacionUsuarioDto resultadoValidacion = _agregarUsuarioLN.AgregarUsuario(usuarioParaGuardar);
             if (resultadoValidacion.EsValido == true)
             {
                 return RedirectToAction("Index", new { idComercio = usuarioParaGuardar.IdComercio });
@@ -77,24 +85,26 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         }
 
         // GET: Usuarios/Edit/5
-        public ActionResult Edit(int id)
+        public ActionResult Edit(int idUsuario)
         {
-            return View();
+            UsuarioDto usuarioEnBd = _obtenerUsuarioPorIdLN.ObtenerUsuarioPorId(idUsuario);
+
+            return View(usuarioEnBd);
         }
 
         // POST: Usuarios/Edit/5
         [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
+        public ActionResult Edit(UsuarioDto usuarioParaEditar)
         {
-            try
+            ModeloResultadoOperacionUsuarioDto resultadoValidacion = _editarUsuarioLN.EditarUsuario(usuarioParaEditar);
+            if (resultadoValidacion.EsValido == true)
             {
-                // TODO: Add update logic here
-
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", new { idComercio = usuarioParaEditar.IdComercio });
             }
-            catch
+            else
             {
-                return View();
+                ViewBag.MensajeError = resultadoValidacion.MensajeDeValidacion;
+                return View(usuarioParaEditar);
             }
         }
 
