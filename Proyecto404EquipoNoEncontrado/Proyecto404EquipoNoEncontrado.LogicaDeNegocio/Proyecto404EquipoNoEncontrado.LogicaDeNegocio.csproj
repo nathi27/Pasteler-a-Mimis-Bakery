@@ -45,6 +45,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Autenticacion\GenerarToken\GenerarTokenLN.cs" />
+    <Compile Include="Autenticacion\RegistrarUsuario\RegistrarUsuarioLN.cs" />
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
     <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraLN.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasLN.cs" />
