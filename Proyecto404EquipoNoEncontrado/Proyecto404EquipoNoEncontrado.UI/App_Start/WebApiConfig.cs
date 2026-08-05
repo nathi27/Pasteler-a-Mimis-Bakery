@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
+using Microsoft.Owin.Security.OAuth;
 
 namespace Proyecto404EquipoNoEncontrado.UI
 {
@@ -10,14 +11,12 @@ namespace Proyecto404EquipoNoEncontrado.UI
     {
         public static void Register(HttpConfiguration config)
         {
-            // Registrar filtro global de excepciones
-            config.Filters.Add(new ApiExceptionFilterAttribute());
+            // Deshabilitar autenticación por defecto y usar Bearer
+            config.SuppressDefaultHostAuthentication();
+            config.Filters.Add(new HostAuthenticationFilter("Bearer"));
 
-            // Web API configuration and services
-
-            // Web API routes
+            // Rutas de Web API
             config.MapHttpAttributeRoutes();
-
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
                 routeTemplate: "api/{controller}/{id}",
