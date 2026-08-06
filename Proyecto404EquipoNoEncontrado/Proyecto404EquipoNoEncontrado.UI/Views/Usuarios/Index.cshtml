@@ -1,72 +1,109 @@
-﻿﻿@model IEnumerable<Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios.UsuarioDto>
+﻿@model IEnumerable<Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios.UsuarioDto>
 
 @{
-    ViewBag.Title = "Usuarios";
+    ViewBag.Title = "Index";
 }
 
-<h2>Usuarios</h2>
+<h2>
+    Lista de Usuarios del comercio: @ViewBag.NombreComercio
+</h2>
 
-@if (TempData["Exito"] != null)
+@if (ViewBag.Mensaje != null)
 {
-    <div class="alert alert-success">@TempData["Exito"]</div>
+    <div class="alert alert-warning">
+        @ViewBag.Mensaje
+    </div>
+
+    <p>
+        @Html.ActionLink(
+            "Agregar usuario",
+            "Create",
+            new
+            {
+                idComercio = Model.FirstOrDefault()?.IdComercio ?? ViewBag.IdComercio,
+                nombreComercio = ViewBag.NombreComercio
+            })
+    </p>
 }
-
-@if (TempData["Error"] != null)
+else
 {
-    <div class="alert alert-danger">@TempData["Error"]</div>
+<p>
+    @Html.ActionLink(
+        "Agregar usuario",
+        "Create",
+        new
+        {
+            idComercio = Model.FirstOrDefault()?.IdComercio ?? ViewBag.IdComercio,
+            nombreComercio = ViewBag.NombreComercio
+        })
+</p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombres)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PrimerApellido)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SegundoApellido)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Identificacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CorreoElectronico)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaDeRegistro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaDeModificacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EstadoEnProsa)
+            </th>
+            <th>
+                Acciones
+            </th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombres)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PrimerApellido)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SegundoApellido)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Identificacion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CorreoElectronico)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaDeModificacion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EstadoEnProsa)
+                </td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { idUsuario = item.IdUsuario })
+                </td>
+            </tr>
+        }
+
+    </table>
 }
 
 <p>
-    @Html.ActionLink("Registrar Usuario", "Create", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Volver a comercios", "Index", "Comercios")
 </p>
-
-<table class="table">
-    <tr>
-        <th>@Html.DisplayNameFor(model => model.NombreComercio)</th>
-        <th>@Html.DisplayNameFor(model => model.Nombres)</th>
-        <th>@Html.DisplayNameFor(model => model.PrimerApellido)</th>
-        <th>@Html.DisplayNameFor(model => model.SegundoApellido)</th>
-        <th>@Html.DisplayNameFor(model => model.Identificacion)</th>
-        <th>@Html.DisplayNameFor(model => model.CorreoElectronico)</th>
-        <th>@Html.DisplayNameFor(model => model.FechaDeRegistro)</th>
-        <th>@Html.DisplayNameFor(model => model.FechaDeModificacion)</th>
-        <th>@Html.DisplayNameFor(model => model.EstadoEnProsa)</th>
-        <th></th>
-    </tr>
-
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@Html.DisplayFor(modelItem => item.NombreComercio)</td>
-            <td>@Html.DisplayFor(modelItem => item.Nombres)</td>
-            <td>@Html.DisplayFor(modelItem => item.PrimerApellido)</td>
-            <td>@Html.DisplayFor(modelItem => item.SegundoApellido)</td>
-            <td>@Html.DisplayFor(modelItem => item.Identificacion)</td>
-            <td>@Html.DisplayFor(modelItem => item.CorreoElectronico)</td>
-            <td>@Html.DisplayFor(modelItem => item.FechaDeRegistro)</td>
-            <td>
-                @if (item.FechaDeModificacion.HasValue)
-                {
-                    @item.FechaDeModificacion.Value.ToString("dd/MM/yyyy HH:mm")
-                }
-                else
-                {
-                    <span>Sin modificaciones</span>
-                }
-            </td>
-            <td>
-                @if (item.Estado)
-                {
-                    <span class="label label-success">Activo</span>
-                }
-                else
-                {
-                    <span class="label label-danger">Inactivo</span>
-                }
-            </td>
-            <td>
-                @Html.ActionLink("Editar", "Edit", new { id = item.IdUsuario })
-            </td>
-        </tr>
-    }
-</table>

@@ -21,6 +21,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Bitacora.ListarBitacora
         public List<BitacoraDto> Obtener()
         {
             List<BitacoraDto> bitacora = (from bitacoraEnDb in _contexto.Bitacora
+                                          orderby bitacoraEnDb.IdEvento descending
                                           select new  BitacoraDto
                                           {
                                               IdEvento = bitacoraEnDb.IdEvento,

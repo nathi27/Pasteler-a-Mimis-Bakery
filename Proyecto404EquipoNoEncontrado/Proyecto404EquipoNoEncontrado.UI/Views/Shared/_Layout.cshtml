@@ -1,38 +1,116 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - Banco Los Patitos</title>
+    <title>@ViewBag.Title - SINPE Empresarial | Banco Los Patitos</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #FFA500;
+            --dark-color: #2C3E50;
+            --light-bg: #F8F9FA;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #34495E 100%);
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .body-content {
+            min-height: calc(100vh - 200px);
+            padding-top: 30px;
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
-            @Html.ActionLink("Banco Los Patitos", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+            <a href="@Url.Action("Index", "Home")" class="navbar-brand">
+                <i class="bi bi-piggy-bank"></i> SINPE Empresarial
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Comercios", "Index", "Comercios", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("SINPE", "Create", "Sinpes", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Reportes Mensuales", "Index", "ReporteMensual", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Bitacora", "Index", "Bitacora", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Usuarios", "Index", "Usuarios", new { area = "" }, new { @class = "nav-link" })</li>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        @Html.ActionLink("Inicio", "Index", "Home", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Comercios", "Index", "Comercios", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Cajas", "Index", "Cajas", new { idComercio = 1 }, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("SINPE", "Create", "Sinpes", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Reportes Mensuales", "Index", "ReporteMensual", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Bitácora", "Index", "Bitacora", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Usuarios", "Index", "Usuarios", null, new { @class = "nav-link" })
+                    </li>
                 </ul>
+                @Html.Partial("_LoginPartial")
             </div>
         </div>
     </nav>
+
     <div class="container body-content">
         @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year -  Banco Los Patitos</p>
-        </footer>
     </div>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">
+                <i class="bi bi-c-circle"></i> @DateTime.Now.Year - SINPE Empresarial | Banco Los Patitos
+            </p>
+            <small>Sistema de pagos electrónicos para comercios</small>
+        </div>
+    </footer>
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
