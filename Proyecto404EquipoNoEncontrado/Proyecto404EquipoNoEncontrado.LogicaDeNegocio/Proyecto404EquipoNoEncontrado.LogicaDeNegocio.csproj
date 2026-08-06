@@ -56,8 +56,6 @@
     <Compile Include="Cajas\RegistrarCajas\RegistrarCajasLN.cs" />
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
     <Compile Include="Comercios\DetallesComercios\DetallesComerciosLN.cs" />
-    <Compile Include="Comercios\EditarComercios\EditarComerciosB.cs" />
-    <Compile Include="Comercios\DetallesComercios\IDetallesComerciosLN.cs" />
     <Compile Include="Comercios\EditarComercios\EditarComerciosLN.cs" />
     <Compile Include="Comercios\ExisteIdentificacionEnOtroComercio\ExisteIdentificacionEnOtroComercioLN.cs" />
     <Compile Include="Comercios\ObtenerComercioPorId\ObtenerComercioPorIdLN.cs" />

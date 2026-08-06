@@ -1,14 +1,14 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.EditarComercio;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.EditarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercio
 {
-    public class EditarComercioAD : IEditarComercioAD
+    public class EditarComerciosAD : IEditarComerciosAD
     {
         private readonly Contexto _contexto;
 
-        public EditarComercioAD()
+        public EditarComerciosAD()
         {
             _contexto = new Contexto();
         }

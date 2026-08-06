@@ -19,7 +19,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     {
         private readonly IObtenerComerciosLN _obtenerComerciosLN;
         private readonly IAgregarComerciosLN _agregarComerciosLN;
-        private readonly EditarComercioLN _editarComercioLN;  
+        private readonly IEditarComerciosLN _editarComerciosLN;
         private readonly IObtenerComercioPorIdLN _obtenerComercioPorIdLN; 
         private readonly IDetallesComerciosLN _detallesComerciosLN;
 
@@ -27,7 +27,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             _obtenerComerciosLN = new ObtenerComerciosLN();
             _agregarComerciosLN = new AgregarComerciosLN();
-            _editarComercioLN = new EditarComercioLN();  
+            _editarComerciosLN = new EditarComercioLN();
             _obtenerComercioPorIdLN = new ObtenerComercioPorIdLN();  
             _detallesComerciosLN = new DetallesComerciosLN();
         }
@@ -136,7 +136,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _editarComercioLN.Editar(comercioParaEditar); 
+                    _editarComerciosLN.Editar(comercioParaEditar); 
                     TempData["Exito"] = "Comercio actualizado correctamente.";
                     return RedirectToAction("Index");
                 }

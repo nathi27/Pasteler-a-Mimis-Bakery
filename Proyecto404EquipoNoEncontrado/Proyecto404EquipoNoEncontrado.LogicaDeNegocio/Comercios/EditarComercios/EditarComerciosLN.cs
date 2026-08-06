@@ -7,6 +7,7 @@ using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.Edit
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercio;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ExisteIdentificacionEnOtroComercio;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ObtenerComercioPorId;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Bitacora.RegistrarBitacora;
