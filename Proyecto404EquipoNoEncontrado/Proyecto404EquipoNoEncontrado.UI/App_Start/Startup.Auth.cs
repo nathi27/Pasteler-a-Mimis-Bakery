@@ -1,10 +1,15 @@
-﻿using System;
-using Microsoft.AspNet.Identity;
+﻿using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.Owin;
 using Microsoft.Owin.Security.Cookies;
+using Microsoft.Owin.Security.Jwt;
+using Microsoft.Owin.Security;
 using Owin;
 using Proyecto404EquipoNoEncontrado.UI.Models;
+using System;
+using System.Configuration;
+using System.Text;
 
 namespace Proyecto404EquipoNoEncontrado.UI
 {
@@ -62,6 +67,28 @@ namespace Proyecto404EquipoNoEncontrado.UI
             //    ClientId = "",
             //    ClientSecret = ""
             //});
+
+            // AUTENTICACIÓN POR JWT BEARER TOKEN (como el profesor)
+            var issuer = ConfigurationManager.AppSettings["JwtIssuer"];
+            var audience = ConfigurationManager.AppSettings["JwtAudience"];
+            var secret = ConfigurationManager.AppSettings["JwtSecret"];
+
+            app.UseJwtBearerAuthentication(
+                new JwtBearerAuthenticationOptions
+                {
+                    AuthenticationMode = AuthenticationMode.Active,
+                    TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidIssuer = issuer,
+                        ValidateAudience = true,
+                        ValidAudience = audience,
+                        ValidateIssuerSigningKey = true,
+                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret)),
+                        ValidateLifetime = true,
+                        ClockSkew = TimeSpan.Zero
+                    }
+                });
         }
     }
 }

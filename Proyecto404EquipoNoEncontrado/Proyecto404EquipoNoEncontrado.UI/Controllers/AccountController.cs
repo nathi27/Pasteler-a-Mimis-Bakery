@@ -1,25 +1,43 @@
-﻿using System;
+﻿using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.Owin;
+using Microsoft.Owin.Security;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.AgregarUsuario;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.EditarUsuario;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ObtenerUsuarioPorCorreo;
+using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.EditarUsuario;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ObtenerUsuarioPorCorreo;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
+using Proyecto404EquipoNoEncontrado.UI.Models;
+using System;
 using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
-using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.Owin;
-using Microsoft.Owin.Security;
-using Proyecto404EquipoNoEncontrado.UI.Models;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 {
     [Authorize]
     public class AccountController : Controller
     {
+        private readonly IAgregarUsuarioLN _agregarUsuarioLN;
+        private readonly IEditarUsuarioLN _editarUsuarioLN;
+        private readonly IObtenerUsuarioPorCorreoLN _obtenerUsuarioPorCorreoLN;
+        private readonly IObtenerComerciosLN _obtenerComerciosLN;
+        //------------------------------------------------------------------------//
         private ApplicationSignInManager _signInManager;
         private ApplicationUserManager _userManager;
 
         public AccountController()
         {
+            _agregarUsuarioLN = new AgregarUsuarioLN();
+            _editarUsuarioLN = new EditarUsuarioLN();   
+            _obtenerUsuarioPorCorreoLN = new ObtenerUsuarioPorCorreoLN();
+            _obtenerComerciosLN = new ObtenerComerciosLN();
         }
 
         public AccountController(ApplicationUserManager userManager, ApplicationSignInManager signInManager )
@@ -139,6 +157,12 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         [AllowAnonymous]
         public ActionResult Register()
         {
+            // Obtener la lista de comercios activos para mostrarla en el DropDown
+            var listaComercios = _obtenerComerciosLN.Obtener();
+
+            // Crear un SelectList: Value = IdComercio, Text = Nombre del Comercio
+            ViewBag.ListaComercios = new SelectList(listaComercios, "IdComercio", "Nombre");
+
             return View();
         }
 
@@ -151,24 +175,72 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             if (ModelState.IsValid)
             {
+                // 1. Crear usuario en Identity
                 var user = new ApplicationUser { UserName = model.Email, Email = model.Email };
                 var result = await UserManager.CreateAsync(user, model.Password);
                 if (result.Succeeded)
                 {
-                    await SignInManager.SignInAsync(user, isPersistent:false, rememberBrowser:false);
-                    
-                    // For more information on how to enable account confirmation and password reset please visit https://go.microsoft.com/fwlink/?LinkID=320771
-                    // Send an email with this link
-                    // string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
-                    // var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Url.Scheme);
-                    // await UserManager.SendEmailAsync(user.Id, "Confirm your account", "Please confirm your account by clicking <a href=\"" + callbackUrl + "\">here</a>");
+                    // 2. Asignar el rol seleccionado
+                    await UserManager.AddToRoleAsync(user.Id, model.Role);
 
+                    // 3. Lógica según el rol
+                    if (model.Role == "Cajero")
+                    {
+                        // Verificar que exista en la tabla USUARIOS
+                        var usuarioExistente = _obtenerUsuarioPorCorreoLN.ObtenerPorCorreo(model.Email);
+                        if (usuarioExistente == null)
+                        {
+                            ModelState.AddModelError("", "El correo no está registrado como cajero. Contacte al administrador.");
+                            return View(model);
+                        }
+
+                        // Verificar que no tenga ya un IdNetUser
+                        if (usuarioExistente.IdNetUser != null)
+                        {
+                            ModelState.AddModelError("", "Este usuario ya se encuentra registrado en el sistema.");
+                            return View(model);
+                        }
+
+                        // Actualizar el campo IdNetUser
+                        usuarioExistente.IdNetUser = new Guid(user.Id);
+                        usuarioExistente.FechaDeModificacion = DateTime.Now;
+                        var resultadoEdicion = _editarUsuarioLN.EditarUsuario(usuarioExistente);
+                        if (!resultadoEdicion.EsValido)
+                        {
+                            ModelState.AddModelError("", "Error al actualizar el usuario: " + resultadoEdicion.MensajeDeValidacion);
+                            return View(model);
+                        }
+                    }
+                    else if (model.Role == "Administrador")
+                    {
+                        // Crear nuevo registro en USUARIOS
+                        var nuevoUsuario = new UsuarioDto
+                        {
+                            IdNetUser = new Guid(user.Id),
+                            Nombres = model.Nombres ?? "Nombre",
+                            PrimerApellido = model.PrimerApellido ?? "Apellido1",
+                            SegundoApellido = model.SegundoApellido ?? "Apellido2",
+                            Identificacion = model.Identificacion ?? "0000000000",
+                            CorreoElectronico = model.Email,
+                            IdComercio = model.IdComercio ?? 1,
+                            Estado = true
+                        };
+                        var resultadoAgregar = _agregarUsuarioLN.AgregarUsuario(nuevoUsuario);
+                        if (!resultadoAgregar.EsValido)
+                        {
+                            ModelState.AddModelError("", "Error al registrar usuario en la base de datos: " + resultadoAgregar.MensajeDeValidacion);
+                            return View(model);
+                        }
+                    }
+
+                    // 4. Iniciar sesión
+                    await SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
                     return RedirectToAction("Index", "Home");
                 }
                 AddErrors(result);
             }
 
-            // If we got this far, something failed, redisplay form
+            // Si llegamos aquí, algo falló, redisplay form
             return View(model);
         }
 
