@@ -45,8 +45,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Autenticacion\GenerarToken\GenerarTokenLN.cs" />
-    <Compile Include="Autenticacion\RegistrarUsuario\RegistrarUsuarioLN.cs" />
     <Compile Include="Bitacora\ListarBitacora\ListarBitacoraLN.cs" />
     <Compile Include="Bitacora\RegistrarBitacora\RegistrarBitacoraLN.cs" />
     <Compile Include="Cajas\EditarCajas\EditarCajasLN.cs" />
@@ -78,6 +76,7 @@
     <Compile Include="Usuarios\AgregarUsuario\AgregarUsuarioLN.cs" />
     <Compile Include="Usuarios\EditarUsuario\EditarUsuarioLN.cs" />
     <Compile Include="Usuarios\ListarUsuarios\ListarUsuariosLN.cs" />
+    <Compile Include="Usuarios\ObtenerUsuarioPorCorreo\ObtenerUsuarioPorCorreoLN.cs" />
     <Compile Include="Usuarios\ObtenerUsuarioPorId\ObtenerUsuarioPorIdLN.cs" />
   </ItemGroup>
   <ItemGroup>
