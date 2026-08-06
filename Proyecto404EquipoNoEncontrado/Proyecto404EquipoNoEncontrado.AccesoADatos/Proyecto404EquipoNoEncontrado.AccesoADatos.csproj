@@ -64,6 +64,8 @@
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosAD.cs" />
     <Compile Include="Comercios\DetallesComercios\DetallesComerciosAD.cs" />
     <Compile Include="Comercios\EditarComercios\EditarComerciosAD.cs" />
+    <Compile Include="Comercios\ExisteIdentificacionEnOtroComercio\ExisteIdentificacionEnOtroComercioAD.cs" />
+    <Compile Include="Comercios\ObtenerComercioPorId\ObtenerComercioPorIdAD.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosAD.cs" />
     <Compile Include="Comercios\ObtenerNombreComercio\ObtenerNombreComercioAD.cs" />
     <Compile Include="ConfiguracionComercio\AgregarConfiguracionComercio\AgregarConfiguracionComercioAD.cs" />

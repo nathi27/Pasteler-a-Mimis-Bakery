@@ -60,7 +60,11 @@
     <Compile Include="AccesoADatos\Cajas\RegistrarCajas\IRegistrarCajasAD.cs" />
     <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\DetallesComercio\IDetallesComerciosAD.cs" />
-    <Compile Include="AccesoADatos\Comercios\EditarComercios\EditarComercios.cs" />
+    <Compile Include="AccesoADatos\Comercios\EditarComercios\EditarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\ExisteIdentificacionEnOtroComercio\IExisteIdentificacionEnOtroComercioAD.cs" />
+    <Compile Include="AccesoADatos\Comercios\ObtenerComercioPorId\Contexto.cs" />
+    <Compile Include="AccesoADatos\Comercios\ObtenerComercioPorId\IObtenerComercioPorIdAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercios\IObtenerComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerNombreComercio\IObtenerNombreComercioAD.cs" />
     <Compile Include="AccesoADatos\ConfiguracionComercio\AgregarConfiguracionComercio\IAgregarConfiguracionComercioAD.cs" />
@@ -90,6 +94,8 @@
     <Compile Include="LogicaDeNegocio\Comercios\AgregarComercios\IAgregarComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\DetallesComercio\IDetallesComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\EditarComercios\IEditarComerciosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\ExisteIdentificacionEnOtroComercio\IExisteIdentificacionEnOtroComercioLN.cs" />
+    <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercioPorId\IObtenerComercioPorIdLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerComercios\IObtenerComerciosLN.cs" />
     <Compile Include="LogicaDeNegocio\Comercios\ObtenerNombreComercio\IObtenerNombreComercioLN.cs" />
     <Compile Include="LogicaDeNegocio\ConfiguracionComercio\AgregarConfiguracionComercio\IAgregarConfiguracionComercioLN.cs" />

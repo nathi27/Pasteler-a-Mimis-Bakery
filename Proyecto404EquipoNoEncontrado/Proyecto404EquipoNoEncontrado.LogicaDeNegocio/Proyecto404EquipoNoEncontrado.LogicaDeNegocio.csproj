@@ -57,6 +57,10 @@
     <Compile Include="Comercios\AgregarComercios\AgregarComerciosLN.cs" />
     <Compile Include="Comercios\DetallesComercios\DetallesComerciosLN.cs" />
     <Compile Include="Comercios\EditarComercios\EditarComerciosB.cs" />
+    <Compile Include="Comercios\DetallesComercios\IDetallesComerciosLN.cs" />
+    <Compile Include="Comercios\EditarComercios\EditarComerciosLN.cs" />
+    <Compile Include="Comercios\ExisteIdentificacionEnOtroComercio\ExisteIdentificacionEnOtroComercioLN.cs" />
+    <Compile Include="Comercios\ObtenerComercioPorId\ObtenerComercioPorIdLN.cs" />
     <Compile Include="Comercios\ObtenerComercios\ObtenerComerciosLN.cs" />
     <Compile Include="Comercios\ObtenerNombreComercio\ObtenerNombreComercioLN.cs" />
     <Compile Include="ConfiguracionComercio\AgregarConfiguracionComercio\AgregarConfiguracionComercioLN.cs" />
