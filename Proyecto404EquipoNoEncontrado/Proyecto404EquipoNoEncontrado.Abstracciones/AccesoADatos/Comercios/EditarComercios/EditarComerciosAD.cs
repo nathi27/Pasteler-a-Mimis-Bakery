@@ -1,4 +1,4 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.EditarComercios;
+﻿/*using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.EditarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
 
 namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.EditarComercios
@@ -10,4 +10,4 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.Edi
             // Implementación del método Editar
         }
     }
-}
+}*/
