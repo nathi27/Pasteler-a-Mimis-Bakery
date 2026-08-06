@@ -1,46 +1,19 @@
-﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.EditarComercios;
+﻿using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.EditarComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercios
+namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercio
 {
-    public class EditarComerciosAD : EditarComerciosBase
+    public class EditarComercioAD : IEditarComercioAD
     {
         private readonly Contexto _contexto;
 
-        public EditarComerciosAD()
+        public EditarComercioAD()
         {
             _contexto = new Contexto();
         }
 
-        public override ComercioDto ObtenerPorId(int id)
-        {
-            ComercioDto elComercio = (from c in _contexto.Comercios
-                                      where c.IdComercio == id
-                                      select new ComercioDto
-                                      {
-                                          IdComercio = c.IdComercio,
-                                          Identificacion = c.Identificacion,
-                                          TipoIdentificacion = c.TipoIdentificacion,
-                                          Nombre = c.Nombre,
-                                          TipoDeComercio = c.TipoDeComercio,
-                                          Telefono = c.Telefono,
-                                          CorreoElectronico = c.CorreoElectronico,
-                                          Direccion = c.Direccion,
-                                          FechaDeRegistro = c.FechaDeRegistro,
-                                          FechaDeModificacion = c.FechaDeModificacion,
-                                          Estado = c.Estado
-                                      }).FirstOrDefault();
-
-            return elComercio;
-        }
-
-        public override void Editar(ComercioEditDTO comercioParaEditar)
+        public void Editar(ComercioEditDTO comercioParaEditar)
         {
             ComercioEntidad comercioEnDb = _contexto.Comercios.Find(comercioParaEditar.IdComercio);
 
@@ -56,12 +29,6 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercios
 
                 _contexto.SaveChanges();
             }
-        }
-
-        public override bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio)
-        {
-            bool existe = _contexto.Comercios.Any(c => c.Identificacion == identificacion && c.IdComercio != idComercio);
-            return existe;
         }
     }
 }
