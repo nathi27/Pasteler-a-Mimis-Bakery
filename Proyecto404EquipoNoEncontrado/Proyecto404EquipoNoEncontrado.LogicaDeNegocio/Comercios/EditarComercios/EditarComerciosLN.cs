@@ -1,44 +1,43 @@
 ﻿using Newtonsoft.Json;
 using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.EditarComercios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ExisteIdentificacionEnOtroComercio;
+using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ObtenerComercioPorId;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.EditarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
-using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercios;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercio;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ExisteIdentificacionEnOtroComercio;
+using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ObtenerComercioPorId;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.General.Fechas;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComerciosB
+namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercios
 {
-    public class EditarComerciosB : IEditarComerciosLN
+    public class EditarComercioLN : IEditarComerciosLN  
     {
-        private readonly EditarComerciosBase _editarComerciosAD;
+        private readonly IEditarComerciosAD _editarComercioAD;
+        private readonly IObtenerComercioPorIdAD _obtenerComercioPorIdAD;
+        private readonly IExisteIdentificacionEnOtroComercioAD _existeIdentificacionAD;
         private readonly IFecha _fechas;
         private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
 
-        public EditarComerciosB()
+        public EditarComercioLN()
         {
-            _editarComerciosAD = new EditarComerciosAD();
+            _editarComercioAD = new EditarComerciosAD();
+            _obtenerComercioPorIdAD = new ObtenerComercioPorIdAD();
+            _existeIdentificacionAD = new ExisteIdentificacionEnOtroComercioAD();
             _fechas = new Fechas();
             _registrarBitacoraLN = new RegistrarBitacoraLN();
-        }
-
-        public ComercioDto ObtenerPorId(int id)
-        {
-            return _editarComerciosAD.ObtenerPorId(id);
         }
 
         public void Editar(ComercioEditDTO comercioParaEditar)
         {
             try
             {
-                ComercioDto comercioExistente = _editarComerciosAD.ObtenerPorId(comercioParaEditar.IdComercio);
+                ComercioDto comercioExistente = _obtenerComercioPorIdAD.ObtenerPorId(comercioParaEditar.IdComercio);
 
                 if (comercioExistente == null)
                 {
@@ -46,13 +45,12 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
                 }
 
                 string datosAntes = JsonConvert.SerializeObject(comercioExistente);
-                string identificacion = ObtenerIdentificacion(comercioParaEditar);
 
-                if (_editarComerciosAD.ExisteIdentificacionEnOtroComercio(
-                    identificacion,
+                if (_existeIdentificacionAD.ExisteIdentificacionEnOtroComercio(
+                    comercioExistente.Identificacion,
                     comercioParaEditar.IdComercio))
                 {
-                    throw new Exception("Ya existe otro comercio con esta identificación, por favor verifique la identificación.");
+                    throw new Exception("Ya existe otro comercio con esta identificación.");
                 }
 
                 if (string.IsNullOrWhiteSpace(comercioParaEditar.Nombre))
@@ -69,7 +67,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
 
                 comercioParaEditar.FechaDeModificacion = _fechas.ObtenerFechaActual();
 
-                _editarComerciosAD.Editar(comercioParaEditar);
+                _editarComercioAD.Editar(comercioParaEditar); 
 
                 string datosDespues = JsonConvert.SerializeObject(comercioParaEditar);
 
@@ -95,39 +93,6 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
                 });
 
                 throw;
-            }
-        }
-
-        private string ObtenerIdentificacion(ComercioEditDTO comercio)
-        {
-            try
-            {
-                var prop = comercio.GetType().GetProperty("Identificacion");
-                if (prop != null)
-                {
-                    var valor = prop.GetValue(comercio);
-                    return valor?.ToString() ?? string.Empty;
-                }
-
-                prop = comercio.GetType().GetProperty("Identificación");
-                if (prop != null)
-                {
-                    var valor = prop.GetValue(comercio);
-                    return valor?.ToString() ?? string.Empty;
-                }
-
-                prop = comercio.GetType().GetProperty("Id");
-                if (prop != null)
-                {
-                    var valor = prop.GetValue(comercio);
-                    return valor?.ToString() ?? string.Empty;
-                }
-
-                return string.Empty;
-            }
-            catch
-            {
-                return string.Empty;
             }
         }
     }

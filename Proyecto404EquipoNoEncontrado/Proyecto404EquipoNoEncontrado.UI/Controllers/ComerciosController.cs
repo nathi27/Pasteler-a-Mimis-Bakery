@@ -1,16 +1,16 @@
 ﻿using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.DetallesComercios;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.EditarComercios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.EditarComercios; 
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercioPorId;  
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.DetallesComercios;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComerciosB;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercios;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercioPorId; 
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ObtenerComercios;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
@@ -20,22 +20,25 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         private readonly IObtenerComerciosLN _obtenerComerciosLN;
         private readonly IAgregarComerciosLN _agregarComerciosLN;
         private readonly IEditarComerciosLN _editarComerciosLN;
+        private readonly IObtenerComercioPorIdLN _obtenerComercioPorIdLN; 
         private readonly IDetallesComerciosLN _detallesComerciosLN;
 
         public ComerciosController()
         {
             _obtenerComerciosLN = new ObtenerComerciosLN();
             _agregarComerciosLN = new AgregarComerciosLN();
-            _editarComerciosLN = new EditarComerciosB();
+            _editarComerciosLN = new EditarComercioLN();
+            _obtenerComercioPorIdLN = new ObtenerComercioPorIdLN();  
             _detallesComerciosLN = new DetallesComerciosLN();
         }
-//-----------------------------------------------------------------------------------------------------------------//
+
         // GET: Comercios
         public ActionResult Index()
         {
             List<ComercioDto> comercios = _obtenerComerciosLN.Obtener();
             return View(comercios);
         }
+
         public JsonResult ObtenerElComercio()
         {
             List<ComercioDto> comercios = _obtenerComerciosLN.Obtener();
@@ -76,8 +79,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             try
             {
-                // TODO: Add insert logic here
-
                 int cantidadDeDatosModificados = _agregarComerciosLN.Agregar(elComercioParaGuardar);
                 if (cantidadDeDatosModificados > 0)
                 {
@@ -98,7 +99,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             try
             {
-                ComercioDto elComercio = _editarComerciosLN.ObtenerPorId(id);
+                ComercioDto elComercio = _obtenerComercioPorIdLN.ObtenerPorId(id);  // ← Cambiado
 
                 if (elComercio == null)
                 {
@@ -135,7 +136,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _editarComerciosLN.Editar(comercioParaEditar);
+                    _editarComerciosLN.Editar(comercioParaEditar); 
                     TempData["Exito"] = "Comercio actualizado correctamente.";
                     return RedirectToAction("Index");
                 }
@@ -162,7 +163,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             try
             {
                 // TODO: Add delete logic here
-
                 return RedirectToAction("Index");
             }
             catch
