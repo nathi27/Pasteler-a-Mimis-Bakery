@@ -30,4 +30,4 @@ namespace Proyecto404EquipoNoEncontrado.UI.Models
             return new ApplicationDbContext();
         }
     }
-}
+} 
