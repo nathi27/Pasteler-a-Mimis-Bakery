@@ -152,16 +152,23 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             }
         }
 
+        private void CargarListaComercios()
+        {
+            var listaComercios = _obtenerComerciosLN.Obtener();
+
+            ViewBag.ListaComercios = new SelectList(
+                listaComercios,
+                "IdComercio",
+                "Nombre"
+            );
+        }
+
         //
         // GET: /Account/Register
         [AllowAnonymous]
         public ActionResult Register()
         {
-            // Obtener la lista de comercios activos para mostrarla en el DropDown
-            var listaComercios = _obtenerComerciosLN.Obtener();
-
-            // Crear un SelectList: Value = IdComercio, Text = Nombre del Comercio
-            ViewBag.ListaComercios = new SelectList(listaComercios, "IdComercio", "Nombre");
+            CargarListaComercios();
 
             return View();
         }
@@ -173,75 +180,118 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Register(RegisterViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                // 1. Crear usuario en Identity
-                var user = new ApplicationUser { UserName = model.Email, Email = model.Email };
-                var result = await UserManager.CreateAsync(user, model.Password);
-                if (result.Succeeded)
-                {
-                    // 2. Asignar el rol seleccionado
-                    await UserManager.AddToRoleAsync(user.Id, model.Role);
-
-                    // 3. Lógica según el rol
-                    if (model.Role == "Cajero")
-                    {
-                        // Verificar que exista en la tabla USUARIOS
-                        var usuarioExistente = _obtenerUsuarioPorCorreoLN.ObtenerPorCorreo(model.Email);
-                        if (usuarioExistente == null)
-                        {
-                            ModelState.AddModelError("", "El correo no está registrado como cajero. Contacte al administrador.");
-                            return View(model);
-                        }
-
-                        // Verificar que no tenga ya un IdNetUser
-                        if (usuarioExistente.IdNetUser != null)
-                        {
-                            ModelState.AddModelError("", "Este usuario ya se encuentra registrado en el sistema.");
-                            return View(model);
-                        }
-
-                        // Actualizar el campo IdNetUser
-                        usuarioExistente.IdNetUser = new Guid(user.Id);
-                        usuarioExistente.FechaDeModificacion = DateTime.Now;
-                        var resultadoEdicion = _editarUsuarioLN.EditarUsuario(usuarioExistente);
-                        if (!resultadoEdicion.EsValido)
-                        {
-                            ModelState.AddModelError("", "Error al actualizar el usuario: " + resultadoEdicion.MensajeDeValidacion);
-                            return View(model);
-                        }
-                    }
-                    else if (model.Role == "Administrador")
-                    {
-                        // Crear nuevo registro en USUARIOS
-                        var nuevoUsuario = new UsuarioDto
-                        {
-                            IdNetUser = new Guid(user.Id),
-                            Nombres = model.Nombres ?? "Nombre",
-                            PrimerApellido = model.PrimerApellido ?? "Apellido1",
-                            SegundoApellido = model.SegundoApellido ?? "Apellido2",
-                            Identificacion = model.Identificacion ?? "0000000000",
-                            CorreoElectronico = model.Email,
-                            IdComercio = model.IdComercio ?? 1,
-                            Estado = true
-                        };
-                        var resultadoAgregar = _agregarUsuarioLN.AgregarUsuario(nuevoUsuario);
-                        if (!resultadoAgregar.EsValido)
-                        {
-                            ModelState.AddModelError("", "Error al registrar usuario en la base de datos: " + resultadoAgregar.MensajeDeValidacion);
-                            return View(model);
-                        }
-                    }
-
-                    // 4. Iniciar sesión
-                    await SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
-                    return RedirectToAction("Index", "Home");
-                }
-                AddErrors(result);
+                CargarListaComercios();
+                return View(model);
             }
 
-            // Si llegamos aquí, algo falló, redisplay form
-            return View(model);
+            var user = new ApplicationUser
+            {
+                UserName = model.Email,
+                Email = model.Email
+            };
+
+            var result = await UserManager.CreateAsync(user, model.Password);
+
+            if (!result.Succeeded)
+            {
+                AddErrors(result);
+                CargarListaComercios();
+                return View(model);
+            }
+
+            var roleResult = await UserManager.AddToRoleAsync(user.Id, model.Role);
+
+            if (!roleResult.Succeeded)
+            {
+                AddErrors(roleResult);
+                CargarListaComercios();
+                return View(model);
+            }
+
+            if (model.Role == "Cajero")
+            {
+                var usuarioExistente =
+                    _obtenerUsuarioPorCorreoLN.ObtenerPorCorreo(model.Email);
+
+                if (usuarioExistente == null)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        "El correo no está registrado como cajero. Contacte al administrador."
+                    );
+
+                    CargarListaComercios();
+                    return View(model);
+                }
+
+                if (usuarioExistente.IdNetUser != null)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        "Este usuario ya se encuentra registrado en el sistema."
+                    );
+
+                    CargarListaComercios();
+                    return View(model);
+                }
+
+                usuarioExistente.IdNetUser = new Guid(user.Id);
+                usuarioExistente.FechaDeModificacion = DateTime.Now;
+
+                var resultadoEdicion =
+                    _editarUsuarioLN.EditarUsuario(usuarioExistente);
+
+                if (!resultadoEdicion.EsValido)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        "Error al actualizar el usuario: " +
+                        resultadoEdicion.MensajeDeValidacion
+                    );
+
+                    CargarListaComercios();
+                    return View(model);
+                }
+            }
+            else if (model.Role == "Administrador")
+            {
+                var nuevoUsuario = new UsuarioDto
+                {
+                    IdNetUser = new Guid(user.Id),
+                    Nombres = model.Nombres ?? "Nombre",
+                    PrimerApellido = model.PrimerApellido ?? "Apellido1",
+                    SegundoApellido = model.SegundoApellido ?? "Apellido2",
+                    Identificacion = model.Identificacion ?? "0000000000",
+                    CorreoElectronico = model.Email,
+                    IdComercio = model.IdComercio ?? 1,
+                    Estado = true
+                };
+
+                var resultadoAgregar =
+                    _agregarUsuarioLN.AgregarUsuario(nuevoUsuario);
+
+                if (!resultadoAgregar.EsValido)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        "Error al registrar usuario en la base de datos: " +
+                        resultadoAgregar.MensajeDeValidacion
+                    );
+
+                    CargarListaComercios();
+                    return View(model);
+                }
+            }
+
+            await SignInManager.SignInAsync(
+                user,
+                isPersistent: false,
+                rememberBrowser: false
+            );
+
+            return RedirectToAction("Index", "Home");
         }
 
         //
