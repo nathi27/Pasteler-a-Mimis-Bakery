@@ -11,6 +11,7 @@ using System.Web.Mvc;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 {
+    [Authorize(Roles = "Administrador")]
     public class ReporteMensualController : Controller
     {
         private readonly IObtenerReporteMensualLN _obtenerReportesMensualesLN;
