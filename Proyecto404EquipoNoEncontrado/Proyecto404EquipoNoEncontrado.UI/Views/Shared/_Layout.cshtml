@@ -7,6 +7,7 @@
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="~/Content/Datatable/dataTables.dataTables.min.css" rel="stylesheet" />
     <style>
         :root {
             --primary-color: #FFD700;
@@ -32,10 +33,10 @@
             transition: all 0.3s ease;
         }
 
-        .nav-link:hover {
-            color: var(--primary-color) !important;
-            transform: translateY(-2px);
-        }
+            .nav-link:hover {
+                color: var(--primary-color) !important;
+                transform: translateY(-2px);
+            }
 
         .body-content {
             min-height: calc(100vh - 200px);
@@ -56,9 +57,9 @@
             transition: transform 0.3s ease;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-        }
+            .card:hover {
+                transform: translateY(-5px);
+            }
     </style>
 </head>
 <body>
@@ -75,24 +76,22 @@
                     <li class="nav-item">
                         @Html.ActionLink("Inicio", "Index", "Home", null, new { @class = "nav-link" })
                     </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Comercios", "Index", "Comercios", null, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Cajas", "Index", "Cajas", new { idComercio = 1 }, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("SINPE", "Create", "Sinpes", null, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Reportes Mensuales", "Index", "ReporteMensual", null, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Bitácora", "Index", "Bitacora", null, new { @class = "nav-link" })
-                    </li>
-                    <li class="nav-item">
-                        @Html.ActionLink("Usuarios", "Index", "Usuarios", null, new { @class = "nav-link" })
-                    </li>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        if (User.IsInRole("Administrador"))
+                        {
+                            <li class="nav-item">@Html.ActionLink("Comercios", "Index", "Comercios", null, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Cajas", "Index", "Cajas", new { idComercio = 1 }, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("SINPE", "Create", "Sinpes", null, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Reportes Mensuales", "Index", "ReporteMensual", null, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Bitácora", "Index", "Bitacora", null, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Usuarios", "Index", "Usuarios", null, new { @class = "nav-link" })</li>
+                        }
+                        else if (User.IsInRole("Cajero"))
+                        {
+                            <li class="nav-item">@Html.ActionLink("Cajas", "Index", "Cajas", new { idComercio = 1 }, new { @class = "nav-link" })</li>
+                        }
+                    }
                 </ul>
                 @Html.Partial("_LoginPartial")
             </div>
@@ -114,6 +113,8 @@
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
-    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/Datatable/dataTables.min.js"></script>
+    <script src="~/Scripts/SweetAlert/sweetalert2@11.js"></script>
+    @RenderSection("scripts", required: false) 
 </body>
 </html>
