@@ -16,6 +16,7 @@ using System.Web.Mvc;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 {
+    [Authorize(Roles = "Administrador")]
     public class ConfiguracionComercioController : Controller
     {
         private readonly IObtenerConfiguracionPorIdComercioLN _obtenerConfiguracionPorIdComercioLN;
