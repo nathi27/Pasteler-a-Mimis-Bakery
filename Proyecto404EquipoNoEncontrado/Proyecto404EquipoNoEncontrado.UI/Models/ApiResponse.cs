@@ -1,4 +1,5 @@
-﻿namespace Proyecto404EquipoNoEncontrado.UI.Models
+﻿
+namespace Proyecto404EquipoNoEncontrado.UI.Models
 {
     public class ApiResponse<T>
     {

@@ -36,7 +36,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Filters
                 }
                 catch
                 {
-                    // Si falla el registro en bitácora, no interrumpe la respuesta (Sigue funcionando la bitacora)
+                    // Si falla el registro en bitácora, pero si falla no interrumpe la respuesta.
                 }
 
                 var response = new

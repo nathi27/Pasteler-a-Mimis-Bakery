@@ -233,6 +233,8 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\Api\SincronizarSinpeRequest.cs" />
+    <Compile Include="Controllers\Api\TestApiController.cs" />
     <Compile Include="Controllers\Api\TokenApiController.cs" />
     <Compile Include="Controllers\Api\SinpeApiController.cs" />
     <Compile Include="Controllers\BitacoraController.cs" />
