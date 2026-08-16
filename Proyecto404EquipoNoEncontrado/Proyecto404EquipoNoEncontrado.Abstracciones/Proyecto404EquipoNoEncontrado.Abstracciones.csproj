@@ -120,6 +120,7 @@
     <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\EditarComercios\ComercioEditDTO.cs" />
+    <Compile Include="ModelosParaUI\Comercios\ModeloResultadoOperacionUsuarioDto.cs" />
     <Compile Include="ModelosParaUI\ConfiguracionComercio\ConfiguracionComercioDto.cs" />
     <Compile Include="ModelosParaUI\General\ModeloDeValidacionDto.cs" />
     <Compile Include="ModelosParaUI\ReporteMensual\ReporteMensualDto.cs" />

@@ -2,11 +2,13 @@
 using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Bitacora.RegistrarBitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.AgregarComercios;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ExisteIdentificacionEnOtroComercio;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.AgregarComercios;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Bitacora.RegistrarBitacora;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ExisteIdentificacionEnOtroComercio;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.General.Fechas;
 using System;
 using System.Collections.Generic;
@@ -21,28 +23,42 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
         private readonly IAgregarComerciosAD _agregarComerciosAD;
         private readonly IFecha _fechas;
         private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
+        private readonly IExisteIdentificacionEnOtroComercioLN _existeIdentificacionEnOtroComercioLN;
 
         public AgregarComerciosLN()
         {
             _agregarComerciosAD = new AgregarComerciosAD();
             _fechas = new Fechas();
             _registrarBitacoraLN = new RegistrarBitacoraLN();
+            _existeIdentificacionEnOtroComercioLN = new ExisteIdentificacionEnOtroComercioLN();
         }
 
-        public int Agregar(ComercioDto elComercioParaGuardar)
+        public ModeloResultadoOperacionComercioDto Agregar(ComercioDto elComercioParaGuardar)
         {
-            if (_agregarComerciosAD.ExisteComercio(elComercioParaGuardar.Identificacion))
-            {
-                throw new Exception("Ya existe un comercio registrado con esa identificación.");
-            }
-
             try
             {
+                if (_existeIdentificacionEnOtroComercioLN.ExisteIdentificacionEnOtroComercio(elComercioParaGuardar.Identificacion))
+                {
+                    return new ModeloResultadoOperacionComercioDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "La identificación ya existe en otro comercio.",
+                        Id = 0,
+                        RegistrosAfectados = 0
+                    };
+                }
+
                 elComercioParaGuardar.FechaDeRegistro = _fechas.ObtenerFechaActual();
                 elComercioParaGuardar.Estado = ObtenerElEstado();
                 elComercioParaGuardar.FechaDeModificacion = null;
 
-                int cantidadDeDatosAfectados = _agregarComerciosAD.Agregar(elComercioParaGuardar);
+                ModeloResultadoOperacionComercioDto validacionAgregarComercio = new ModeloResultadoOperacionComercioDto
+                {
+                    EsValido = true,
+                    MensajeDeValidacion = "El comercio se agregó correctamente.",
+                    Id = _agregarComerciosAD.Agregar(elComercioParaGuardar),
+                    RegistrosAfectados = 1
+                };
 
                 string datosJson = JsonConvert.SerializeObject(elComercioParaGuardar);
 
@@ -51,11 +67,11 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
                     TablaDeEvento = "Comercios",
                     TipoDeEvento = "Registrar",
                     DescripcionDeEvento = "Se registró un comercio",
-                    DatosAnteriores = datosJson,
-                    DatosPosteriores = null
+                    DatosAnteriores = null,
+                    DatosPosteriores = datosJson
                 });
 
-                return cantidadDeDatosAfectados;
+                return validacionAgregarComercio;
             }
             catch (Exception ex)
             {
@@ -64,7 +80,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
                     TablaDeEvento = "Comercios",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
-                    StackTrace = "",
+                    StackTrace = ex.StackTrace,
                     DatosAnteriores = null,
                     DatosPosteriores = null
                 });

@@ -79,12 +79,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             try
             {
-                int cantidadDeDatosModificados = _agregarComerciosLN.Agregar(elComercioParaGuardar);
-                if (cantidadDeDatosModificados > 0)
+                ModeloResultadoOperacionComercioDto validacionRegistrarComercio = _agregarComerciosLN.Agregar(elComercioParaGuardar);
+                if (validacionRegistrarComercio.Id > 0)
                 {
-                    TempData["Exito"] = "El comercio se ha registrado correctamente.";
+                    TempData["Exito"] = validacionRegistrarComercio.MensajeDeValidacion;
                     return RedirectToAction("Index");
                 }
+                TempData["Error"] = validacionRegistrarComercio.MensajeDeValidacion;
                 return View(elComercioParaGuardar);
             }
             catch (Exception ex)

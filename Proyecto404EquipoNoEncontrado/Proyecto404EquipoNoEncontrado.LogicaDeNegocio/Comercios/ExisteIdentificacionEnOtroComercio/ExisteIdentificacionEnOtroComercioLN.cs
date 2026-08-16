@@ -22,15 +22,17 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ExisteIdentifi
             _existeIdentificacionAD = new ExisteIdentificacionEnOtroComercioAD();
         }
 
-        public bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio)
+        public bool ExisteIdentificacionEnOtroComercio(string identificacion, int? idComercio = null)
         {
             if (string.IsNullOrWhiteSpace(identificacion))
                 throw new ArgumentException("La identificación no puede estar vacía.");
 
-            if (idComercio <= 0)
+            if (idComercio.HasValue && idComercio <= 0)
                 throw new ArgumentException("El ID del comercio debe ser mayor a cero.");
 
-            return _existeIdentificacionAD.ExisteIdentificacionEnOtroComercio(identificacion, idComercio);
+            return _existeIdentificacionAD.ExisteIdentificacionEnOtroComercio(
+                identificacion,
+                idComercio);
         }
     }
 }
