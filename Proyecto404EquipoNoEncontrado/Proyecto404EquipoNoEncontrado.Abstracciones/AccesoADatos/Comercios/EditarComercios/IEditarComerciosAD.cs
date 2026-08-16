@@ -4,6 +4,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.Edi
 {
     public interface IEditarComerciosAD
     {
-        void Editar(ComercioEditDTO comercioParaEditar);
+        int Editar(ComercioDto comercioParaEditar);
     }
 }

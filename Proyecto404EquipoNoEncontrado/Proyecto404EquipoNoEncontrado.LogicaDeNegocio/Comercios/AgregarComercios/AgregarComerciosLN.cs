@@ -60,6 +60,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
                     RegistrosAfectados = 1
                 };
 
+                elComercioParaGuardar.IdComercio = validacionAgregarComercio.Id;
                 string datosJson = JsonConvert.SerializeObject(elComercioParaGuardar);
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto

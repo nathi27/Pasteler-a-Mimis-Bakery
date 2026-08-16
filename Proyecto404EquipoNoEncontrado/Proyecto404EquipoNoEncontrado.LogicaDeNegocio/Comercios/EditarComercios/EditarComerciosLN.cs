@@ -33,7 +33,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
             _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
-        public void Editar(ComercioEditDTO comercioParaEditar)
+        public ModeloResultadoOperacionComercioDto Editar(ComercioDto comercioParaEditar)
         {
             try
             {
@@ -41,33 +41,39 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
 
                 if (comercioExistente == null)
                 {
-                    throw new Exception("El comercio no existe, por favor verifique la información.");
+                    return new ModeloResultadoOperacionComercioDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "El ID de comercio no existe.",
+                        Id = comercioParaEditar.IdComercio,
+                        RegistrosAfectados = 0
+                    };
                 }
 
                 string datosAntes = JsonConvert.SerializeObject(comercioExistente);
 
                 if (_existeIdentificacionAD.ExisteIdentificacionEnOtroComercio(
-                    comercioExistente.Identificacion,
+                    comercioParaEditar.Identificacion,
                     comercioParaEditar.IdComercio))
                 {
-                    throw new Exception("Ya existe otro comercio con esta identificación.");
+                    return new ModeloResultadoOperacionComercioDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "La Identificación ya existe en otro comercio.",
+                        Id = comercioParaEditar.IdComercio,
+                        RegistrosAfectados = 0
+                    };
                 }
-
-                if (string.IsNullOrWhiteSpace(comercioParaEditar.Nombre))
-                    throw new Exception("El nombre es obligatorio.");
-
-                if (string.IsNullOrWhiteSpace(comercioParaEditar.Telefono))
-                    throw new Exception("El teléfono es obligatorio.");
-
-                if (string.IsNullOrWhiteSpace(comercioParaEditar.CorreoElectronico))
-                    throw new Exception("El correo electrónico es obligatorio.");
-
-                if (string.IsNullOrWhiteSpace(comercioParaEditar.Direccion))
-                    throw new Exception("La dirección es obligatoria.");
 
                 comercioParaEditar.FechaDeModificacion = _fechas.ObtenerFechaActual();
 
-                _editarComercioAD.Editar(comercioParaEditar); 
+                ModeloResultadoOperacionComercioDto validacionEditarComercio = new ModeloResultadoOperacionComercioDto
+                {
+                    EsValido=true,
+                    MensajeDeValidacion = "Comercio editado correctamente.",
+                    Id = comercioParaEditar.IdComercio,
+                    RegistrosAfectados = _editarComercioAD.Editar(comercioParaEditar)
+                };
 
                 string datosDespues = JsonConvert.SerializeObject(comercioParaEditar);
 
@@ -79,6 +85,8 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
                     DatosAnteriores = datosAntes,
                     DatosPosteriores = datosDespues
                 });
+
+                return validacionEditarComercio;
             }
             catch (Exception ex)
             {
@@ -87,7 +95,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
                     TablaDeEvento = "Comercios",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
-                    StackTrace = "",
+                    StackTrace = ex.StackTrace,
                     DatosAnteriores = null,
                     DatosPosteriores = null
                 });
