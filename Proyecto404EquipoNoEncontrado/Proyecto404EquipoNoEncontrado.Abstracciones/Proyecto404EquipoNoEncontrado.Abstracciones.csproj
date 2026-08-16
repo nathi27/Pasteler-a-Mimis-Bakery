@@ -60,7 +60,6 @@
     <Compile Include="AccesoADatos\Cajas\RegistrarCajas\IRegistrarCajasAD.cs" />
     <Compile Include="AccesoADatos\Comercios\AgregarComercios\IAgregarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\DetallesComercio\IDetallesComerciosAD.cs" />
-    <Compile Include="AccesoADatos\Comercios\EditarComercios\EditarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\EditarComercios\IEditarComerciosAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ExisteIdentificacionEnOtroComercio\IExisteIdentificacionEnOtroComercioAD.cs" />
     <Compile Include="AccesoADatos\Comercios\ObtenerComercioPorId\Contexto.cs" />
@@ -119,7 +118,6 @@
     <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
     <Compile Include="ModelosParaUI\Cajas\CajaDto.cs" />
     <Compile Include="ModelosParaUI\Comercios\ComercioDto.cs" />
-    <Compile Include="ModelosParaUI\Comercios\EditarComercios\ComercioEditDTO.cs" />
     <Compile Include="ModelosParaUI\Comercios\ModeloResultadoOperacionUsuarioDto.cs" />
     <Compile Include="ModelosParaUI\ConfiguracionComercio\ConfiguracionComercioDto.cs" />
     <Compile Include="ModelosParaUI\General\ModeloDeValidacionDto.cs" />

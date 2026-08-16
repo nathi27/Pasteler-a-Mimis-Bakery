@@ -81,7 +81,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             try
             {
                 ModeloResultadoOperacionComercioDto validacionRegistrarComercio = _agregarComerciosLN.Agregar(elComercioParaGuardar);
-                if (validacionRegistrarComercio.Id > 0)
+                if (validacionRegistrarComercio.EsValido)
                 {
                     TempData["Exito"] = validacionRegistrarComercio.MensajeDeValidacion;
                     return RedirectToAction("Index");
@@ -101,24 +101,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             try
             {
-                ComercioDto elComercio = _obtenerComercioPorIdLN.ObtenerPorId(id);  // ← Cambiado
+                ComercioDto comercioParaEditar = _obtenerComercioPorIdLN.ObtenerPorId(id);  // ← Cambiado
 
-                if (elComercio == null)
+                if (comercioParaEditar == null)
                 {
                     TempData["Error"] = "El comercio no existe, por favor ingrese el comercio de nuevo.";
                     return RedirectToAction("Index");
                 }
-
-                ComercioEditDTO comercioParaEditar = new ComercioEditDTO
-                {
-                    IdComercio = elComercio.IdComercio,
-                    Nombre = elComercio.Nombre,
-                    TipoDeComercio = elComercio.TipoDeComercio,
-                    Telefono = elComercio.Telefono,
-                    CorreoElectronico = elComercio.CorreoElectronico,
-                    Direccion = elComercio.Direccion,
-                    Estado = elComercio.Estado
-                };
 
                 return View(comercioParaEditar);
             }
@@ -132,14 +121,21 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         // POST: Comercios/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(ComercioEditDTO comercioParaEditar)
+        public ActionResult Edit(ComercioDto comercioParaEditar)
         {
             try
             {
                 if (ModelState.IsValid)
                 {
-                    _editarComerciosLN.Editar(comercioParaEditar); 
-                    TempData["Exito"] = "Comercio actualizado correctamente.";
+                    ModeloResultadoOperacionComercioDto validacionEditarComercio = _editarComerciosLN.Editar(comercioParaEditar); 
+
+                    if (!validacionEditarComercio.EsValido)
+                    {
+                        ViewBag.Error = validacionEditarComercio.MensajeDeValidacion;
+                        return View(comercioParaEditar);
+                    }
+
+                    TempData["Exito"] = validacionEditarComercio.MensajeDeValidacion;
                     return RedirectToAction("Index");
                 }
 

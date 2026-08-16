@@ -13,7 +13,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercio
             _contexto = new Contexto();
         }
 
-        public void Editar(ComercioEditDTO comercioParaEditar)
+        public int Editar(ComercioDto comercioParaEditar)
         {
             ComercioEntidad comercioEnDb = _contexto.Comercios.Find(comercioParaEditar.IdComercio);
 
@@ -26,8 +26,12 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.EditarComercio
                 comercioEnDb.Direccion = comercioParaEditar.Direccion;
                 comercioEnDb.FechaDeModificacion = comercioParaEditar.FechaDeModificacion;
                 comercioEnDb.Estado = comercioParaEditar.Estado;
-
-                _contexto.SaveChanges();
+                int cantidadRegistrosEditados = _contexto.SaveChanges();
+                return cantidadRegistrosEditados;
+            }
+            else 
+            {
+                return 0;
             }
         }
     }
