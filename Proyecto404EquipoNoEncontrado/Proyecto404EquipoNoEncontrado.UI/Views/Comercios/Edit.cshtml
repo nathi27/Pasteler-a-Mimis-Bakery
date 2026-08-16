@@ -1,4 +1,4 @@
-﻿@model Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios.ComercioEditDTO
+﻿@model Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Comercios.ComercioDto
 
 @{
     ViewBag.Title = "Editar Comercio";
@@ -14,6 +14,7 @@
         <hr />
         @Html.ValidationSummary(true, "", new { @class = "text-danger" })
         @Html.HiddenFor(model => model.IdComercio)
+        @Html.HiddenFor(model => model.Identificacion)
 
         @if (TempData["Exito"] != null)
         {

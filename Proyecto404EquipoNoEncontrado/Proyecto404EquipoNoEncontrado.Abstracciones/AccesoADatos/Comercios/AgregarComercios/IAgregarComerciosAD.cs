@@ -10,6 +10,5 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.Agr
     public interface IAgregarComerciosAD
     {
         int Agregar(ComercioDto elComercioParaGuardar);
-        bool ExisteComercio(string identificacion);
     }
 }

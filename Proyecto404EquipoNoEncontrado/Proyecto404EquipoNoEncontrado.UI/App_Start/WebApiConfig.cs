@@ -1,9 +1,6 @@
-﻿using Proyecto404EquipoNoEncontrado.UI.Filters;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.Http;
+﻿using System.Web.Http;
 using Microsoft.Owin.Security.OAuth;
+using Proyecto404EquipoNoEncontrado.UI.Filters;
 
 namespace Proyecto404EquipoNoEncontrado.UI
 {
@@ -14,6 +11,8 @@ namespace Proyecto404EquipoNoEncontrado.UI
             // Deshabilitar autenticación por defecto y usar Bearer
             config.SuppressDefaultHostAuthentication();
             config.Filters.Add(new HostAuthenticationFilter("Bearer"));
+
+            config.Filters.Add(new ApiExceptionFilterAttribute());
 
             // Rutas de Web API
             config.MapHttpAttributeRoutes();

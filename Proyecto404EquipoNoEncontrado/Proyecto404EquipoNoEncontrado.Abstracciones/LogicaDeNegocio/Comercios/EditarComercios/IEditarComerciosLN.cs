@@ -10,6 +10,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.
 {
     public interface IEditarComerciosLN
     {
-        void Editar(ComercioEditDTO comercioParaEditar);
+        ModeloResultadoOperacionComercioDto Editar(ComercioDto comercioParaEditar);
     }
 }

@@ -2,10 +2,6 @@
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Bitacora;
 using Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Bitacora.RegistrarBitacora
 {
@@ -17,7 +13,6 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Bitacora.RegistrarBitacora
         {
             _contexto = new Contexto();
         }
-
         public int Registrar(BitacoraDto bitacora)
         {
             BitacoraEntidad bitacoraEntidad = MapearADominio(bitacora);
@@ -25,21 +20,18 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Bitacora.RegistrarBitacora
             int cantidadRegistrosAfectados = _contexto.SaveChanges();
             return cantidadRegistrosAfectados;
         }
-
         private BitacoraEntidad MapearADominio(BitacoraDto bitacora)
         {
             return new BitacoraEntidad
             {
-                IdEvento = bitacora.IdEvento,
-                TablaDeEvento = bitacora.TablaDeEvento,
-                TipoDeEvento = bitacora.TipoDeEvento,
+                TablaDeEvento = bitacora.TablaDeEvento ?? "General",
+                TipoDeEvento = bitacora.TipoDeEvento ?? "Evento",
                 FechaDeEvento = bitacora.FechaDeEvento,
-                DescripcionDeEvento = bitacora.DescripcionDeEvento,
-                StackTrace = bitacora.StackTrace,
+                DescripcionDeEvento = bitacora.DescripcionDeEvento ?? "Sin descripción",
+                StackTrace = bitacora.StackTrace ?? "Sin stack trace",
                 DatosAnteriores = bitacora.DatosAnteriores,
                 DatosPosteriores = bitacora.DatosPosteriores
             };
         }
-
     }
 }
