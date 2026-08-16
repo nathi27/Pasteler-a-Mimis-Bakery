@@ -233,6 +233,8 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\Api\SincronizarSinpeRequest.cs" />
+    <Compile Include="Controllers\Api\TestApiController.cs" />
     <Compile Include="Controllers\Api\TokenApiController.cs" />
     <Compile Include="Controllers\Api\SinpeApiController.cs" />
     <Compile Include="Controllers\BitacoraController.cs" />
@@ -253,9 +255,12 @@
     <Compile Include="Helpers\ITokenHelper.cs" />
     <Compile Include="Helpers\TokenHelper.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\ApiResponse.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\SinpeConsultaDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\SinpeService.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>

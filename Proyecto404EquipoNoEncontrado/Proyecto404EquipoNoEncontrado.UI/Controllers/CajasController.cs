@@ -20,6 +20,7 @@ using System.Web.Mvc;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 {
+    [Authorize(Roles = "Administrador,Cajero")]
     public class CajasController : Controller
     {
 
