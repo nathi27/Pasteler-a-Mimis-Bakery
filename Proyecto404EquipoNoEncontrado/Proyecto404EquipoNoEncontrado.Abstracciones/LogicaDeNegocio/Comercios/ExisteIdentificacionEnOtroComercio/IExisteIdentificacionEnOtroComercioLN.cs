@@ -8,6 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.
 {
     public interface IExisteIdentificacionEnOtroComercioLN
     {
-        bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio);
+        bool ExisteIdentificacionEnOtroComercio(string identificacion, int? idComercio = null);
     }
 }

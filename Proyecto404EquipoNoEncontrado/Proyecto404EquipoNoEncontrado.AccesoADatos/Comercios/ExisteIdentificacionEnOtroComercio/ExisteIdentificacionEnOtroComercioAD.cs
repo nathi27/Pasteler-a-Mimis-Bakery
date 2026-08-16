@@ -20,7 +20,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ExisteIdentificac
             _contexto = new Contexto();
         }
 
-        public bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio)
+        public bool ExisteIdentificacionEnOtroComercio(string identificacion, int? idComercio = null)
         {
             bool existe = _contexto.Comercios.Any(c => c.Identificacion == identificacion && c.IdComercio != idComercio);
             return existe;
