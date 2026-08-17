@@ -12,10 +12,13 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Cajas
         public int IdCaja { get; set; }
         public int IdComercio { get; set; }
         [Display(Name = "Nombre")]
+        [Required(ErrorMessage = "El nombre de la caja es obligatorio.")]
         public string Nombre { get; set; }
         [Display(Name = "Descripción")]
+        [Required(ErrorMessage = "La descripción de la caja es obligatoria.")]
         public string Descripcion { get; set; }
         [Display(Name = "Teléfono SINPE")]
+        [Required(ErrorMessage = "El teléfono SINPE de la caja es obligatorio.")]
         public string TelefonoSINPE { get; set; }
         [Display(Name = "Fecha de registro")]
         public DateTime FechaDeRegistro { get; set; }

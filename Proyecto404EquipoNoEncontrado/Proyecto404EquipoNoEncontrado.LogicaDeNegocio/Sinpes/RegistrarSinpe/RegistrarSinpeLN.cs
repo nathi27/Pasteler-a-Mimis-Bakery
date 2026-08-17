@@ -34,7 +34,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.RegistrarSinpe
             _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
-        public int RegistrarSinpe(SinpeDto sinpeParaGuardar)
+        public ModeloResultadoOperacionSinpeDto RegistrarSinpe(SinpeDto sinpeParaGuardar)
         {
             try
             {
@@ -42,36 +42,58 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.RegistrarSinpe
                     _obtenerCajaConTelefonoAD.Obtener(sinpeParaGuardar.TelefonoDestinatario);
 
                 if (cajaAsociadaATelefono == null)
-                    throw new Exception("El teléfono no está asociado a ninguna caja.");
+                {
+                    return new ModeloResultadoOperacionSinpeDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "No se encontró una caja asociada al teléfono proporcionado.",
+                        Id = 0,
+                        RegistrosAfectados = 0
+                    };
+                }
 
                 if (!cajaAsociadaATelefono.Estado)
-                    throw new Exception("La caja está inactiva.");
+                {
+                    return new ModeloResultadoOperacionSinpeDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "La caja asociada al teléfono proporcionado está inactiva.",
+                        Id = 0,
+                        RegistrosAfectados = 0
+                    };
+                }
 
                 sinpeParaGuardar.FechaDeRegistro = _fecha.ObtenerFechaActual();
                 sinpeParaGuardar.Estado = ObtenerEstado();
                 sinpeParaGuardar.NombreDestinatario = cajaAsociadaATelefono.Nombre;
 
-                int cantidadRegistrosAfectados =
-                    _registrarSinpeAD.RegistrarSinpe(sinpeParaGuardar);
+                ModeloResultadoOperacionSinpeDto validacionRegistrarSinpe = new ModeloResultadoOperacionSinpeDto
+                {
+                    EsValido = true,
+                    MensajeDeValidacion = "Registro de SINPE exitoso.",
+                    Id = _registrarSinpeAD.RegistrarSinpe(sinpeParaGuardar),
+                    RegistrosAfectados = 1
+                };
 
+                sinpeParaGuardar.IdSinpe = validacionRegistrarSinpe.Id;
                 string datosJson = JsonConvert.SerializeObject(sinpeParaGuardar);
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Sinpe",
+                    TablaDeEvento = "SINPE",
                     TipoDeEvento = "Registrar",
                     DescripcionDeEvento = "Se registró un pago SINPE",
-                    DatosAnteriores = datosJson,
-                    DatosPosteriores = null
+                    DatosAnteriores = null,
+                    DatosPosteriores = datosJson
                 });
 
-                return cantidadRegistrosAfectados;
+                return validacionRegistrarSinpe;
             }
             catch (Exception ex)
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Sinpe",
+                    TablaDeEvento = "SINPE",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,
@@ -79,7 +101,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.RegistrarSinpe
                     DatosPosteriores = null
                 });
 
-                throw new Exception("Error al registrar sinpe: " + ex.Message);
+                throw;
             }
         }
 

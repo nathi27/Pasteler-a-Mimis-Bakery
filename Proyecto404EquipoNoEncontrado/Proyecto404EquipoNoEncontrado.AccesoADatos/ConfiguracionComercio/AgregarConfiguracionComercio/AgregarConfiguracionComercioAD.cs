@@ -22,8 +22,9 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.ConfiguracionComercio.Agreg
         {
             ConfiguracionComercioEntidad configuracionComercioEntidad = MapearADominio(configuracionComercioParaGuardar);
             _contexto.ConfiguracionComercios.Add(configuracionComercioEntidad);
-            int cantidadRegistrosAfectados = _contexto.SaveChanges();
-            return cantidadRegistrosAfectados;
+            _contexto.SaveChanges();
+            int idConfiguracionComercioAgregada = configuracionComercioEntidad.IdConfiguracion;
+            return idConfiguracionComercioAgregada;
         }
 
         private ConfiguracionComercioEntidad MapearADominio(ConfiguracionComercioDto configuracionComercioParaGuardar)

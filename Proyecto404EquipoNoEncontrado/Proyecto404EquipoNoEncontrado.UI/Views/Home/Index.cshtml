@@ -10,90 +10,86 @@
     <p class="text-muted">Banco Los Patitos - Innovación en servicios financieros</p>
 </div>
 
-<div class="row g-4 mb-5">
-    <div class="col-md-4">
-        <div class="card h-100 text-center p-4">
-            <div class="card-body">
-                <i class="bi bi-shop display-1 text-primary mb-3"></i>
-                <h3 class="card-title">Comercios</h3>
-                <p class="card-text">Administre los comercios afiliados al sistema SINPE Empresarial.</p>
-                <a href="@Url.Action("Index", "Comercios")" class="btn btn-primary">
-                    <i class="bi bi-arrow-right-circle"></i> Ir a Comercios
-                </a>
+@if (User.IsInRole("Administrador"))
+{
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-shop display-1 text-primary mb-3"></i>
+                    <h3 class="card-title">Comercios</h3>
+                    <p class="card-text">Administre los comercios afiliados al sistema SINPE Empresarial.</p>
+                    <a href="@Url.Action("Index", "Comercios")" class="btn btn-primary">
+                        <i class="bi bi-arrow-right-circle"></i> Ir a Comercios
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-phone-fill display-1 text-warning mb-3"></i>
+                    <h3 class="card-title">SINPE</h3>
+                    <p class="card-text">Registre y consulte transacciones SINPE en tiempo real.</p>
+                    <a href="@Url.Action("Create", "Sinpes")" class="btn btn-warning">
+                        <i class="bi bi-arrow-right-circle"></i> Registrar SINPE
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-4">
-        <div class="card h-100 text-center p-4">
-            <div class="card-body">
-                <i class="bi bi-cash-stack display-1 text-success mb-3"></i>
-                <h3 class="card-title">Cajas</h3>
-                <p class="card-text">Gestione las cajas registradoras y puntos de venta de los comercios.</p>
-                <a href="@Url.Action("Index", "Cajas", new { idComercio = 1 })" class="btn btn-success">
-                    <i class="bi bi-arrow-right-circle"></i> Ir a Cajas
-                </a>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-bar-chart-fill display-1 text-info mb-3"></i>
+                    <h3 class="card-title">Reportes</h3>
+                    <p class="card-text">Consulte reportes mensuales de transacciones y estadísticas.</p>
+                    <a href="@Url.Action("Index", "ReporteMensual")" class="btn btn-info">
+                        <i class="bi bi-arrow-right-circle"></i> Ver Reportes
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card h-100 text-center p-4">
-            <div class="card-body">
-                <i class="bi bi-phone-fill display-1 text-warning mb-3"></i>
-                <h3 class="card-title">SINPE</h3>
-                <p class="card-text">Registre y consulte transacciones SINPE en tiempo real.</p>
-                <a href="@Url.Action("Create", "Sinpes")" class="btn btn-warning">
-                    <i class="bi bi-arrow-right-circle"></i> Registrar SINPE
-                </a>
+        <div class="col-md-6">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-journal-text display-1 text-secondary mb-3"></i>
+                    <h3 class="card-title">Bitácora</h3>
+                    <p class="card-text">Revise el registro de eventos y auditoría del sistema.</p>
+                    <a href="@Url.Action("Index", "Bitacora")" class="btn btn-secondary">
+                        <i class="bi bi-arrow-right-circle"></i> Ver Bitácora
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-</div>
+}
 
-<div class="row g-4">
-    <div class="col-md-4">
-        <div class="card h-100 text-center p-4">
-            <div class="card-body">
-                <i class="bi bi-bar-chart-fill display-1 text-info mb-3"></i>
-                <h3 class="card-title">Reportes</h3>
-                <p class="card-text">Consulte reportes mensuales de transacciones y estadísticas.</p>
-                <a href="@Url.Action("Index", "ReporteMensual")" class="btn btn-info">
-                    <i class="bi bi-arrow-right-circle"></i> Ver Reportes
-                </a>
+else if (User.IsInRole("Cajero"))
+{
+    <div class="d-flex justify-content-center">
+        <div class="col-md-6">
+            <div class="card h-100 text-center p-4">
+                <div class="card-body">
+                    <i class="bi bi-cash-stack display-1 text-success mb-3"></i>
+                    <h3 class="card-title">Cajas</h3>
+                    <p class="card-text">Gestione las cajas registradoras y puntos de venta de los comercios.</p>
+                    <a href="@Url.Action("Index", "Cajas", new { idComercio = ViewBag.IdComercio })" class="btn btn-success">
+                        <i class="bi bi-arrow-right-circle"></i> Ir a Cajas
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 text-center p-4">
-            <div class="card-body">
-                <i class="bi bi-journal-text display-1 text-secondary mb-3"></i>
-                <h3 class="card-title">Bitácora</h3>
-                <p class="card-text">Revise el registro de eventos y auditoría del sistema.</p>
-                <a href="@Url.Action("Index", "Bitacora")" class="btn btn-secondary">
-                    <i class="bi bi-arrow-right-circle"></i> Ver Bitácora
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 text-center p-4">
-            <div class="card-body">
-                <i class="bi bi-people-fill display-1 text-danger mb-3"></i>
-                <h3 class="card-title">Usuarios</h3>
-                <p class="card-text">Administre los usuarios del sistema y sus permisos.</p>
-                <a href="@Url.Action("Index", "Usuarios")" class="btn btn-danger">
-                    <i class="bi bi-arrow-right-circle"></i> Gestionar Usuarios
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
+}
 
 <div class="alert alert-info mt-5 text-center" role="alert">
     <i class="bi bi-info-circle-fill"></i>
     <strong>Bienvenido al Sistema SINPE Empresarial</strong><br />
     Utilice el menú superior para navegar entre los diferentes módulos del sistema.
 </div>
+

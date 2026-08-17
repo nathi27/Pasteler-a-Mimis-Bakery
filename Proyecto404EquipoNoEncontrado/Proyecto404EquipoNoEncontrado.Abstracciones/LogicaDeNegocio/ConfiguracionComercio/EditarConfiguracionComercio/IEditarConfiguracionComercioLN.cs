@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Configurac
 {
     public interface IEditarConfiguracionComercioLN
     {
-        int Editar(ConfiguracionComercioDto configuracionComercioParaEditar);
+        ModeloResultadoOperacionConfiguracionComercioDto Editar(ConfiguracionComercioDto configuracionComercioParaEditar);
     }
 }

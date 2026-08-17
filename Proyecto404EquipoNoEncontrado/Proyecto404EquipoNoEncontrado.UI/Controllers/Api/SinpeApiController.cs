@@ -41,32 +41,14 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers.Api
                     return BadRequest("Los datos del SINPE no pueden estar vacíos.");
                 }
 
-                if (string.IsNullOrWhiteSpace(sinpeEntrante.TelefonoDestinatario))
-                {
-                    return BadRequest("El teléfono destinatario es obligatorio.");
-                }
+                ModeloResultadoOperacionSinpeDto validacionRegistrarSinpe =
+                    _registrarSinpeLN.RegistrarSinpe(sinpeEntrante);
 
-                if (sinpeEntrante.Monto <= 0)
-                {
-                    return BadRequest("El monto debe ser mayor a cero.");
-                }
-
-                int idSinpeRegistrado = _registrarSinpeLN.RegistrarSinpe(sinpeEntrante);
-
-                return Ok(new
-                {
-                    EsValido = true,
-                    Mensaje = "SINPE recibido y registrado exitosamente.",
-                    IdSinpe = idSinpeRegistrado
-                });
+                return Ok(validacionRegistrarSinpe);
             }
             catch (Exception ex)
             {
-                return Ok(new
-                {
-                    EsValido = false,
-                    Mensaje = $"Error al recibir el SINPE: {ex.Message}"
-                });
+                return InternalServerError(ex);
             }
         }
 

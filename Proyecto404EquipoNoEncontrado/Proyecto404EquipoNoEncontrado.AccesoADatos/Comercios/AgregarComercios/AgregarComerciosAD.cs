@@ -18,22 +18,17 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.AgregarComercios
             elContexto = new Contexto();
         }
 
-        public bool ExisteComercio(string identificacion)
-        {
-            return elContexto.Comercios.Any(x => x.Identificacion == identificacion);
-        }
-
         public int Agregar(ComercioDto elComercioParaGuardar)
         {
             ComercioEntidad comercioEntidad =
                 ConvertirADominio(elComercioParaGuardar);
 
             elContexto.Comercios.Add(comercioEntidad);
+            elContexto.SaveChanges();
 
-            int cantidadDeRegistrosAfectados =
-                elContexto.SaveChanges();
+            int idDelComercioAgregado = comercioEntidad.IdComercio;
 
-            return cantidadDeRegistrosAfectados;
+            return idDelComercioAgregado;
         }
 
         private ComercioEntidad ConvertirADominio(ComercioDto comercioDto)

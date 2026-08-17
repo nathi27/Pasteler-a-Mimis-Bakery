@@ -15,6 +15,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.General.Fechas;
+using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.General.Fechas;
 
 
 namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
@@ -26,6 +28,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
         private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
         private readonly IExisteTelefonoActivoLN _existeTelefonoActivoLN;
         private readonly IExisteNombreEnComercioLN _existeNombreEnComercioLN;
+        private readonly IFecha _fecha;
 
         public RegistrarCajasLN()
         {
@@ -33,9 +36,10 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
             _registrarBitacoraLN = new RegistrarBitacoraLN();
             _existeTelefonoActivoLN = new ExisteTelefonoActivoLN();
             _existeNombreEnComercioLN = new ExisteNombreEnComercioLN();
+            _fecha = new Fechas();
         }
 
-        public int Agregar(CajaDto laCajaParaGuardar)
+        public ModeloResultadoOperacionCajaDto Agregar(CajaDto laCajaParaGuardar)
         {
             try
             {
@@ -43,39 +47,58 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
                     laCajaParaGuardar.Nombre,
                     laCajaParaGuardar.IdComercio))
                 {
-                    throw new Exception("El nombre de la caja ya está en uso en este comercio.");
+                    return new ModeloResultadoOperacionCajaDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "El nombre de la caja ya está en uso en este comercio.",
+                        Id = 0,
+                        RegistrosAfectados = 0
+                    };
                 }
 
                 if (_existeTelefonoActivoLN.ExisteTelefonoActivo(
                     laCajaParaGuardar.TelefonoSINPE))
                 {
-                    throw new Exception("El teléfono SINPE ya está en uso por otra caja activa.");
+                    return new ModeloResultadoOperacionCajaDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "El teléfono SINPE ya está en uso por otra caja.",
+                        Id = 0,
+                        RegistrosAfectados = 0
+                    };
                 }
 
-                laCajaParaGuardar.FechaDeRegistro = DateTime.Now;
+                laCajaParaGuardar.FechaDeRegistro = _fecha.ObtenerFechaActual();
                 laCajaParaGuardar.FechaDeModificacion = null;
                 laCajaParaGuardar.Estado = true;
 
-                int idCajaRegistrada = _registrarCajasAD.Agregar(laCajaParaGuardar);
+                ModeloResultadoOperacionCajaDto validacionRegistrarCaja = new ModeloResultadoOperacionCajaDto
+                {
+                    EsValido = true,
+                    MensajeDeValidacion = "Caja registrada exitosamente.",
+                    Id = _registrarCajasAD.Agregar(laCajaParaGuardar),
+                    RegistrosAfectados = 1
+                };
 
+                laCajaParaGuardar.IdCaja = validacionRegistrarCaja.Id;
                 string datosJson = JsonConvert.SerializeObject(laCajaParaGuardar);
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Cajas",
+                    TablaDeEvento = "CAJAS",
                     TipoDeEvento = "Registrar",
                     DescripcionDeEvento = "Se registró una nueva caja",
-                    DatosAnteriores = datosJson,
-                    DatosPosteriores = null
+                    DatosAnteriores = null,
+                    DatosPosteriores = datosJson
                 });
 
-                return idCajaRegistrada;
+                return validacionRegistrarCaja;
             }
             catch (Exception ex)
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Cajas",
+                    TablaDeEvento = "CAJAS",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,
@@ -83,7 +106,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
                     DatosPosteriores = null
                 });
 
-                throw new Exception("Error al agregar la caja: " + ex.Message);
+                throw;
             }
         }
     }

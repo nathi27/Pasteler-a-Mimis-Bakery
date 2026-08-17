@@ -11,6 +11,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Cajas.Obtener
     {
         List<CajaDto> ObtenerLasCajasPorComercio(int idComercio);
        
-        }
+    }
 }
 

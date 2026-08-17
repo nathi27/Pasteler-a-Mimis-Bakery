@@ -14,7 +14,6 @@ using System.Web.Mvc;
 
 namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 {
-    [Authorize(Roles = "Administrador")]
     public class SinpesController : Controller
     {
         private readonly IObtenerSinpesPorCajaLN _obtenerSinpesPorCajaLN;
@@ -28,6 +27,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             _sincronizarSinpeLN = new SincronizarSinpeLN();
         }
 
+        [Authorize(Roles = "Administrador, Cajero")]
         // GET: Sinpes
         public ActionResult Index(string telefonoComercio, int idComercio)
         {
@@ -36,13 +36,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             List<SinpeDto> sinpesPorComercio = _obtenerSinpesPorCajaLN.ObtenerSinpesPorCaja(telefonoComercio);
             return View(sinpesPorComercio);
         }
-
+        [Authorize(Roles = "Administrador")]
         // GET: Sinpes/Create
         public ActionResult Create()
         {
             return View();
         }
-
+        [Authorize(Roles = "Administrador")]
         // POST: Sinpes/Create
         [HttpPost]
         public ActionResult Create(SinpeDto sinpeParaGuardar)
@@ -51,7 +51,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _registrarSinpeLN.RegistrarSinpe(sinpeParaGuardar);
+                    ModeloResultadoOperacionSinpeDto validacionRegistrarSinpe = _registrarSinpeLN.RegistrarSinpe(sinpeParaGuardar);
+
+                    if (!validacionRegistrarSinpe.EsValido)
+                    {
+                        ViewBag.Error = validacionRegistrarSinpe.MensajeDeValidacion;
+                        return View(sinpeParaGuardar);
+                    }
                     return RedirectToAction("Create");
                 }
                 return View(sinpeParaGuardar);
@@ -62,7 +68,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                 return View(sinpeParaGuardar);
             }
         }
-
         public JsonResult ObtenerPorTelefono(string telefono)
         {
             var caja = new ObtenerCajaConTelefonoAD().Obtener(telefono);
@@ -74,7 +79,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
             return Json(new { nombre = caja.Nombre }, JsonRequestBehavior.AllowGet);
         }
-
+        [Authorize(Roles = "Administrador, Cajero")]
         public ActionResult Sincronizar(int idSinpe, string telefonoComercio, int idComercio)
         {
             try

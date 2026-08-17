@@ -32,20 +32,34 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ed
             _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
-        public int Editar(ConfiguracionComercioDto configuracionComercioParaEditar)
+        public ModeloResultadoOperacionConfiguracionComercioDto Editar(ConfiguracionComercioDto configuracionComercioParaEditar)
         {
             try
             {
                 ConfiguracionComercioDto configuracionActual = _obtenerConfiguracionPorIdComercioAD.ObtenerConfiguracionPorId(configuracionComercioParaEditar.IdComercio);
 
                 if (configuracionActual == null)
-                    throw new Exception("La configuración de comercio no existe.");
+                {
+                    return new ModeloResultadoOperacionConfiguracionComercioDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "No se encontró la configuración de comercio para editar.",
+                        Id = configuracionComercioParaEditar.IdConfiguracion,
+                        RegistrosAfectados = 0
+                    };
+                }
 
                 string datosAntes = JsonConvert.SerializeObject(configuracionActual);
 
                 configuracionComercioParaEditar.FechaDeModificacion = _fecha.ObtenerFechaActual();
 
-                int cantidadRegistrosAfectados = _editarConfiguracionComercioAD.Editar(configuracionComercioParaEditar);
+                ModeloResultadoOperacionConfiguracionComercioDto validacionEditarConfiguracionComercio = new ModeloResultadoOperacionConfiguracionComercioDto()
+                {
+                    EsValido = true,
+                    MensajeDeValidacion = "Configuración de comercio editada correctamente.",
+                    Id = configuracionComercioParaEditar.IdConfiguracion,
+                    RegistrosAfectados = _editarConfiguracionComercioAD.Editar(configuracionComercioParaEditar)
+                };
 
                 string datosDespues = JsonConvert.SerializeObject(configuracionComercioParaEditar);
 
@@ -58,7 +72,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ed
                     DatosPosteriores = datosDespues
                 });
 
-                return cantidadRegistrosAfectados;
+                return validacionEditarConfiguracionComercio;
             }
             catch (Exception ex)
             {
@@ -67,12 +81,12 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ed
                     TablaDeEvento = "CFG_COMERCIO",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
-                    StackTrace = "",
+                    StackTrace = ex.StackTrace,
                     DatosAnteriores = null,
                     DatosPosteriores = null
                 });
 
-                throw new Exception("Error al editar la configuración de comercio.", ex);
+                throw;
             }
         }
     }

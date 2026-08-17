@@ -80,12 +80,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             try
             {
-                int cantidadDeDatosModificados = _agregarComerciosLN.Agregar(elComercioParaGuardar);
-                if (cantidadDeDatosModificados > 0)
+                ModeloResultadoOperacionComercioDto validacionRegistrarComercio = _agregarComerciosLN.Agregar(elComercioParaGuardar);
+                if (validacionRegistrarComercio.EsValido)
                 {
-                    TempData["Exito"] = "El comercio se ha registrado correctamente.";
+                    TempData["Exito"] = validacionRegistrarComercio.MensajeDeValidacion;
                     return RedirectToAction("Index");
                 }
+                TempData["Error"] = validacionRegistrarComercio.MensajeDeValidacion;
                 return View(elComercioParaGuardar);
             }
             catch (Exception ex)
@@ -100,24 +101,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             try
             {
-                ComercioDto elComercio = _obtenerComercioPorIdLN.ObtenerPorId(id);  // ← Cambiado
+                ComercioDto comercioParaEditar = _obtenerComercioPorIdLN.ObtenerPorId(id);  // ← Cambiado
 
-                if (elComercio == null)
+                if (comercioParaEditar == null)
                 {
                     TempData["Error"] = "El comercio no existe, por favor ingrese el comercio de nuevo.";
                     return RedirectToAction("Index");
                 }
-
-                ComercioEditDTO comercioParaEditar = new ComercioEditDTO
-                {
-                    IdComercio = elComercio.IdComercio,
-                    Nombre = elComercio.Nombre,
-                    TipoDeComercio = elComercio.TipoDeComercio,
-                    Telefono = elComercio.Telefono,
-                    CorreoElectronico = elComercio.CorreoElectronico,
-                    Direccion = elComercio.Direccion,
-                    Estado = elComercio.Estado
-                };
 
                 return View(comercioParaEditar);
             }
@@ -131,14 +121,21 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         // POST: Comercios/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(ComercioEditDTO comercioParaEditar)
+        public ActionResult Edit(ComercioDto comercioParaEditar)
         {
             try
             {
                 if (ModelState.IsValid)
                 {
-                    _editarComerciosLN.Editar(comercioParaEditar); 
-                    TempData["Exito"] = "Comercio actualizado correctamente.";
+                    ModeloResultadoOperacionComercioDto validacionEditarComercio = _editarComerciosLN.Editar(comercioParaEditar); 
+
+                    if (!validacionEditarComercio.EsValido)
+                    {
+                        ViewBag.Error = validacionEditarComercio.MensajeDeValidacion;
+                        return View(comercioParaEditar);
+                    }
+
+                    TempData["Exito"] = validacionEditarComercio.MensajeDeValidacion;
                     return RedirectToAction("Index");
                 }
 
@@ -148,27 +145,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 ViewBag.Error = ex.Message;
                 return View(comercioParaEditar);
-            }
-        }
-
-        // GET: Comercios/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: Comercios/Delete/5
-        [HttpPost]
-        public ActionResult Delete(int id, FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add delete logic here
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
             }
         }
     }

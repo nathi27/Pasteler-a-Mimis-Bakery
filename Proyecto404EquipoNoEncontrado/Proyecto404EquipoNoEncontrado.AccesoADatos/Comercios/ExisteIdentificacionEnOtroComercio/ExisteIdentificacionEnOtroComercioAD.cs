@@ -5,9 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ExisteIdentificacionEnOtroComercio;
-using Proyecto404EquipoNoEncontrado.AccesoADatos.Entidades;
-using System.Linq;
 
 namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ExisteIdentificacionEnOtroComercio
 {
@@ -20,7 +17,7 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ExisteIdentificac
             _contexto = new Contexto();
         }
 
-        public bool ExisteIdentificacionEnOtroComercio(string identificacion, int idComercio)
+        public bool ExisteIdentificacionEnOtroComercio(string identificacion, int? idComercio = null)
         {
             bool existe = _contexto.Comercios.Any(c => c.Identificacion == identificacion && c.IdComercio != idComercio);
             return existe;
