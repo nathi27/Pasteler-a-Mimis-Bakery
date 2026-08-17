@@ -90,6 +90,7 @@
     <Compile Include="Usuarios\EditarUsuario\EditarUsuarioAD.cs" />
     <Compile Include="Usuarios\ExisteIdentificacionUsuario\ExisteIdentificacionUsuarioAD.cs" />
     <Compile Include="Usuarios\ListarUsuarios\ListarUsuariosAD.cs" />
+    <Compile Include="Usuarios\ObtenerIdComercioPorIdNetUser\ObtenerIdComercioPorIdNetUserAD.cs" />
     <Compile Include="Usuarios\ObtenerUsuarioPorCorreo\ObtenerUsuarioPorCorreoAD.cs" />
     <Compile Include="Usuarios\ObtenerUsuarioPorId\ObtenerUsuarioPorIdAD.cs" />
   </ItemGroup>
