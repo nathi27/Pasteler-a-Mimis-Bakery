@@ -79,6 +79,7 @@
     <Compile Include="AccesoADatos\Usuarios\EditarUsuario\IEditarUsuarioAD.cs" />
     <Compile Include="AccesoADatos\Usuarios\ExisteIdentificacionUsuario\IExisteIdentificacionUsuarioAD.cs" />
     <Compile Include="AccesoADatos\Usuarios\ListarUsuarios\IListarUsuariosAD.cs" />
+    <Compile Include="AccesoADatos\Usuarios\ObtenerIdComercioPorIdNetUser\IObtenerIdComercioPorIdNetUserAD.cs" />
     <Compile Include="AccesoADatos\Usuarios\ObtenerUsuarioPorCorreo\IObtenerUsuarioPorCorreoAD.cs" />
     <Compile Include="AccesoADatos\Usuarios\ObtenerUsuarioPorId\IObtenerUsuarioPorIdAD.cs" />
     <Compile Include="LogicaDeNegocio\Bitacora\ListarBitacora\IListarBitacoraLN.cs" />
@@ -113,6 +114,7 @@
     <Compile Include="LogicaDeNegocio\Usuarios\AgregarUsuario\IAgregarUsuarioLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\EditarUsuario\IEditarUsuarioLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\ListarUsuarios\IListarUsuariosLN.cs" />
+    <Compile Include="LogicaDeNegocio\Usuarios\ObtenerIdComercioPorIdNetUser\IObtenerIdComercioPorIdNetUserLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\ObtenerUsuarioPorCorreo\IObtenerUsuarioPorCorreoLN.cs" />
     <Compile Include="LogicaDeNegocio\Usuarios\ObtenerUsuarioPorId\IObtenerUsuarioPorIdLN.cs" />
     <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />

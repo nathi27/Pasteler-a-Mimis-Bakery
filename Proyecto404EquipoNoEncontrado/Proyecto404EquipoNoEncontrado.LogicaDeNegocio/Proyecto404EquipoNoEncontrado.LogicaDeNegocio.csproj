@@ -78,6 +78,7 @@
     <Compile Include="Usuarios\AgregarUsuario\AgregarUsuarioLN.cs" />
     <Compile Include="Usuarios\EditarUsuario\EditarUsuarioLN.cs" />
     <Compile Include="Usuarios\ListarUsuarios\ListarUsuariosLN.cs" />
+    <Compile Include="Usuarios\ObtenerIdComercioPorIdNetUser\ObtenerIdComercioPorIdNetUserLN.cs" />
     <Compile Include="Usuarios\ObtenerUsuarioPorCorreo\ObtenerUsuarioPorCorreoLN.cs" />
     <Compile Include="Usuarios\ObtenerUsuarioPorId\ObtenerUsuarioPorIdLN.cs" />
   </ItemGroup>
