@@ -28,7 +28,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         private readonly IRegistrarCajasLN _registrarCajasLN;
         private readonly IEditarCajasLN _editarCajasLN;
         private readonly IObtenerCajaPorIdLN _obtenerCajaPorId;
-        private readonly IRegistrarBitacoraLN _registrarBitacoraLN;
 
         public CajasController()
         {
@@ -36,7 +35,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             _registrarCajasLN = new RegistrarCajasLN();
             _editarCajasLN = new EditarCajasLN();
             _obtenerCajaPorId = new ObtenerCajaPorIdLN();
-            _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
         public ActionResult Index(int idComercio)
@@ -62,16 +60,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _registrarCajasLN.Agregar(laCajaParaRegistrar);
+                    ModeloResultadoOperacionCajaDto validacionRegistrarCaja = _registrarCajasLN.Agregar(laCajaParaRegistrar);
 
-                    _registrarBitacoraLN.Registrar(new BitacoraDto
+                    if (!validacionRegistrarCaja.EsValido)
                     {
-                        TablaDeEvento = "CAJAS",
-                        TipoDeEvento = "Registrar",
-                        DescripcionDeEvento = $"Se registró nueva caja: {laCajaParaRegistrar.Nombre}",
-                        StackTrace = "",
-                        DatosPosteriores = JsonConvert.SerializeObject(laCajaParaRegistrar)
-                    });
+                        ViewBag.Error = validacionRegistrarCaja.MensajeDeValidacion;
+                        return View(laCajaParaRegistrar);
+                    }
 
                     return RedirectToAction("Index", new { idComercio = laCajaParaRegistrar.IdComercio });
                 }
@@ -79,14 +74,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             }
             catch (Exception elError)
             {
-                _registrarBitacoraLN.Registrar(new BitacoraDto
-                {
-                    TablaDeEvento = "CAJAS",
-                    TipoDeEvento = "Error",
-                    DescripcionDeEvento = $"Error al registrar caja: {elError.Message}",
-                    StackTrace = elError.ToString()
-                });
-
                 ViewBag.Error = elError.Message;
                 return View(laCajaParaRegistrar);
             }
@@ -99,25 +86,19 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         }
 
         [HttpPost]
-        public ActionResult Edit(int id, CajaDto laCajaParaEditar)
+        public ActionResult Edit(CajaDto laCajaParaEditar)
         {
             try
             {
                 if (ModelState.IsValid)
                 {
-                    CajaDto laCajaAnterior = _obtenerCajaPorId.ObtenerCajaPorId(id);
+                    ModeloResultadoOperacionCajaDto validacionEditarCaja = _editarCajasLN.Editar(laCajaParaEditar);
 
-                    _editarCajasLN.Editar(laCajaParaEditar);
-
-                    _registrarBitacoraLN.Registrar(new BitacoraDto
+                    if (!validacionEditarCaja.EsValido)
                     {
-                        TablaDeEvento = "CAJAS",
-                        TipoDeEvento = "Editar",
-                        DescripcionDeEvento = $"Se editó la caja: {laCajaParaEditar.Nombre}",
-                        StackTrace = "",
-                        DatosAnteriores = JsonConvert.SerializeObject(laCajaAnterior),
-                        DatosPosteriores = JsonConvert.SerializeObject(laCajaParaEditar)
-                    });
+                        ViewBag.Error = validacionEditarCaja.MensajeDeValidacion;
+                        return View(laCajaParaEditar);
+                    }
 
                     return RedirectToAction("Index", new { idComercio = laCajaParaEditar.IdComercio });
                 }
@@ -125,14 +106,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             }
             catch (Exception elError)
             {
-                _registrarBitacoraLN.Registrar(new BitacoraDto
-                {
-                    TablaDeEvento = "CAJAS",
-                    TipoDeEvento = "Error",
-                    DescripcionDeEvento = $"Error al editar caja: {elError.Message}",
-                    StackTrace = elError.ToString()
-                });
-
                 ViewBag.Error = elError.Message;
                 return View(laCajaParaEditar);
             }

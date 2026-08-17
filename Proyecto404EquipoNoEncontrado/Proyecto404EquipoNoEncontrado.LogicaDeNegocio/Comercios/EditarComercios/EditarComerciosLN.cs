@@ -45,7 +45,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
                     {
                         EsValido = false,
                         MensajeDeValidacion = "El ID de comercio no existe.",
-                        Id = comercioParaEditar.IdComercio,
+                        Id = comercioExistente.IdComercio,
                         RegistrosAfectados = 0
                     };
                 }

@@ -22,8 +22,9 @@ namespace Proyecto404EquipoNoEncontrado.AccesoADatos.Sinpes.RegistrarSinpe
         {
             SinpeEntidad sinpeEntidad = MapearADominio(sinpeParaGuardar);
             _contexto.Sinpes.Add(sinpeEntidad);
-            int cantidadRegistrosAfectados = _contexto.SaveChanges();
-            return cantidadRegistrosAfectados;
+            _contexto.SaveChanges();
+            int idSinpeRegistrado = sinpeEntidad.IdSinpe;
+            return idSinpeRegistrado;
         }
 
         private SinpeEntidad MapearADominio(SinpeDto sinpeParaGuardar)
