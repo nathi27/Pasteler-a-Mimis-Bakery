@@ -85,18 +85,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Models
         [Display(Name = "Rol")]
         public string Role { get; set; } // "Administrador" o "Cajero"
 
-        [Display(Name = "Nombres")]
-        public string Nombres { get; set; }
-
-        [Display(Name = "Primer apellido")]
-        public string PrimerApellido { get; set; }
-
-        [Display(Name = "Segundo apellido")]
-        public string SegundoApellido { get; set; }
-
-        [Display(Name = "Identificación")]
-        public string Identificacion { get; set; }
-
         [Required(ErrorMessage = "El campo Comercio es obligatorio.")]
         [Range(1, int.MaxValue, ErrorMessage = "El campo Comercio debe ser un número mayor a 0.")]
         public int? IdComercio { get; set; }

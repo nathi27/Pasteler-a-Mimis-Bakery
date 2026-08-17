@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin.Security;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.AgregarUsuario;
+//using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.AgregarUsuario;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.EditarUsuario;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Usuarios.ObtenerUsuarioPorCorreo;
 using Proyecto404EquipoNoEncontrado.Abstracciones.ModelosParaUI.Usuarios;
-using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario;
+//using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.EditarUsuario;
 using Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.ObtenerUsuarioPorCorreo;
 using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ObtenerComercios;
@@ -24,7 +24,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
     [Authorize]
     public class AccountController : Controller
     {
-        private readonly IAgregarUsuarioLN _agregarUsuarioLN;
+        //private readonly IAgregarUsuarioLN _agregarUsuarioLN;
         private readonly IEditarUsuarioLN _editarUsuarioLN;
         private readonly IObtenerUsuarioPorCorreoLN _obtenerUsuarioPorCorreoLN;
         private readonly IObtenerComerciosLN _obtenerComerciosLN;
@@ -34,7 +34,7 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
         public AccountController()
         {
-            _agregarUsuarioLN = new AgregarUsuarioLN();
+            //_agregarUsuarioLN = new AgregarUsuarioLN();
             _editarUsuarioLN = new EditarUsuarioLN();   
             _obtenerUsuarioPorCorreoLN = new ObtenerUsuarioPorCorreoLN();
             _obtenerComerciosLN = new ObtenerComerciosLN();
@@ -186,33 +186,24 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                 return View(model);
             }
 
-            var user = new ApplicationUser
+            if (model.Role != "Administrador" && model.Role != "Cajero")
             {
-                UserName = model.Email,
-                Email = model.Email
-            };
+                ModelState.AddModelError(
+                    "Role",
+                    "Debe seleccionar un rol válido."
+                );
 
-            var result = await UserManager.CreateAsync(user, model.Password);
-
-            if (!result.Succeeded)
-            {
-                AddErrors(result);
                 CargarListaComercios();
                 return View(model);
             }
 
-            var roleResult = await UserManager.AddToRoleAsync(user.Id, model.Role);
+            // CAJERO
 
-            if (!roleResult.Succeeded)
-            {
-                AddErrors(roleResult);
-                CargarListaComercios();
-                return View(model);
-            }
+            UsuarioDto usuarioExistente = null;
 
             if (model.Role == "Cajero")
             {
-                var usuarioExistente =
+                usuarioExistente =
                     _obtenerUsuarioPorCorreoLN.ObtenerPorCorreo(model.Email);
 
                 if (usuarioExistente == null)
@@ -236,7 +227,50 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                     CargarListaComercios();
                     return View(model);
                 }
+            }
 
+            // CREAR USUARIO EN IDENTITY
+
+            var user = new ApplicationUser
+            {
+                UserName = model.Email,
+                Email = model.Email
+            };
+
+            var result = await UserManager.CreateAsync(
+                user,
+                model.Password
+            );
+
+            if (!result.Succeeded)
+            {
+                AddErrors(result);
+                CargarListaComercios();
+                return View(model);
+            }
+
+            // ASIGNAR ROL
+
+            var roleResult =
+                await UserManager.AddToRoleAsync(
+                    user.Id,
+                    model.Role
+                );
+
+            if (!roleResult.Succeeded)
+            {
+                // Evitar dejar un usuario de Identity sin rol
+                await UserManager.DeleteAsync(user);
+
+                AddErrors(roleResult);
+                CargarListaComercios();
+                return View(model);
+            }
+
+            // ACTUALIZAR IDNETUSER DEL CAJERO
+
+            if (model.Role == "Cajero")
+            {
                 usuarioExistente.IdNetUser = new Guid(user.Id);
                 usuarioExistente.FechaDeModificacion = DateTime.Now;
 
@@ -245,6 +279,10 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
 
                 if (!resultadoEdicion.EsValido)
                 {
+                    // Si falló la actualización de USUARIOS,
+                    // eliminamos el Identity recién creado.
+                    await UserManager.DeleteAsync(user);
+
                     ModelState.AddModelError(
                         "",
                         "Error al actualizar el usuario: " +
@@ -255,35 +293,8 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                     return View(model);
                 }
             }
-            else if (model.Role == "Administrador")
-            {
-                var nuevoUsuario = new UsuarioDto
-                {
-                    IdNetUser = new Guid(user.Id),
-                    Nombres = model.Nombres ?? "Nombre",
-                    PrimerApellido = model.PrimerApellido ?? "Apellido1",
-                    SegundoApellido = model.SegundoApellido ?? "Apellido2",
-                    Identificacion = model.Identificacion ?? "0000000000",
-                    CorreoElectronico = model.Email,
-                    IdComercio = model.IdComercio ?? 1,
-                    Estado = true
-                };
 
-                var resultadoAgregar =
-                    _agregarUsuarioLN.AgregarUsuario(nuevoUsuario);
-
-                if (!resultadoAgregar.EsValido)
-                {
-                    ModelState.AddModelError(
-                        "",
-                        "Error al registrar usuario en la base de datos: " +
-                        resultadoAgregar.MensajeDeValidacion
-                    );
-
-                    CargarListaComercios();
-                    return View(model);
-                }
-            }
+            // INICIAR SESIÓN
 
             await SignInManager.SignInAsync(
                 user,
