@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Sinpes.Reg
 {
     public interface IRegistrarSinpeLN
     {
-        int RegistrarSinpe(SinpeDto sinpeParaGuardar);
+        ModeloResultadoOperacionSinpeDto RegistrarSinpe(SinpeDto sinpeParaGuardar);
     }
 }

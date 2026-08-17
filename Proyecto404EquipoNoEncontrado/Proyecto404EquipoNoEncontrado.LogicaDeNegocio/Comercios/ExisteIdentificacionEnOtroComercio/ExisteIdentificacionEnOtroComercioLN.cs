@@ -6,10 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Proyecto404EquipoNoEncontrado.Abstracciones.AccesoADatos.Comercios.ExisteIdentificacionEnOtroComercio;
-using Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Comercios.ExisteIdentificacionEnOtroComercio;
-using Proyecto404EquipoNoEncontrado.AccesoADatos.Comercios.ExisteIdentificacionEnOtroComercio;
-using System;
 
 namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.ExisteIdentificacionEnOtroComercio
 {
