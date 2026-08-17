@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.Regi
 {
     public interface IRegistrarCajasLN
     {
-        int Agregar(CajaDto elInventarioParaGuardar);
+        ModeloResultadoOperacionCajaDto Agregar(CajaDto laCajaParaGuardar);
     }
 }

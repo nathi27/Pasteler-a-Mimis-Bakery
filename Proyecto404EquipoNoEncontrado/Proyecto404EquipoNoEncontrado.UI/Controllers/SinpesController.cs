@@ -51,7 +51,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _registrarSinpeLN.RegistrarSinpe(sinpeParaGuardar);
+                    ModeloResultadoOperacionSinpeDto validacionRegistrarSinpe = _registrarSinpeLN.RegistrarSinpe(sinpeParaGuardar);
+
+                    if (!validacionRegistrarSinpe.EsValido)
+                    {
+                        ViewBag.Error = validacionRegistrarSinpe.MensajeDeValidacion;
+                        return View(sinpeParaGuardar);
+                    }
                     return RedirectToAction("Create");
                 }
                 return View(sinpeParaGuardar);

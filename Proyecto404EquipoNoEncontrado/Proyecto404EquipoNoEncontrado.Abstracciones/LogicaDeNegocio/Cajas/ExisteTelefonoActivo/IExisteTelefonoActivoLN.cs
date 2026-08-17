@@ -8,7 +8,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Cajas.Exis
 {
     public interface IExisteTelefonoActivoLN
     {
-        bool ExisteTelefonoActivo(string telefono);
-        bool ExisteTelefonoActivo(string telefono, int idCajaAExcluir);
+        bool ExisteTelefonoActivo(string telefono, int? idCaja = null);
     }
 }
