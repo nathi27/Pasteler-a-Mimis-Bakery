@@ -84,10 +84,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Models
         [Required]
         [Display(Name = "Rol")]
         public string Role { get; set; } // "Administrador" o "Cajero"
-
-        [Required(ErrorMessage = "El campo Comercio es obligatorio.")]
-        [Range(1, int.MaxValue, ErrorMessage = "El campo Comercio debe ser un número mayor a 0.")]
-        public int? IdComercio { get; set; }
     }
 
     public class ResetPasswordViewModel

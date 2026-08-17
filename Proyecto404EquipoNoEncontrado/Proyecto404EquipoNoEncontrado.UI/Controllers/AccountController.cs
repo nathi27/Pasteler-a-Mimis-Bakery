@@ -152,24 +152,11 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             }
         }
 
-        private void CargarListaComercios()
-        {
-            var listaComercios = _obtenerComerciosLN.Obtener();
-
-            ViewBag.ListaComercios = new SelectList(
-                listaComercios,
-                "IdComercio",
-                "Nombre"
-            );
-        }
-
         //
         // GET: /Account/Register
         [AllowAnonymous]
         public ActionResult Register()
         {
-            CargarListaComercios();
-
             return View();
         }
 
@@ -182,7 +169,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         {
             if (!ModelState.IsValid)
             {
-                CargarListaComercios();
                 return View(model);
             }
 
@@ -193,7 +179,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                     "Debe seleccionar un rol válido."
                 );
 
-                CargarListaComercios();
                 return View(model);
             }
 
@@ -213,7 +198,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                         "El correo no está registrado como cajero. Contacte al administrador."
                     );
 
-                    CargarListaComercios();
                     return View(model);
                 }
 
@@ -224,7 +208,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                         "Este usuario ya se encuentra registrado en el sistema."
                     );
 
-                    CargarListaComercios();
                     return View(model);
                 }
             }
@@ -245,7 +228,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             if (!result.Succeeded)
             {
                 AddErrors(result);
-                CargarListaComercios();
                 return View(model);
             }
 
@@ -263,7 +245,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                 await UserManager.DeleteAsync(user);
 
                 AddErrors(roleResult);
-                CargarListaComercios();
                 return View(model);
             }
 
@@ -289,7 +270,6 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
                         resultadoEdicion.MensajeDeValidacion
                     );
 
-                    CargarListaComercios();
                     return View(model);
                 }
             }
