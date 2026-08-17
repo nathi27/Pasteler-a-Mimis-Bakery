@@ -123,7 +123,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Cajas",
+                    TablaDeEvento = "CAJAS",
                     TipoDeEvento = "Editar",
                     DescripcionDeEvento = "Se editó una caja",
                     StackTrace = "",
@@ -137,7 +137,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.EditarCajas
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Cajas",
+                    TablaDeEvento = "CAJAS",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,

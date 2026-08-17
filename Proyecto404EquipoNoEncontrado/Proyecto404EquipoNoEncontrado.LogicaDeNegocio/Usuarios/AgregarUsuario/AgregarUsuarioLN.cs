@@ -86,7 +86,6 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.AgregarUsuario
                 }
                 catch
                 {
-                    // No hacer nada.
                 }
 
                 throw new Exception("Error al registrar usuario.", ex);

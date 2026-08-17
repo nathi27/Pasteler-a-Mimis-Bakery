@@ -53,7 +53,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.SincronizarSinpe
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Sinpe",
+                    TablaDeEvento = "SINPE",
                     TipoDeEvento = "Editar",
                     DescripcionDeEvento = "Se sincronizó un pago SINPE",
                     StackTrace = "",
@@ -67,7 +67,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Sinpes.SincronizarSinpe
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Sinpe",
+                    TablaDeEvento = "SINPE",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,

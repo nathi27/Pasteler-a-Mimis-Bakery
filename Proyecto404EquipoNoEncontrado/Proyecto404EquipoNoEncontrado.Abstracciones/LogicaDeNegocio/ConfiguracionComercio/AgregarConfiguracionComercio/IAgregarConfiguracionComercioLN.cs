@@ -9,6 +9,6 @@ namespace Proyecto404EquipoNoEncontrado.Abstracciones.LogicaDeNegocio.Configurac
 {
     public interface IAgregarConfiguracionComercioLN
     {
-        int AgregarConfiguracionComercio(ConfiguracionComercioDto configuracionComercioParaGuardar);
+        ModeloResultadoOperacionConfiguracionComercioDto AgregarConfiguracionComercio(ConfiguracionComercioDto configuracionComercioParaGuardar);
     }
 }

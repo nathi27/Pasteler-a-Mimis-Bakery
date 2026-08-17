@@ -52,13 +52,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
         // GET: ConfiguracionComercio/Create
         public ActionResult Create(int idComercio, string nombreComercio)
         {
-            ConfiguracionComercioDto modelo = new ConfiguracionComercioDto
+            ConfiguracionComercioDto configuracionComercioDto = new ConfiguracionComercioDto
             {
                 IdComercio = idComercio,
                 NombreComercio = nombreComercio
             };
 
-            return View(modelo);
+            return View(configuracionComercioDto);
         }
 
         // POST: ConfiguracionComercio/Create
@@ -69,7 +69,13 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _agregarConfiguracionComercioLN.AgregarConfiguracionComercio(configuracionComercioParaGuardar);
+                    ModeloResultadoOperacionConfiguracionComercioDto validacionAgregarConfiguracionComercio = _agregarConfiguracionComercioLN.AgregarConfiguracionComercio(configuracionComercioParaGuardar);
+
+                    if (!validacionAgregarConfiguracionComercio.EsValido)
+                    {
+                        ModelState.AddModelError("", validacionAgregarConfiguracionComercio.MensajeDeValidacion);
+                        return View(configuracionComercioParaGuardar);
+                    }
                     return RedirectToAction("Details", new { idComercio = configuracionComercioParaGuardar.IdComercio });
                 }
                 return View(configuracionComercioParaGuardar);
@@ -99,7 +105,14 @@ namespace Proyecto404EquipoNoEncontrado.UI.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    _editarConfiguracionComercioLN.Editar(configuracionComercioParaEditar);
+                    ModeloResultadoOperacionConfiguracionComercioDto validacionEditarConfiguracionComercio = _editarConfiguracionComercioLN.Editar(configuracionComercioParaEditar);
+
+                    if (!validacionEditarConfiguracionComercio.EsValido)
+                    {
+                        ModelState.AddModelError("", validacionEditarConfiguracionComercio.MensajeDeValidacion);
+                        return View(configuracionComercioParaEditar);
+                    }
+
                     return RedirectToAction("Details", new { idComercio = configuracionComercioParaEditar.IdComercio });
                 }
                 return View(configuracionComercioParaEditar);

@@ -79,7 +79,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Comercios",
+                    TablaDeEvento = "COMERCIOS",
                     TipoDeEvento = "Editar",
                     DescripcionDeEvento = "Se editó un comercio",
                     DatosAnteriores = datosAntes,
@@ -92,7 +92,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.EditarComercio
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Comercios",
+                    TablaDeEvento = "COMERCIOS",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,

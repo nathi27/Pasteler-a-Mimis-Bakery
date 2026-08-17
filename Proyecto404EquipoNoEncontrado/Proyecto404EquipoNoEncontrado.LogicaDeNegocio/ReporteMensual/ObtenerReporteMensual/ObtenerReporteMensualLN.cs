@@ -21,7 +21,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ReporteMensual.ObtenerRe
 
         public List<ReporteMensualDto> Obtener()
         {
-            return _obtenerReportesMensualesAD.Obtener();
+            return _obtenerReportesMensualesAD.Obtener().Where(reporte => reporte.CantidadDeCajas > 0).ToList();
         }
 
     }
