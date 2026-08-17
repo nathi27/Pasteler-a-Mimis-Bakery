@@ -65,7 +65,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Comercios",
+                    TablaDeEvento = "COMERCIOS",
                     TipoDeEvento = "Registrar",
                     DescripcionDeEvento = "Se registró un comercio",
                     DatosAnteriores = null,
@@ -78,7 +78,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Comercios.AgregarComerci
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Comercios",
+                    TablaDeEvento = "COMERCIOS",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,

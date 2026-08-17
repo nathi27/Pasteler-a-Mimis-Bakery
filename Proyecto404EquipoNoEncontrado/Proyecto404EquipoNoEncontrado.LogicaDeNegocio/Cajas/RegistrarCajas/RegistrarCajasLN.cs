@@ -85,7 +85,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Cajas",
+                    TablaDeEvento = "CAJAS",
                     TipoDeEvento = "Registrar",
                     DescripcionDeEvento = "Se registró una nueva caja",
                     DatosAnteriores = null,
@@ -98,7 +98,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Cajas.RegistrarCajas
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Cajas",
+                    TablaDeEvento = "CAJAS",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,

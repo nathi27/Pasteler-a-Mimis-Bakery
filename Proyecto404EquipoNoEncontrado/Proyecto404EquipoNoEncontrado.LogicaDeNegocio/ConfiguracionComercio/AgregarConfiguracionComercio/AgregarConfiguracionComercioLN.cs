@@ -33,19 +33,35 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ag
             _registrarBitacoraLN = new RegistrarBitacoraLN();
         }
 
-        public int AgregarConfiguracionComercio(ConfiguracionComercioDto configuracionComercioParaGuardar)
+        public ModeloResultadoOperacionConfiguracionComercioDto AgregarConfiguracionComercio(ConfiguracionComercioDto configuracionComercioParaGuardar)
         {
             try
             {
                 ConfiguracionComercioDto configuracionExistente = _obtenerConfiguracionPorIdComercioAD.ObtenerConfiguracionPorId(configuracionComercioParaGuardar.IdComercio);
                 
                 if (configuracionExistente != null)
-                    throw new Exception("Ya existe una configuración para este comercio.");
+                {
+                    return new ModeloResultadoOperacionConfiguracionComercioDto
+                    {
+                        EsValido = false,
+                        MensajeDeValidacion = "Ya existe una configuración para este comercio.",
+                        Id = configuracionExistente.IdConfiguracion,
+                        RegistrosAfectados = 0
+                    };
+                }
                 
                 configuracionComercioParaGuardar.FechaDeRegistro = _fecha.ObtenerFechaActual();
                 configuracionComercioParaGuardar.Estado = ObtenerEstado();
-                int cantidadRegistrosAfectados = _agregarConfiguracionComercioAD.AgregarConfiguracionComercio(configuracionComercioParaGuardar);
 
+                ModeloResultadoOperacionConfiguracionComercioDto validacionAgregarConfiguracionComercio = new ModeloResultadoOperacionConfiguracionComercioDto
+                {
+                    EsValido = true,
+                    MensajeDeValidacion = "Configuración de comercio agregada correctamente.",
+                    Id = _agregarConfiguracionComercioAD.AgregarConfiguracionComercio(configuracionComercioParaGuardar),
+                    RegistrosAfectados = 1
+                };
+
+                configuracionComercioParaGuardar.IdConfiguracion = validacionAgregarConfiguracionComercio.Id;
                 string datosJson = JsonConvert.SerializeObject(configuracionComercioParaGuardar);
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
@@ -53,11 +69,11 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ag
                     TablaDeEvento = "CFG_COMERCIO",
                     TipoDeEvento = "Registrar",
                     DescripcionDeEvento = "Se registró una configuración de comercio",
-                    DatosAnteriores = datosJson,
-                    DatosPosteriores = null
+                    DatosAnteriores = null,
+                    DatosPosteriores = datosJson
                 });
 
-                return cantidadRegistrosAfectados;
+                return validacionAgregarConfiguracionComercio;
             }
             catch (Exception ex)
             {
@@ -66,12 +82,12 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.ConfiguracionComercio.Ag
                     TablaDeEvento = "CFG_COMERCIO",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
-                    StackTrace = "",
+                    StackTrace = ex.StackTrace,
                     DatosAnteriores = null,
                     DatosPosteriores = null
                 });
 
-                throw new Exception("Error al registrar configuración de comercio: " + ex.Message);
+                throw;
             }
 
 
