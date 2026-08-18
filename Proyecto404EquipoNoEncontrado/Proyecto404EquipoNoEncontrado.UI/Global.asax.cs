@@ -19,5 +19,17 @@ namespace Proyecto404EquipoNoEncontrado.UI
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
+        protected void Application_Error(object sender, EventArgs e)
+        {
+            Exception exception = Server.GetLastError();
+            // Aquí puedes registrar el error o realizar otras acciones según tus necesidades
+            // Por ejemplo, puedes redirigir a una página de error personalizada
+            // Interfaz de manejo de error en base de datos
+            // guardarEnBaseDeDatos.Error(exception);
+            Response.Clear();
+            Server.ClearError();
+            Response.Redirect("/Error");
+        }
     }
 }

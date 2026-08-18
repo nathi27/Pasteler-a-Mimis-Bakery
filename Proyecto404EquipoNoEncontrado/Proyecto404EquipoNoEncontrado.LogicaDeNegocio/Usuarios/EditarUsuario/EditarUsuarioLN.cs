@@ -69,7 +69,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.EditarUsuario
 
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Usuarios",
+                    TablaDeEvento = "USUARIOS",
                     TipoDeEvento = "Editar",
                     DescripcionDeEvento = "Se editó un usuario.",
                     DatosAnteriores = datosAntes,
@@ -88,7 +88,7 @@ namespace Proyecto404EquipoNoEncontrado.LogicaDeNegocio.Usuarios.EditarUsuario
             {
                 _registrarBitacoraLN.Registrar(new BitacoraDto
                 {
-                    TablaDeEvento = "Usuarios",
+                    TablaDeEvento = "USUARIOS",
                     TipoDeEvento = "Error",
                     DescripcionDeEvento = ex.Message,
                     StackTrace = ex.StackTrace,
